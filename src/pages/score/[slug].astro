@@ -1,0 +1,486 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReactionArena from '../../components/ReactionArena.astro';
+import CpsArena from '../../components/CpsArena.astro';
+import SecondaryArenas from '../../components/SecondaryArenas.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import ContextualGearStrip from '../../components/ContextualGearStrip.astro';
+import { SITE } from '../../config/site';
+import { SCORE_PAGES, COMPARE_PAGES, getNeighborScores } from '../../data/scores';
+import type { ScorePage } from '../../data/scores';
+import { PILLAR_GUIDES } from '../../data/guides';
+
+export function getStaticPaths() {
+  return SCORE_PAGES.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: ScorePage;
+}
+
+const { page } = Astro.props;
+const neighbors = getNeighborScores(page, 8);
+
+const rankColors: Record<string, string> = {
+  'S+': 'border-[#00E5A0]/50 bg-[#00E5A0]/15 text-[#00E5A0]',
+  S: 'border-[#38BDF8]/50 bg-[#38BDF8]/15 text-[#38BDF8]',
+  A: 'border-indigo-400/50 bg-indigo-500/15 text-indigo-300',
+  B: 'border-amber-400/50 bg-amber-500/15 text-amber-300',
+  C: 'border-[#FF3B5C]/50 bg-[#FF3B5C]/15 text-[#FF3B5C]',
+};
+const rankBadgeClass = rankColors[page.rank] || rankColors.B;
+
+const topPercent = Math.max(0.1, Number((100 - page.percentile).toFixed(1)));
+const categoryName =
+  page.kind === 'reaction'
+    ? 'Reaction Time'
+    : page.kind === 'cps'
+      ? 'CPS Click Speed'
+      : 'Typing Speed';
+const primaryToolHref =
+  page.kind === 'reaction'
+    ? '/reaction-time/'
+    : page.kind === 'cps'
+      ? '/cps-test/'
+      : '/typing-speed/';
+const gearContext =
+  page.kind === 'reaction' ? 'reaction' : page.kind === 'cps' ? 'cps' : 'typing';
+
+const relatedGuide =
+  page.kind === 'reaction'
+    ? PILLAR_GUIDES[0]
+    : page.kind === 'cps'
+      ? PILLAR_GUIDES[3]
+      : PILLAR_GUIDES[1];
+
+const relatedCompares = COMPARE_PAGES.filter((c) =>
+  page.kind === 'reaction'
+    ? c.testMode === 'reaction'
+    : page.kind === 'cps'
+      ? c.testMode === 'cps' || c.slug === 'wired-vs-wireless-gaming-mouse-latency'
+      : c.testMode === 'typing' || c.slug === '60hz-vs-144hz-vs-240hz-reaction-time'
+).slice(0, 3);
+
+const msPerClick = Math.round(1000 / page.value);
+const keysPerSec = ((page.value * 5) / 60).toFixed(1);
+
+// Structured benchmark rows tailored by metric type
+const benchmarkRows =
+  page.kind === 'reaction'
+    ? [
+        {
+          cohort: 'Your Target Score',
+          score: `${page.value} ms`,
+          delta: `Top ${topPercent}% (${page.rank})`,
+          context: page.tierName,
+        },
+        {
+          cohort: 'Esports Pro Median (LAN)',
+          score: '165 ms',
+          delta: `${page.value - 165 >= 0 ? '+' : ''}${page.value - 165} ms`,
+          context: '240–360 Hz monitor, 1000 Hz+ optical mouse',
+        },
+        {
+          cohort: 'Formula 1 Driver (Lights Out)',
+          score: '180 ms',
+          delta: `${page.value - 180 >= 0 ? '+' : ''}${page.value - 180} ms`,
+          context: 'FIA launch telemetry under 5G race prep',
+        },
+        {
+          cohort: 'Global Desktop Human Median',
+          score: '255 ms',
+          delta: `${page.value - 255 >= 0 ? '+' : ''}${page.value - 255} ms`,
+          context: 'Mixed 60 Hz laptops & standard desktop mice (2026)',
+        },
+        {
+          cohort: 'Smartphone Touchscreen Median',
+          score: '305 ms',
+          delta: `${page.value - 305 >= 0 ? '+' : ''}${page.value - 305} ms`,
+          context: 'Includes +55 ms to +80 ms touch digitizer lag',
+        },
+      ]
+    : page.kind === 'cps'
+      ? [
+          {
+            cohort: 'Your Target Score',
+            score: `${page.value} CPS`,
+            delta: `Top ${topPercent}% (${page.rank})`,
+            context: `${msPerClick} ms interval per click`,
+          },
+          {
+            cohort: 'Global Desktop Average',
+            score: '6.5 CPS',
+            delta: `${page.value - 6.5 >= 0 ? '+' : ''}${(page.value - 6.5).toFixed(1)} CPS`,
+            context: 'Everyday single-finger palm clicking (50% mark)',
+          },
+          {
+            cohort: 'Fast Regular Click Ceiling',
+            score: '8.5 CPS',
+            delta: `${page.value - 8.5 >= 0 ? '+' : ''}${(page.value - 8.5).toFixed(1)} CPS`,
+            context: 'No forearm vibration, high crosshair accuracy',
+          },
+          {
+            cohort: 'Trained Jitter Click Norm',
+            score: '12.0 CPS',
+            delta: `${page.value - 12 >= 0 ? '+' : ''}${(page.value - 12).toFixed(1)} CPS`,
+            context: 'Controlled 12 Hz forearm tremor on crisp switches',
+          },
+          {
+            cohort: 'Competitive Butterfly Ceiling',
+            score: '16.0 CPS',
+            delta: `${page.value - 16 >= 0 ? '+' : ''}${(page.value - 16).toFixed(1)} CPS`,
+            context: 'Two-finger alternation on 18 mm+ trigger paddle',
+          },
+        ]
+      : [
+          {
+            cohort: 'Your Target Score',
+            score: `${page.value} WPM`,
+            delta: `Top ${topPercent}% (${page.rank})`,
+            context: `${page.value * 5} chars/min (${keysPerSec} keys/sec)`,
+          },
+          {
+            cohort: 'Global Adult Baseline',
+            score: '40 WPM',
+            delta: `${page.value - 40 >= 0 ? '+' : ''}${page.value - 40} WPM`,
+            context: '200 chars/min general population median (2026)',
+          },
+          {
+            cohort: 'Professional Office Floor',
+            score: '65 WPM',
+            delta: `${page.value - 65 >= 0 ? '+' : ''}${page.value - 65} WPM`,
+            context: 'Standard hiring threshold with 96%+ accuracy',
+          },
+          {
+            cohort: 'Software Developer Median',
+            score: '80 WPM',
+            delta: `${page.value - 80 >= 0 ? '+' : ''}${page.value - 80} WPM`,
+            context: 'Daily touch typists using full 10-finger rolls',
+          },
+          {
+            cohort: 'Competitive Speed Tier',
+            score: '120 WPM',
+            delta: `${page.value - 120 >= 0 ? '+' : ''}${page.value - 120} WPM`,
+            context: '10.0 keys/sec leaderboard pace at 98% accuracy',
+          },
+        ];
+
+const diagnosticChecklist =
+  page.kind === 'reaction'
+    ? [
+        'Display scanout: Confirm native 144 Hz or 240 Hz is active in OS settings; 60 Hz panels add 16.67 ms per frame and up to 40 ms of compositor delay.',
+        'Mouse connection: Test on a wired USB or 2.4 GHz 1000 Hz gaming dongle rather than Bluetooth (which adds 12 ms to 24 ms jitter).',
+        'Pre-click posture: Rest your index finger lightly on the left mouse button with 0 mm hover gap instead of dropping 6 mm from mid-air.',
+        'Physiological baseline: Protect 8 hours of sleep and drink 500 ml of water 30 minutes prior; mild dehydration slows visual scores by 10% to 15%.',
+      ]
+    : page.kind === 'cps'
+      ? [
+          'USB polling rate: Lock your mouse to 1000 Hz (1 ms intervals) so clicks spaced under 80 ms never bunch inside slow 125 Hz office polling frames.',
+          'Switch rebound geometry: Place your fingertip near the front edge of the trigger paddle to cut mechanical actuation force by roughly 15%.',
+          'Debounce settings: Mechanical switches tuned to 4 ms register clean crisp bursts, whereas optical switches eliminate contact bounce completely.',
+          'Tendon recovery: Cap intense 5-second and 10-second click drills at 10 minutes per day with 60-second wrist rests to avoid extensor strain.',
+        ]
+      : [
+          'Accuracy first: Maintaining 98% accuracy adds 6 to 10 net WPM compared with rushing at 92% accuracy and spending 15% of time on Backspace.',
+          'Keyboard rollover: Verify full N-key rollover (NKRO) and 1000 Hz USB polling so fast overlapping key rolls never drop characters.',
+          'Look-ahead window: Train your eyes to scan 1 to 2 words ahead of your active finger stroke so spacebar transitions stay rhythmic.',
+          'Word-delete shortcut: Use Ctrl+Backspace (Option+Delete on macOS) to erase mistyped words in one press instead of tapping Backspace 6 times.',
+        ];
+
+const scoreOgImage = page.kind === 'cps' ? `${SITE.url}/og/og-cps.png` : `${SITE.url}/og-cover.png`;
+const canonicalUrl = `${SITE.url}/score/${page.slug}/`;
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ReflexGauge', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Benchmarks', item: `${SITE.url}/benchmarks/` },
+    { '@type': 'ListItem', position: 3, name: page.label, item: canonicalUrl },
+  ],
+};
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: page.title,
+  description: page.metaDesc,
+  url: canonicalUrl,
+  datePublished: '2026-04-10',
+  dateModified: '2026-04-10',
+  author: { '@type': 'Organization', name: 'ReflexGauge Telemetry Lab', url: SITE.url },
+  publisher: { '@type': 'Organization', name: 'ReflexGauge', url: SITE.url },
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: page.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.metaDesc}
+  ogImage={scoreOgImage}
+  jsonLd={[breadcrumbLd, articleLd, faqLd]}
+  hideNextSteps={true}
+>
+  <article class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:py-10 text-[#F3F4F6]">
+    <!-- Breadcrumbs -->
+    <nav aria-label="Breadcrumb" class="mb-5 flex flex-wrap items-center gap-2 text-xs text-[#94A3B8]">
+      <a href="/" class="hover:text-[#00E5A0] transition-colors">Home</a>
+      <span>/</span>
+      <a href="/benchmarks/" class="hover:text-[#00E5A0] transition-colors">Benchmarks</a>
+      <span>/</span>
+      <a href={primaryToolHref} class="hover:text-[#00E5A0] transition-colors">{categoryName}</a>
+      <span>/</span>
+      <span class="text-[#F3F4F6] font-mono">{page.value} {page.unit}</span>
+    </nav>
+
+    <!-- Score Hero + Telemetry Gauge -->
+    <header class="mf-card mb-5 sm:mb-7 p-4 sm:p-8 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 mb-3 sm:mb-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class={`inline-flex items-center rounded-lg border px-2.5 py-1 font-mono text-xs font-bold tracking-wider ${rankBadgeClass}`}>
+            RANK {page.rank}
+          </span>
+          <span class="inline-flex items-center rounded-lg border border-[#1F2937] bg-[#0B0F17] px-2.5 py-1 font-mono text-xs text-[#38BDF8]">
+            {page.percentile}th Pct (Top {topPercent}%)
+          </span>
+          <span class="hidden sm:inline-flex items-center rounded-lg border border-[#1F2937] bg-[#0B0F17] px-3 py-1 text-xs text-[#94A3B8]">
+            {page.tierName}
+          </span>
+        </div>
+        <a
+          href="#live-score-test"
+          class="inline-flex items-center gap-1 rounded-lg bg-[#00E5A0] px-3 py-1.5 font-mono text-xs font-bold text-[#070B12] sm:hidden"
+        >
+          ⚡ Test Yourself Live ↓
+        </a>
+        <a
+          href={primaryToolHref}
+          class="hidden sm:inline-flex text-xs font-mono text-[#00E5A0] hover:underline"
+        >
+          Full {categoryName} Lab &rarr;
+        </a>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#F3F4F6] mb-2.5 sm:mb-3">
+        Is {page.value} {page.unit} {categoryName} Good?
+      </h1>
+
+      <p class="text-sm sm:text-lg leading-relaxed text-[#CBD5E1] mb-4 sm:mb-6">
+        {page.uniqueIntro}
+      </p>
+
+      <!-- Visual Percentile Bar -->
+      <div class="rounded-xl bg-[#0B0F17] border border-[#1F2937] p-4">
+        <div class="flex items-center justify-between text-xs font-mono mb-2">
+          <span class="text-[#94A3B8]">GLOBAL DISTRIBUTION POSITION (2026 DATASET)</span>
+          <span class="text-[#00E5A0] font-semibold">Faster than {page.percentile}% of users</span>
+        </div>
+        <div class="h-2.5 w-full rounded-full bg-[#1F2937] overflow-hidden">
+          <div
+            class="h-full rounded-full bg-gradient-to-r from-[#38BDF8] to-[#00E5A0]"
+            style={`width: ${Math.max(4, Math.min(99.5, page.percentile))}%`}
+          ></div>
+        </div>
+        <div class="mt-2 flex justify-between text-[11px] font-mono text-[#64748B]">
+          <span>C Tier (0–25%)</span>
+          <span>B Tier (50% Median)</span>
+          <span>A Tier (75%)</span>
+          <span>S / S+ (90–99.9%)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Interactive Test Embedded Above the Fold -->
+    <section id="live-score-test" class="mb-8 scroll-mt-16" data-mf-track="tool-workbench">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xl font-bold text-[#F3F4F6]">
+          Test Yourself Live: Can You Beat {page.value} {page.unit}?
+        </h2>
+        <span class="font-mono text-xs text-[#00E5A0]">LIVE TELEMETRY</span>
+      </div>
+
+      {page.kind === 'reaction' && <ReactionArena compact={true} />}
+      {page.kind === 'cps' && <CpsArena defaultDuration={5} />}
+      {page.kind === 'typing' && <SecondaryArenas mode="typing" />}
+    </section>
+
+    <AdSlot slot="below-tool" label="Sponsor" />
+
+    <!-- Benchmark Comparison Table -->
+    <section class="my-8 mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+      <h2 class="text-2xl font-bold text-[#F3F4F6] mb-3">
+        How {page.value} {page.unit} Compares to Global Benchmarks
+      </h2>
+      <p class="text-sm sm:text-base leading-relaxed text-[#CBD5E1] mb-5">
+        {page.benchmarkNote}
+      </p>
+
+      <div class="overflow-x-auto rounded-xl border border-[#1F2937]">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead class="bg-[#0B0F17] text-xs uppercase tracking-wider font-mono text-[#94A3B8]">
+            <tr>
+              <th class="px-4 py-3 border-b border-[#1F2937]">Reference Cohort</th>
+              <th class="px-4 py-3 border-b border-[#1F2937]">Benchmark</th>
+              <th class="px-4 py-3 border-b border-[#1F2937]">Delta vs {page.value} {page.unit}</th>
+              <th class="px-4 py-3 border-b border-[#1F2937]">Measurement Context</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#1F2937]">
+            {benchmarkRows.map((row, idx) => (
+              <tr class={idx === 0 ? 'bg-[#00E5A0]/10 font-semibold text-[#F3F4F6]' : 'hover:bg-[#0B0F17]/60 text-[#CBD5E1]'}>
+                <td class="px-4 py-3">{row.cohort}</td>
+                <td class="px-4 py-3 font-mono text-[#00E5A0]">{row.score}</td>
+                <td class="px-4 py-3 font-mono text-[#38BDF8]">{row.delta}</td>
+                <td class="px-4 py-3 text-xs text-[#94A3B8]">{row.context}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <p class="mt-4 text-xs sm:text-sm leading-relaxed text-[#94A3B8]">
+        Telemetry Note (2026): Every ReflexGauge benchmark captures raw browser input timestamps via high-resolution <code class="font-mono text-[#38BDF8]">performance.now()</code> down to 0.1 ms precision. Because a 60 Hz display scans once every 16.67 ms and Bluetooth peripherals introduce 12 ms to 24 ms of packet jitter, repeat your run across 3 sessions of 5 minutes spaced across the day to separate hardware overhead from true biological speed.
+      </p>
+    </section>
+
+    <!-- Hardware & Training Protocol Grid -->
+    <div class="grid gap-6 md:grid-cols-2 my-8">
+      <section class="mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+        <h2 class="text-xl font-bold text-[#F3F4F6] mb-3">
+          Hardware &amp; Pipeline Impact at {page.value} {page.unit}
+        </h2>
+        <p class="text-sm leading-relaxed text-[#CBD5E1] mb-4">
+          {page.hardwareTip}
+        </p>
+        <ul class="space-y-2.5 text-sm text-[#94A3B8] list-disc pl-5">
+          {diagnosticChecklist.slice(0, 2).map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+        <h2 class="text-xl font-bold text-[#F3F4F6] mb-3">
+          Structured Training Drill to Improve
+        </h2>
+        <p class="text-sm leading-relaxed text-[#CBD5E1] mb-4">
+          {page.trainingDrill}
+        </p>
+        <ul class="space-y-2.5 text-sm text-[#94A3B8] list-disc pl-5">
+          {diagnosticChecklist.slice(2, 4).map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
+    <!-- Contextual Hardware / Gear Strip -->
+    <ContextualGearStrip context={gearContext} lang="en" sourcePage={`score_${page.slug}`} />
+
+    <!-- Neighboring Scores Matrix (8 internal links) -->
+    <section class="my-8 mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 class="text-xl font-bold text-[#F3F4F6]">
+          Compare Nearby {categoryName} Scores
+        </h2>
+        <a href="/benchmarks/" class="text-xs font-mono text-[#38BDF8] hover:underline">
+          View All 56 Score Pages &rarr;
+        </a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {neighbors.map((n) => (
+          <a
+            href={`/score/${n.slug}/`}
+            class="group rounded-xl border border-[#1F2937] bg-[#0B0F17] p-3.5 transition hover:border-[#00E5A0]/60"
+          >
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono text-base font-bold text-[#F3F4F6] group-hover:text-[#00E5A0]">
+                {n.value} {n.unit}
+              </span>
+              <span class="font-mono text-[11px] text-[#38BDF8]">{n.rank}</span>
+            </div>
+            <div class="text-xs text-[#94A3B8]">
+              {n.percentile}th pct &middot; {n.tierName}
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Related Deep Comparisons & Research Guide -->
+    <section class="my-8 grid gap-4 md:grid-cols-2">
+      <div class="mf-card p-5 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+        <div class="font-mono text-xs uppercase tracking-wider text-[#38BDF8] mb-2">
+          Head-to-Head Comparisons
+        </div>
+        <ul class="space-y-2.5">
+          {relatedCompares.map((c) => (
+            <li>
+              <a
+                href={`/compare/${c.slug}/`}
+                class="text-sm font-medium text-[#F3F4F6] hover:text-[#00E5A0] transition-colors flex items-center justify-between gap-2"
+              >
+                <span>{c.h1}</span>
+                <span class="font-mono text-xs text-[#94A3B8]">&rarr;</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="mf-card p-5 bg-[#131A26] border border-[#1F2937] rounded-2xl flex flex-col justify-between">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-wider text-[#00E5A0] mb-2">
+            Deep Research Guide
+          </div>
+          <h3 class="text-base font-bold text-[#F3F4F6] mb-2">
+            <a href={`/benchmarks/${relatedGuide.slug}/`} class="hover:text-[#00E5A0] transition-colors">
+              {relatedGuide.title}
+            </a>
+          </h3>
+          <p class="text-xs text-[#94A3B8] leading-relaxed mb-3">
+            {relatedGuide.metaDesc}
+          </p>
+        </div>
+        <a
+          href={`/benchmarks/${relatedGuide.slug}/`}
+          class="inline-flex items-center gap-1.5 text-xs font-mono text-[#00E5A0] hover:underline"
+        >
+          Read Full Research Guide ({relatedGuide.readTime}) &rarr;
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="my-8 mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl" data-mf-track="faq">
+      <h2 class="text-2xl font-bold text-[#F3F4F6] mb-4">
+        Frequently Asked Questions About {page.value} {page.unit}
+      </h2>
+      <div class="divide-y divide-[#1F2937]">
+        {page.faqs.map((faq) => (
+          <details class="group py-4" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between text-base font-semibold text-[#F3F4F6]">
+              <span>{faq.q}</span>
+              <span class="ml-3 font-mono text-[#00E5A0] text-sm">+</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#CBD5E1]">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>

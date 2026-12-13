@@ -1,0 +1,1098 @@
+---
+interface Props {
+  lang?: string;
+  ui?: Record<string, string>;
+}
+
+const { lang = 'en', ui = {} } = Astro.props;
+
+const I18N: Record<string, Record<string, string>> = {
+  en: {
+    eyebrow: 'ISO 7029 ACOUSTIC LAB · PURE SINE OSCILLATOR',
+    safetyNote: 'Keep volume moderate — use headphones for best accuracy',
+    volumeLabel: 'Output Gain',
+    tabStep: 'Step Frequencies',
+    tabSweep: 'Live Sweep (8–20 kHz)',
+    playHint: 'Tap a frequency to audition, then confirm below:',
+    playing: 'PLAYING TONE',
+    silent: 'READY · TAP FREQUENCY',
+    stopTone: '■ Stop Tone',
+    canHear: '✓ I Can Hear It',
+    cantHear: '✕ Can’t Hear It',
+    startSweep: '▶ Start 8 → 20 kHz Sweep',
+    lostTone: '⏹ Stop — I Lost the Tone',
+    maxHzLabel: 'Max Audible Ceiling',
+    earAgeLabel: 'Estimated Ear Age',
+    isoTitle: 'ISO 7029 PRESBYCUSIS AGE CURVE',
+    exportPassport: '⬇ Export Skill Passport PNG',
+    reset: 'Reset',
+    yearsOld: 'Years Old',
+    challengeFriend: '⚔ Challenge a Friend',
+    copyScorecard: '📋 Copy Scorecard',
+    copiedShort: '✓ Copied!',
+    copiedChallenge: 'Hearing Duel link copied! Send it to a friend.',
+    previewPassport: 'Preview Passport',
+    radarNext: 'Radar {cal}/6 calibrated — Play Today’s Daily Reflex Gauntlet next →',
+  },
+  es: {
+    eyebrow: 'LABORATORIO ACÚSTICO ISO 7029 · ONDA SENOIDAL PURA',
+    safetyNote: 'Mantén un volumen moderado — usa auriculares para mayor precisión',
+    volumeLabel: 'Volumen',
+    tabStep: 'Frecuencias por pasos',
+    tabSweep: 'Barrido continuo (8–20 kHz)',
+    playHint: 'Toca una frecuencia para escucharla y confirma abajo:',
+    playing: 'REPRODUCIENDO TONO',
+    silent: 'LISTO · ELIGE FRECUENCIA',
+    stopTone: '■ Detener tono',
+    canHear: '✓ Lo escucho',
+    cantHear: '✕ No lo escucho',
+    startSweep: '▶ Iniciar barrido 8 → 20 kHz',
+    lostTone: '⏹ Parar — Dejé de oírlo',
+    maxHzLabel: 'Frecuencia máxima',
+    earAgeLabel: 'Edad auditiva est.',
+    isoTitle: 'CURVA DE EDAD AUDITIVA ISO 7029',
+    exportPassport: '⬇ Exportar Pasaporte PNG',
+    reset: 'Reiniciar',
+    yearsOld: 'años',
+    challengeFriend: '⚔ Retar a un amigo',
+    copyScorecard: '📋 Copiar tarjeta',
+    copiedShort: '✓ ¡Copiado!',
+    copiedChallenge: '¡Enlace de duelo auditivo copiado!',
+    previewPassport: 'Ver pasaporte',
+    radarNext: 'Radar {cal}/6 calibrado — Juega el Desafío Diario →',
+  },
+  pt: {
+    eyebrow: 'LAB ACÚSTICO ISO 7029 · OSCILADOR SENOIDAL',
+    safetyNote: 'Mantenha o volume moderado — use fones de ouvido para precisão',
+    volumeLabel: 'Volume',
+    tabStep: 'Frequências em etapas',
+    tabSweep: 'Varredura contínua (8–20 kHz)',
+    playHint: 'Toque em uma frequência para ouvir e confirme abaixo:',
+    playing: 'TOCANDO TOM',
+    silent: 'PRONTO · ESCOLHA FREQUÊNCIA',
+    stopTone: '■ Parar som',
+    canHear: '✓ Consigo ouvir',
+    cantHear: '✕ Não ouço',
+    startSweep: '▶ Iniciar varredura 8 → 20 kHz',
+    lostTone: '⏹ Parar — Perdi o som',
+    maxHzLabel: 'Teto audível',
+    earAgeLabel: 'Idade auditiva est.',
+    isoTitle: 'CURVA DE IDADE AUDITIVA ISO 7029',
+    exportPassport: '⬇ Exportar Passaporte PNG',
+    reset: 'Reiniciar',
+    yearsOld: 'anos',
+    challengeFriend: '⚔ Desafiar amigo',
+    copyScorecard: '📋 Copiar placar',
+    copiedShort: '✓ Copiado!',
+    copiedChallenge: 'Link de duelo auditivo copiado!',
+    previewPassport: 'Ver passaporte',
+    radarNext: 'Radar {cal}/6 calibrado — Jogue o Desafio Diário →',
+  },
+  ja: {
+    eyebrow: 'ISO 7029 音響ラボ · 純粋サイン波オシレーター',
+    safetyNote: '音量は控えめに設定し、イヤホン/ヘッドホンで計測してください',
+    volumeLabel: '出力音量',
+    tabStep: 'ステップ周波数テスト',
+    tabSweep: '連続スイープ (8–20 kHz)',
+    playHint: '周波数をタップして再生し、聞こえるか判定してください：',
+    playing: '再生中',
+    silent: '待機中 · 周波数を選択',
+    stopTone: '■ 音を止める',
+    canHear: '✓ 聞こえる',
+    cantHear: '✕ 聞こえない',
+    startSweep: '▶ 8 → 20 kHz スイープ開始',
+    lostTone: '⏹ 停止 — 音が消えた',
+    maxHzLabel: '最高可聴周波数',
+    earAgeLabel: '推定耳年齢',
+    isoTitle: 'ISO 7029 聴力年齢カーブ',
+    exportPassport: '⬇ スキルパスポートPNG出力',
+    reset: 'リセット',
+    yearsOld: '歳相当',
+    challengeFriend: '⚔ 友達に挑戦状',
+    copyScorecard: '📋 スコアをコピー',
+    copiedShort: '✓ コピー済',
+    copiedChallenge: '耳年齢対戦リンクをコピーしました！',
+    previewPassport: 'パスポートを見る',
+    radarNext: 'レーダー {cal}/6 完了 — 今日のデイリー挑戦へ →',
+  },
+  de: {
+    eyebrow: 'ISO 7029 AKUSTIK-LAB · REINER SINUSTON',
+    safetyNote: 'Lautstärke moderat halten — Kopfhörer für beste Genauigkeit',
+    volumeLabel: 'Lautstärke',
+    tabStep: 'Stufen-Frequenzen',
+    tabSweep: 'Live-Sweep (8–20 kHz)',
+    playHint: 'Frequenz antippen zum Abspielen, dann unten bestätigen:',
+    playing: 'TON AKTIV',
+    silent: 'BEREIT · FREQUENZ WÄHLEN',
+    stopTone: '■ Ton stoppen',
+    canHear: '✓ Ich höre ihn',
+    cantHear: '✕ Nicht hörbar',
+    startSweep: '▶ 8 → 20 kHz Sweep starten',
+    lostTone: '⏹ Stopp — Ton nicht mehr hörbar',
+    maxHzLabel: 'Hörgrenze (Hz)',
+    earAgeLabel: 'Geschätztes Ohralter',
+    isoTitle: 'ISO 7029 HÖRALTER-KURVE',
+    exportPassport: '⬇ Skill-Pass als PNG',
+    reset: 'Zurücksetzen',
+    yearsOld: 'Jahre',
+    challengeFriend: '⚔ Freund herausfordern',
+    copyScorecard: '📋 Score kopieren',
+    copiedShort: '✓ Kopiert!',
+    copiedChallenge: 'Hörtest-Duell-Link kopiert!',
+    previewPassport: 'Pass ansehen',
+    radarNext: 'Radar {cal}/6 kalibriert — Weiter zur Daily Challenge →',
+  },
+  fr: {
+    eyebrow: 'LABO ACOUSTIQUE ISO 7029 · SINUSOÏDE PURE',
+    safetyNote: 'Gardez un volume modéré — utilisez un casque pour plus de précision',
+    volumeLabel: 'Volume',
+    tabStep: 'Paliers de fréquence',
+    tabSweep: 'Balayage continu (8–20 kHz)',
+    playHint: 'Touchez une fréquence pour l’écouter, puis confirmez :',
+    playing: 'SON ACTIF',
+    silent: 'PRÊT · CHOISISSEZ UNE FRÉQUENCE',
+    stopTone: '■ Arrêter le son',
+    canHear: '✓ Je l’entends',
+    cantHear: '✕ Inaudible',
+    startSweep: '▶ Lancer balayage 8 → 20 kHz',
+    lostTone: '⏹ Stop — Je ne l’entends plus',
+    maxHzLabel: 'Seuil maximal',
+    earAgeLabel: 'Âge auditif est.',
+    isoTitle: 'COURBE D’ÂGE AUDITIF ISO 7029',
+    exportPassport: '⬇ Exporter Passeport PNG',
+    reset: 'Réinitialiser',
+    yearsOld: 'ans',
+    challengeFriend: '⚔ Défier un ami',
+    copyScorecard: '📋 Copier le score',
+    copiedShort: '✓ Copié !',
+    copiedChallenge: 'Lien de duel auditif copié !',
+    previewPassport: 'Aperçu passeport',
+    radarNext: 'Radar {cal}/6 calibré — Jouez au Défi du Jour →',
+  },
+  ko: {
+    eyebrow: 'ISO 7029 음향 랩 · 순수 사인파 발진기',
+    safetyNote: '볼륨을 적당히 낮추고 이어폰/헤드폰으로 측정하세요',
+    volumeLabel: '출력 볼륨',
+    tabStep: '단계별 주파수',
+    tabSweep: '연속 스윕 (8–20 kHz)',
+    playHint: '주파수를 눌러 재생한 뒤 아래에서 선택하세요:',
+    playing: '재생 중',
+    silent: '대기 · 주파수 선택',
+    stopTone: '■ 소리 중지',
+    canHear: '✓ 들립니다',
+    cantHear: '✕ 안 들립니다',
+    startSweep: '▶ 8 → 20 kHz 스윕 시작',
+    lostTone: '⏹ 정지 — 소리가 끊겼어요',
+    maxHzLabel: '최대 가청 주파수',
+    earAgeLabel: '추정 귀 나이',
+    isoTitle: 'ISO 7029 청력 나이 커브',
+    exportPassport: '⬇ 스킬 패스포트 PNG 저장',
+    reset: '초기화',
+    yearsOld: '세 수준',
+    challengeFriend: '⚔ 친구에게 도전',
+    copyScorecard: '📋 기록 복사',
+    copiedShort: '✓ 복사됨!',
+    copiedChallenge: '청력 대결 링크가 복사되었습니다!',
+    previewPassport: '패스포트 미리보기',
+    radarNext: '레이더 {cal}/6 완료 — 오늘의 데일리 챌린지 도전 →',
+  },
+  zh: {
+    eyebrow: 'ISO 7029 声学实验室 · 纯正弦波发生器',
+    safetyNote: '请保持适中音量 — 佩戴耳机测试最准确',
+    volumeLabel: '输出音量',
+    tabStep: '阶梯频率测试',
+    tabSweep: '连续扫频 (8–20 kHz)',
+    playHint: '点击下方频率试听，并确认能否听见：',
+    playing: '正在发声',
+    silent: '就绪 · 点击频率试听',
+    stopTone: '■ 停止发声',
+    canHear: '✓ 我能听见',
+    cantHear: '✕ 听不见了',
+    startSweep: '▶ 开始 8 → 20 kHz 连续扫频',
+    lostTone: '⏹ 停止 — 我听不见了',
+    maxHzLabel: '最高可听频率',
+    earAgeLabel: '推算听力年龄',
+    isoTitle: 'ISO 7029 听力年龄对照曲线',
+    exportPassport: '⬇ 导出技能护照 PNG',
+    reset: '重置',
+    yearsOld: '岁',
+    challengeFriend: '⚔ 挑战好友',
+    copyScorecard: '📋 复制战绩卡',
+    copiedShort: '✓ 已复制',
+    copiedChallenge: '听力挑战链接已复制！',
+    previewPassport: '预览技能护照',
+    radarNext: '雷达已校准 {cal}/6 — 下一关：今日三关挑战 →',
+  },
+};
+
+const FREQS = [8000, 10000, 12000, 14000, 15000, 16000, 17000, 18000, 19000, 20000];
+const ISO_BARS = [
+  { hz: 8000, age: '65+', pct: 25 },
+  { hz: 10000, age: '~58', pct: 35 },
+  { hz: 12000, age: '~50', pct: 48 },
+  { hz: 14000, age: '~41', pct: 60 },
+  { hz: 15000, age: '~34', pct: 70 },
+  { hz: 16000, age: '~27', pct: 80 },
+  { hz: 17000, age: '~22', pct: 90 },
+  { hz: 18000, age: '~18', pct: 100 },
+];
+
+const t = { ...(I18N[lang] || I18N.en), ...ui };
+const uid = `rg-hear-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<section
+  id={uid}
+  class="rg-hearing-shell w-full max-w-full overflow-x-clip"
+  data-mf-track="tool-workbench"
+  data-lang={lang}
+  data-t={JSON.stringify(t)}
+>
+  <!-- Optional Hearing Friend Duel Banner -->
+  <div
+    data-el="duel-banner"
+    class="hidden mb-3 rounded-xl border border-[#38BDF8]/40 bg-[#131A26] px-3.5 py-2.5 text-xs sm:text-sm text-[#F3F4F6] shadow-[0_0_24px_rgba(56,189,248,0.12)]"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="shrink-0 rounded-md bg-[#38BDF8]/15 px-2 py-0.5 font-mono text-xs font-bold text-[#38BDF8]">⚔ DUEL</span>
+        <span data-el="duel-text" class="truncate font-medium"></span>
+      </div>
+      <span data-el="duel-verdict" class="hidden rounded-md px-2.5 py-0.5 font-mono text-xs font-bold"></span>
+    </div>
+  </div>
+
+  <div class="rounded-2xl border border-[#1F2937] bg-[#131A26] p-3 sm:p-4 shadow-[0_18px_50px_rgba(0,0,0,0.45)]">
+    <!-- Top Header + Mode Tabs -->
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block h-2 w-2 rounded-full bg-[#38BDF8] shadow-[0_0_10px_#38BDF8]"></span>
+        <span class="font-mono text-[11px] uppercase tracking-widest text-[#94A3B8]">{t.eyebrow}</span>
+      </div>
+      <div class="flex items-center gap-1.5 rounded-lg border border-[#1F2937] bg-[#0B0F17] p-1">
+        <button
+          type="button"
+          name="hearing_mode_step"
+          data-mode="step"
+          class="rg-mode-btn cursor-pointer rounded-md bg-[#00E5A0]/15 px-2.5 py-1 font-mono text-xs font-bold text-[#00E5A0] transition"
+        >
+          {t.tabStep}
+        </button>
+        <button
+          type="button"
+          name="hearing_mode_sweep"
+          data-mode="sweep"
+          class="rg-mode-btn cursor-pointer rounded-md px-2.5 py-1 font-mono text-xs font-bold text-[#94A3B8] transition hover:text-[#F3F4F6]"
+        >
+          {t.tabSweep}
+        </button>
+      </div>
+    </div>
+
+    <!-- Safety Volume Slider -->
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#FACC15]/30 bg-[#0B0F17] px-3 py-2">
+      <div class="flex items-center gap-2 text-xs text-[#FACC15]">
+        <span aria-hidden="true">🎧</span>
+        <span class="font-medium">{t.safetyNote}</span>
+      </div>
+      <label class="flex items-center gap-2 font-mono text-xs text-[#F3F4F6]">
+        <span class="text-[#94A3B8]">{t.volumeLabel}</span>
+        <input
+          type="range"
+          name="hearing_volume_slider"
+          data-el="vol-slider"
+          min="5"
+          max="60"
+          value="25"
+          class="h-1.5 w-24 accent-[#00E5A0] cursor-pointer"
+        />
+        <span data-el="vol-readout" class="w-9 text-right text-[#00E5A0]">25%</span>
+      </label>
+    </div>
+
+    <!-- Live Waveform Display Canvas -->
+    <div class="relative mb-3 overflow-hidden rounded-xl border border-[#1F2937] bg-[#0B0F17] p-3">
+      <div class="mb-1.5 flex items-center justify-between">
+        <span
+          data-el="osc-status"
+          class="rounded-md border border-[#1F2937] bg-[#131A26] px-2 py-0.5 font-mono text-[11px] font-bold text-[#94A3B8]"
+        >
+          {t.silent}
+        </span>
+        <span data-el="osc-hz" class="font-mono text-xl sm:text-2xl font-extrabold text-[#38BDF8]">
+          12,000 Hz
+        </span>
+      </div>
+      <canvas
+        data-el="wave-canvas"
+        width="640"
+        height="88"
+        class="h-[72px] sm:h-[88px] w-full rounded-lg bg-[#080C12]"
+      ></canvas>
+    </div>
+
+    <!-- MODE 1: STEP FREQUENCY TESTER -->
+    <div data-panel="step">
+      <p class="mb-2 text-xs text-[#94A3B8]">{t.playHint}</p>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-2">
+        {FREQS.map((hz) => (
+          <button
+            type="button"
+            name={`play_freq_${hz}`}
+            data-freq={hz}
+            class="rg-freq-btn cursor-pointer rounded-xl border border-[#1F2937] bg-[#0B0F17] px-2 py-2.5 text-center transition hover:border-[#38BDF8]/60"
+          >
+            <div class="font-mono text-sm font-extrabold text-[#F3F4F6]">
+              {(hz / 1000).toFixed(0)} kHz
+            </div>
+            <div class="font-mono text-[10px] text-[#94A3B8]">{hz.toLocaleString()} Hz</div>
+          </button>
+        ))}
+      </div>
+
+      <div class="mt-3 grid grid-cols-3 gap-2">
+        <button
+          type="button"
+          name="hearing_stop_tone"
+          data-el="btn-stop-step"
+          class="cursor-pointer rounded-xl border border-[#1F2937] bg-[#0B0F17] px-2.5 py-2.5 text-xs sm:text-sm font-bold text-[#94A3B8] transition hover:border-[#F3F4F6] hover:text-[#F3F4F6]"
+        >
+          {t.stopTone}
+        </button>
+        <button
+          type="button"
+          name="hearing_can_hear"
+          data-el="btn-can-hear"
+          class="cursor-pointer rounded-xl border border-[#00E5A0]/50 bg-[#00E5A0]/15 px-2.5 py-2.5 text-xs sm:text-sm font-extrabold text-[#00E5A0] transition hover:bg-[#00E5A0]/25"
+        >
+          {t.canHear}
+        </button>
+        <button
+          type="button"
+          name="hearing_cant_hear"
+          data-el="btn-cant-hear"
+          class="cursor-pointer rounded-xl border border-[#FF3B5C]/50 bg-[#FF3B5C]/15 px-2.5 py-2.5 text-xs sm:text-sm font-extrabold text-[#FF3B5C] transition hover:bg-[#FF3B5C]/25"
+        >
+          {t.cantHear}
+        </button>
+      </div>
+    </div>
+
+    <!-- MODE 2: CONTINUOUS SWEEP -->
+    <div data-panel="sweep" class="hidden">
+      <div class="mb-2 h-2.5 w-full overflow-hidden rounded-full border border-[#1F2937] bg-[#0B0F17]">
+        <div
+          data-el="sweep-bar"
+          class="h-full bg-gradient-to-r from-[#38BDF8] via-[#00E5A0] to-[#FACC15]"
+          style="width: 0%;"
+        ></div>
+      </div>
+      <div class="mb-3 flex justify-between font-mono text-[10px] text-[#94A3B8]">
+        <span>8,000 Hz</span>
+        <span>12,000 Hz</span>
+        <span>16,000 Hz</span>
+        <span>20,000 Hz</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button
+          type="button"
+          name="hearing_start_sweep"
+          data-el="btn-start-sweep"
+          class="cursor-pointer rounded-xl bg-[#38BDF8] px-4 py-3 text-sm font-extrabold text-[#0B0F17] transition hover:brightness-110"
+        >
+          {t.startSweep}
+        </button>
+        <button
+          type="button"
+          name="hearing_stop_sweep"
+          data-el="btn-stop-sweep"
+          disabled
+          class="cursor-pointer rounded-xl border border-[#FF3B5C]/50 bg-[#FF3B5C]/15 px-4 py-3 text-sm font-extrabold text-[#FF3B5C] transition hover:bg-[#FF3B5C]/25 disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          {t.lostTone}
+        </button>
+      </div>
+    </div>
+
+    <!-- Instant Readout + ISO 7029 Chart -->
+    <div class="mt-3 grid grid-cols-2 gap-2 rounded-xl border border-[#1F2937] bg-[#0B0F17] p-3 text-center">
+      <div>
+        <div class="font-mono text-[10px] uppercase tracking-wider text-[#94A3B8]">{t.maxHzLabel}</div>
+        <div data-el="out-hz" class="font-mono text-xl sm:text-2xl font-extrabold text-[#00E5A0]">—</div>
+      </div>
+      <div class="border-l border-[#1F2937]">
+        <div class="font-mono text-[10px] uppercase tracking-wider text-[#94A3B8]">{t.earAgeLabel}</div>
+        <div data-el="out-age" class="font-mono text-xl sm:text-2xl font-extrabold text-[#FACC15]">—</div>
+      </div>
+    </div>
+
+    <div data-el="out-note" class="mt-2 text-center text-xs text-[#94A3B8] min-h-[1rem]"></div>
+
+    <!-- ISO 7029 Visual Age Curve -->
+    <div class="mt-2 rounded-xl border border-[#1F2937] bg-[#0B0F17] p-3">
+      <div class="mb-2 font-mono text-[10px] uppercase tracking-wider text-[#94A3B8]">{t.isoTitle}</div>
+      <div class="grid grid-cols-8 gap-1 items-end h-16">
+        {ISO_BARS.map((b) => (
+          <div class="flex flex-col items-center justify-end h-full gap-1">
+            <div
+              data-iso-hz={b.hz}
+              class="rg-iso-bar w-full rounded-t-sm bg-[#1F2937] transition-colors"
+              style={`height:${b.pct}%;`}
+            ></div>
+            <span class="font-mono text-[9px] text-[#94A3B8] leading-none">{b.age}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Post-Result Hardware Diagnosis + Next-Test Radar Strip -->
+    <div data-el="hearing-post-panel" class="hidden mt-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#38BDF8]/30 bg-[#0B0F17] px-3 py-2.5">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#38BDF8]">
+            <span>ACOUSTIC DRIVER DIAGNOSIS</span>
+            <span class="rounded border border-[#1F2937] bg-[#131A26] px-1.5 py-0.5 text-[9px] text-[#94A3B8]">Sponsored · FTC</span>
+          </div>
+          <p class="mt-0.5 text-xs text-[#F3F4F6] leading-snug">
+            Laptop speakers roll off sharply around 13–15 kHz — closed-back 27 kHz dual-chamber drivers reveal your true high-frequency hearing ceiling.
+          </p>
+        </div>
+        <a
+          href="/api/go?p=hyperx-cloud-alpha&from=hearing:post_diag"
+          target="_blank"
+          rel="sponsored nofollow noopener"
+          class="shrink-0 rounded-lg border border-[#00E5A0]/45 bg-[#00E5A0]/15 px-3 py-1.5 font-mono text-xs font-bold text-[#00E5A0] transition hover:bg-[#00E5A0]/25"
+        >
+          HyperX Cloud Alpha →
+        </a>
+      </div>
+
+      <a
+        data-el="hearing-next-radar"
+        href="/daily/"
+        class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#1F2937] bg-[#0B0F17] px-3 py-2 text-xs transition hover:border-[#00E5A0]/50"
+      >
+        <div class="flex items-center gap-2 min-w-0">
+          <span data-el="hearing-radar-pill" class="shrink-0 rounded-md bg-[#00E5A0]/15 px-2 py-0.5 font-mono text-[11px] font-bold text-[#00E5A0]">1/6</span>
+          <span data-el="hearing-radar-prompt" class="text-[#F3F4F6] font-medium">Play Today’s Daily Reflex Gauntlet next →</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Bottom Action Strip -->
+    <div class="mt-3 flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        name="reset_hearing_test"
+        data-el="btn-reset"
+        class="cursor-pointer rounded-xl border border-[#1F2937] bg-[#0B0F17] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#F3F4F6] transition hover:border-[#94A3B8]"
+      >
+        ↻ {t.reset}
+      </button>
+      <button
+        type="button"
+        name="export_skill_passport"
+        data-el="btn-passport"
+        class="flex-1 min-w-[155px] cursor-pointer rounded-xl border border-[#1F2937] bg-[#0B0F17] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#94A3B8] transition hover:border-[#38BDF8]/50 hover:text-[#F3F4F6]"
+      >
+        {t.previewPassport || 'Preview Passport'} (0/6)
+      </button>
+      <button
+        type="button"
+        name="copy_hearing_scorecard"
+        data-el="btn-copy-scorecard"
+        class="cursor-pointer rounded-xl border border-[#00E5A0]/40 bg-[#00E5A0]/10 px-3 py-2.5 text-xs sm:text-sm font-semibold text-[#00E5A0] transition hover:bg-[#00E5A0]/20"
+      >
+        {t.copyScorecard || '📋 Copy Scorecard'}
+      </button>
+      <button
+        type="button"
+        name="challenge_friend_hearing"
+        data-el="btn-challenge"
+        class="cursor-pointer rounded-xl border border-[#38BDF8]/40 bg-[#38BDF8]/10 px-3 py-2.5 text-xs sm:text-sm font-semibold text-[#38BDF8] transition hover:bg-[#38BDF8]/20"
+      >
+        {t.challengeFriend || '⚔ Challenge a Friend'}
+      </button>
+    </div>
+
+    <div
+      data-el="toast"
+      role="status"
+      aria-live="polite"
+      class="hidden mt-2 rounded-lg border border-[#00E5A0]/30 bg-[#00E5A0]/10 px-3 py-1.5 text-center font-mono text-xs text-[#00E5A0]"
+    ></div>
+  </div>
+</section>
+
+<style>
+  .rg-hearing-shell {
+    font-family: 'Manrope', var(--mf-font-sans, -apple-system, BlinkMacSystemFont, sans-serif);
+  }
+  .rg-hearing-shell .font-mono {
+    font-family: 'Fira Code', var(--mf-font-mono, ui-monospace, monospace);
+  }
+</style>
+
+<script>
+  import {
+    computeOverallPassportRank,
+    evalHearingAge,
+    readPassport,
+    savePassportMetric,
+  } from '../lib/benchmark-math';
+
+  function countCalibratedAxes(): number {
+    const r = computeOverallPassportRank(readPassport()).radarScores;
+    return [r.reaction, r.cps, r.aim, r.color, r.hearing, r.cognition].filter((v) => v > 0).length;
+  }
+
+  function emitTrack(event: string, payload: Record<string, unknown>) {
+    (window as unknown as { mfTrack?: (e: string, p?: Record<string, unknown>) => void }).mfTrack?.(event, payload);
+  }
+
+  function initHearingArenas() {
+    document.querySelectorAll<HTMLElement>('.rg-hearing-shell').forEach((root) => {
+      if (root.dataset.initialized === '1') return;
+      root.dataset.initialized = '1';
+
+      const lang = root.dataset.lang || 'en';
+      const prefix = lang && lang !== 'en' ? `/${lang}` : '';
+      const t: Record<string, string> = JSON.parse(root.dataset.t || '{}');
+      const modeBtns = root.querySelectorAll<HTMLButtonElement>('.rg-mode-btn');
+      const panelStep = root.querySelector<HTMLElement>('[data-panel="step"]');
+      const panelSweep = root.querySelector<HTMLElement>('[data-panel="sweep"]');
+      const volSlider = root.querySelector<HTMLInputElement>('[data-el="vol-slider"]');
+      const volReadout = root.querySelector<HTMLElement>('[data-el="vol-readout"]');
+      const oscStatus = root.querySelector<HTMLElement>('[data-el="osc-status"]');
+      const oscHz = root.querySelector<HTMLElement>('[data-el="osc-hz"]');
+      const canvas = root.querySelector<HTMLCanvasElement>('[data-el="wave-canvas"]');
+      const freqBtns = root.querySelectorAll<HTMLButtonElement>('.rg-freq-btn');
+      const btnStopStep = root.querySelector<HTMLButtonElement>('[data-el="btn-stop-step"]');
+      const btnCanHear = root.querySelector<HTMLButtonElement>('[data-el="btn-can-hear"]');
+      const btnCantHear = root.querySelector<HTMLButtonElement>('[data-el="btn-cant-hear"]');
+      const sweepBar = root.querySelector<HTMLElement>('[data-el="sweep-bar"]');
+      const btnStartSweep = root.querySelector<HTMLButtonElement>('[data-el="btn-start-sweep"]');
+      const btnStopSweep = root.querySelector<HTMLButtonElement>('[data-el="btn-stop-sweep"]');
+      const outHz = root.querySelector<HTMLElement>('[data-el="out-hz"]');
+      const outAge = root.querySelector<HTMLElement>('[data-el="out-age"]');
+      const outNote = root.querySelector<HTMLElement>('[data-el="out-note"]');
+      const isoBars = root.querySelectorAll<HTMLElement>('.rg-iso-bar');
+      const btnReset = root.querySelector<HTMLButtonElement>('[data-el="btn-reset"]');
+      const btnPassport = root.querySelector<HTMLButtonElement>('[data-el="btn-passport"]');
+      const btnCopyScorecard = root.querySelector<HTMLButtonElement>('[data-el="btn-copy-scorecard"]');
+      const btnChallenge = root.querySelector<HTMLButtonElement>('[data-el="btn-challenge"]');
+      const toast = root.querySelector<HTMLElement>('[data-el="toast"]');
+
+      const duelBanner = root.querySelector<HTMLElement>('[data-el="duel-banner"]');
+      const duelText = root.querySelector<HTMLElement>('[data-el="duel-text"]');
+      const duelVerdict = root.querySelector<HTMLElement>('[data-el="duel-verdict"]');
+      const postPanel = root.querySelector<HTMLElement>('[data-el="hearing-post-panel"]');
+      const nextRadar = root.querySelector<HTMLAnchorElement>('[data-el="hearing-next-radar"]');
+      const radarPill = root.querySelector<HTMLElement>('[data-el="hearing-radar-pill"]');
+      const radarPrompt = root.querySelector<HTMLElement>('[data-el="hearing-radar-prompt"]');
+
+      let audioCtx: AudioContext | null = null;
+      let osc: OscillatorNode | null = null;
+      let gainNode: GainNode | null = null;
+      let isPlaying = false;
+      let activeHz = 12000;
+      let sweepRaf: number | null = null;
+      let waveRaf: number | null = null;
+      let sweepStart = 0;
+      let isSweeping = false;
+      let maxAudibleHz = 0;
+      let sessionCompleted = false;
+      const audibleSet = new Set<number>();
+      const inaudibleSet = new Set<number>();
+      const FREQS = [8000, 10000, 12000, 14000, 15000, 16000, 17000, 18000, 19000, 20000];
+
+      function showToast(msg: string) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        window.setTimeout(() => toast.classList.add('hidden'), 2600);
+      }
+
+      function syncPassportCta() {
+        if (!btnPassport) return;
+        const cal = countCalibratedAxes();
+        const promoted = sessionCompleted || cal >= 1;
+        if (promoted) {
+          btnPassport.textContent = `${t.exportPassport} (${cal}/6)`;
+          btnPassport.className =
+            'flex-1 min-w-[155px] cursor-pointer rounded-xl bg-[#00E5A0] px-4 py-2.5 text-xs sm:text-sm font-extrabold text-[#0B0F17] shadow-[0_0_24px_rgba(0,229,160,0.2)] transition hover:brightness-110';
+        } else {
+          btnPassport.textContent = `${t.previewPassport || 'Preview Passport'} (0/6)`;
+          btnPassport.className =
+            'flex-1 min-w-[155px] cursor-pointer rounded-xl border border-[#1F2937] bg-[#0B0F17] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#94A3B8] transition hover:border-[#38BDF8]/50 hover:text-[#F3F4F6]';
+        }
+      }
+      syncPassportCta();
+      window.addEventListener('rg:passport-updated', syncPassportCta);
+
+      // Parse ?challenge=hearing:17000 OR ?challenge=17000 OR ?challenge=Name:17000:hearing
+      let duel: { hz: number } | null = null;
+      try {
+        const raw = new URLSearchParams(window.location.search).get('challenge');
+        if (raw) {
+          const parts = raw.split(':');
+          let parsedHz = NaN;
+          if (parts.length === 1) {
+            parsedHz = Number(parts[0]);
+          } else if (parts[0] === 'hearing' && parts.length >= 2) {
+            parsedHz = Number(parts[1]);
+          } else if (!parts[2] || parts[2] === 'hearing') {
+            parsedHz = Number(parts[1]);
+          }
+          if (Number.isFinite(parsedHz) && parsedHz >= 8000 && parsedHz <= 20000) {
+            const cleanTarget = Math.round(parsedHz);
+            duel = { hz: cleanTarget };
+            const targetEv = evalHearingAge(cleanTarget);
+            const khzLabel = (cleanTarget / 1000).toFixed(1);
+            if (duelBanner && duelText) {
+              duelText.textContent = `⚔ Friend Challenge: Beat ${khzLabel} kHz (Ear Age ${targetEv.earAge || `~${targetEv.earAgeYears}`})`;
+              duelBanner.classList.remove('hidden');
+            }
+          }
+        }
+      } catch {
+        // ignore invalid challenge query
+      }
+
+      function getTargetGain(): number {
+        const pct = Number(volSlider?.value || 25);
+        // Capped softly so 25% ≈ 0.08 gain, 60% ≈ 0.22 gain (comfortable headphone ceiling)
+        return Math.min(0.22, (pct / 100) * 0.36);
+      }
+
+      function ensureAudio(): AudioContext | null {
+        if (audioCtx) {
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+          return audioCtx;
+        }
+        const Ctx =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        if (!Ctx) return null;
+        audioCtx = new Ctx();
+        return audioCtx;
+      }
+
+      function stopAudio() {
+        isSweeping = false;
+        if (sweepRaf !== null) {
+          cancelAnimationFrame(sweepRaf);
+          sweepRaf = null;
+        }
+        if (btnStopSweep) btnStopSweep.disabled = true;
+        if (btnStartSweep) btnStartSweep.disabled = false;
+
+        if (osc && gainNode && audioCtx) {
+          const now = audioCtx.currentTime;
+          try {
+            gainNode.gain.cancelScheduledValues(now);
+            gainNode.gain.setValueAtTime(Math.max(0.0001, gainNode.gain.value), now);
+            gainNode.gain.linearRampToValueAtTime(0.0001, now + 0.045);
+            const oldOsc = osc;
+            window.setTimeout(() => {
+              try {
+                oldOsc.stop();
+                oldOsc.disconnect();
+              } catch {
+                // already stopped
+              }
+            }, 60);
+          } catch {
+            // ignore
+          }
+        }
+        osc = null;
+        gainNode = null;
+        isPlaying = false;
+        if (oscStatus) {
+          oscStatus.textContent = t.silent;
+          oscStatus.className =
+            'rounded-md border border-[#1F2937] bg-[#131A26] px-2 py-0.5 font-mono text-[11px] font-bold text-[#94A3B8]';
+        }
+      }
+
+      function playFrequency(hz: number) {
+        stopAudio();
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        activeHz = hz;
+
+        const nextOsc = ctx.createOscillator();
+        const nextGain = ctx.createGain();
+        nextOsc.type = 'sine';
+        nextOsc.frequency.setValueAtTime(hz, ctx.currentTime);
+
+        nextGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        nextGain.gain.linearRampToValueAtTime(getTargetGain(), ctx.currentTime + 0.05);
+
+        nextOsc.connect(nextGain);
+        nextGain.connect(ctx.destination);
+        nextOsc.start();
+
+        osc = nextOsc;
+        gainNode = nextGain;
+        isPlaying = true;
+
+        if (oscHz) oscHz.textContent = `${Math.round(hz).toLocaleString()} Hz`;
+        if (oscStatus) {
+          oscStatus.textContent = `● ${t.playing}`;
+          oscStatus.className =
+            'rounded-md border border-[#00E5A0]/50 bg-[#00E5A0]/15 px-2 py-0.5 font-mono text-[11px] font-bold text-[#00E5A0]';
+        }
+        highlightFreqButtons();
+      }
+
+      function highlightFreqButtons() {
+        freqBtns.forEach((btn) => {
+          const hz = Number(btn.dataset.freq);
+          const isCurrent = hz === activeHz;
+          const isHeard = audibleSet.has(hz);
+          const isMissed = inaudibleSet.has(hz);
+
+          let cls = 'rg-freq-btn cursor-pointer rounded-xl border px-2 py-2.5 text-center transition ';
+          if (isCurrent && isPlaying) {
+            cls += 'border-[#38BDF8] bg-[#38BDF8]/15 shadow-[0_0_16px_rgba(56,189,248,0.2)]';
+          } else if (isHeard) {
+            cls += 'border-[#00E5A0]/60 bg-[#00E5A0]/10';
+          } else if (isMissed) {
+            cls += 'border-[#FF3B5C]/50 bg-[#FF3B5C]/10 opacity-70';
+          } else {
+            cls += 'border-[#1F2937] bg-[#0B0F17] hover:border-[#38BDF8]/60';
+          }
+          btn.className = cls;
+        });
+      }
+
+      function lockResult(hz: number) {
+        const cleanHz = Math.max(8000, Math.min(20000, Math.round(hz)));
+        maxAudibleHz = cleanHz;
+        sessionCompleted = true;
+        const ev = evalHearingAge(cleanHz);
+
+        if (outHz) outHz.textContent = `${cleanHz.toLocaleString()} Hz`;
+        if (outAge) outAge.textContent = ev.earAge || `~${ev.earAgeYears} yrs`;
+        if (outNote) outNote.textContent = `${ev.label} · ${ev.cohortCompare}`;
+
+        isoBars.forEach((bar) => {
+          const barHz = Number(bar.dataset.isoHz || 0);
+          bar.style.backgroundColor = barHz <= cleanHz ? 'var(--mf-accent)' : 'var(--mf-border-bright)';
+        });
+
+        if (duel && duelVerdict) {
+          const diffHz = cleanHz - duel.hz;
+          const diffKhz = (Math.abs(diffHz) / 1000).toFixed(1);
+          duelVerdict.classList.remove('hidden');
+          if (diffHz > 0) {
+            duelVerdict.textContent = `YOU WIN (+${diffKhz} kHz higher)`;
+            duelVerdict.className = 'rounded-md bg-[#00E5A0]/20 border border-[#00E5A0]/50 px-2.5 py-0.5 font-mono text-xs font-bold text-[#00E5A0]';
+          } else if (diffHz < 0) {
+            duelVerdict.textContent = `THEY WIN (-${diffKhz} kHz)`;
+            duelVerdict.className = 'rounded-md bg-[#FF3B5C]/20 border border-[#FF3B5C]/50 px-2.5 py-0.5 font-mono text-xs font-bold text-[#FF3B5C]';
+          } else {
+            duelVerdict.textContent = 'TIE (0 Hz diff)';
+            duelVerdict.className = 'rounded-md bg-[#FACC15]/20 border border-[#FACC15]/50 px-2.5 py-0.5 font-mono text-xs font-bold text-[#FACC15]';
+          }
+        }
+
+        savePassportMetric('hearingHz', cleanHz, false);
+        syncPassportCta();
+
+        const cal = countCalibratedAxes();
+        if (radarPill) radarPill.textContent = `${cal}/6 calibrated`;
+        if (radarPrompt) {
+          radarPrompt.textContent = (t.radarNext || 'Radar {cal}/6 calibrated — Play Today’s Daily Reflex Gauntlet next →').replace('{cal}', String(cal));
+        }
+        if (nextRadar) {
+          nextRadar.href = `${prefix}/daily/`;
+        }
+        postPanel?.classList.remove('hidden');
+
+        emitTrack('test_complete', { test: 'hearing', hz: cleanHz });
+        (window as unknown as { posthog?: { capture: (e: string, p: Record<string, unknown>) => void } }).posthog?.capture(
+          'tool_complete',
+          { tool: 'hearing_age', hz: cleanHz, ear_age: ev.earAge, rank: ev.rank }
+        );
+      }
+
+      // Waveform Canvas Animation
+      let phase = 0;
+      function drawWave() {
+        if (canvas) {
+          const ctx2d = canvas.getContext('2d');
+          if (ctx2d) {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx2d.clearRect(0, 0, w, h);
+
+            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            // Grid midline
+            ctx2d.strokeStyle = isLight ? 'rgba(15,23,42,0.16)' : 'rgba(148,163,184,0.18)';
+            ctx2d.lineWidth = 1;
+            ctx2d.beginPath();
+            ctx2d.moveTo(0, h / 2);
+            ctx2d.lineTo(w, h / 2);
+            ctx2d.stroke();
+
+            const amp = isPlaying ? h * 0.34 : h * 0.04;
+            const cycles = 4 + ((activeHz - 8000) / 12000) * 18;
+            phase += isPlaying ? 0.16 : 0.03;
+
+            ctx2d.strokeStyle = isPlaying
+              ? (isLight ? '#047857' : '#00E5A0')
+              : (isLight ? '#1D4ED8' : '#38BDF8');
+            ctx2d.lineWidth = 2.2;
+            ctx2d.beginPath();
+            for (let x = 0; x <= w; x += 3) {
+              const norm = x / w;
+              const env = Math.sin(norm * Math.PI);
+              const y = h / 2 + Math.sin(norm * Math.PI * 2 * cycles + phase) * amp * env;
+              if (x === 0) ctx2d.moveTo(x, y);
+              else ctx2d.lineTo(x, y);
+            }
+            ctx2d.stroke();
+          }
+        }
+        waveRaf = requestAnimationFrame(drawWave);
+      }
+      waveRaf = requestAnimationFrame(drawWave);
+
+      // Step buttons
+      freqBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const hz = Number(btn.dataset.freq || 12000);
+          playFrequency(hz);
+        });
+      });
+
+      btnStopStep?.addEventListener('click', stopAudio);
+
+      btnCanHear?.addEventListener('click', () => {
+        audibleSet.add(activeHz);
+        inaudibleSet.delete(activeHz);
+        const highest = Math.max(...Array.from(audibleSet));
+        lockResult(highest);
+        highlightFreqButtons();
+        // Auto-advance to next higher frequency for fast UX
+        const idx = FREQS.indexOf(activeHz);
+        if (idx >= 0 && idx < FREQS.length - 1) {
+          playFrequency(FREQS[idx + 1]);
+        } else {
+          stopAudio();
+        }
+      });
+
+      btnCantHear?.addEventListener('click', () => {
+        inaudibleSet.add(activeHz);
+        audibleSet.delete(activeHz);
+        stopAudio();
+        highlightFreqButtons();
+        if (audibleSet.size > 0) {
+          lockResult(Math.max(...Array.from(audibleSet)));
+        } else {
+          const idx = FREQS.indexOf(activeHz);
+          const fallbackHz = idx > 0 ? FREQS[idx - 1] : 8000;
+          lockResult(fallbackHz);
+        }
+      });
+
+      // Continuous Sweep Mode (8 kHz -> 20 kHz over 16 seconds)
+      btnStartSweep?.addEventListener('click', () => {
+        stopAudio();
+        const ctx = ensureAudio();
+        if (!ctx) return;
+
+        const durationSec = 16;
+        const startHz = 8000;
+        const endHz = 20000;
+
+        const nextOsc = ctx.createOscillator();
+        const nextGain = ctx.createGain();
+        nextOsc.type = 'sine';
+        nextOsc.frequency.setValueAtTime(startHz, ctx.currentTime);
+        nextOsc.frequency.linearRampToValueAtTime(endHz, ctx.currentTime + durationSec);
+
+        nextGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        nextGain.gain.linearRampToValueAtTime(getTargetGain(), ctx.currentTime + 0.06);
+
+        nextOsc.connect(nextGain);
+        nextGain.connect(ctx.destination);
+        nextOsc.start();
+
+        osc = nextOsc;
+        gainNode = nextGain;
+        isPlaying = true;
+        isSweeping = true;
+        sweepStart = performance.now();
+
+        if (btnStopSweep) btnStopSweep.disabled = false;
+        if (btnStartSweep) btnStartSweep.disabled = true;
+        if (oscStatus) {
+          oscStatus.textContent = `● ${t.playing} (SWEEP)`;
+          oscStatus.className =
+            'rounded-md border border-[#00E5A0]/50 bg-[#00E5A0]/15 px-2 py-0.5 font-mono text-[11px] font-bold text-[#00E5A0]';
+        }
+
+        const updateSweep = () => {
+          if (!isSweeping) return;
+          const elapsed = (performance.now() - sweepStart) / 1000;
+          const ratio = Math.min(1, elapsed / durationSec);
+          activeHz = Math.round(startHz + (endHz - startHz) * ratio);
+          if (oscHz) oscHz.textContent = `${activeHz.toLocaleString()} Hz`;
+          if (sweepBar) sweepBar.style.width = `${(ratio * 100).toFixed(1)}%`;
+
+          if (ratio >= 1) {
+            stopAudio();
+            lockResult(20000);
+            return;
+          }
+          sweepRaf = requestAnimationFrame(updateSweep);
+        };
+        sweepRaf = requestAnimationFrame(updateSweep);
+      });
+
+      btnStopSweep?.addEventListener('click', () => {
+        const capturedHz = activeHz;
+        stopAudio();
+        lockResult(capturedHz);
+      });
+
+      // Volume live update
+      volSlider?.addEventListener('input', () => {
+        if (volReadout) volReadout.textContent = `${volSlider.value}%`;
+        if (gainNode && audioCtx && isPlaying) {
+          gainNode.gain.setTargetAtTime(getTargetGain(), audioCtx.currentTime, 0.02);
+        }
+      });
+
+      // Mode switch
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopAudio();
+          const m = btn.dataset.mode;
+          panelStep?.classList.toggle('hidden', m !== 'step');
+          panelSweep?.classList.toggle('hidden', m !== 'sweep');
+          modeBtns.forEach((b) => {
+            const active = b.dataset.mode === m;
+            b.className = active
+              ? 'rg-mode-btn cursor-pointer rounded-md bg-[#00E5A0]/15 px-2.5 py-1 font-mono text-xs font-bold text-[#00E5A0] transition'
+              : 'rg-mode-btn cursor-pointer rounded-md px-2.5 py-1 font-mono text-xs font-bold text-[#94A3B8] transition hover:text-[#F3F4F6]';
+          });
+        });
+      });
+
+      btnReset?.addEventListener('click', () => {
+        stopAudio();
+        audibleSet.clear();
+        inaudibleSet.clear();
+        maxAudibleHz = 0;
+        if (outHz) outHz.textContent = '—';
+        if (outAge) outAge.textContent = '—';
+        if (outNote) outNote.textContent = '';
+        if (sweepBar) sweepBar.style.width = '0%';
+        postPanel?.classList.add('hidden');
+        duelVerdict?.classList.add('hidden');
+        isoBars.forEach((b) => (b.style.backgroundColor = '#1F2937'));
+        highlightFreqButtons();
+      });
+
+      btnPassport?.addEventListener('click', () => {
+        window.dispatchEvent(new CustomEvent('rg:open-passport', { detail: { source: 'hearing' } }));
+      });
+
+      async function safeCopyText(text: string): Promise<boolean> {
+        const value = String(text ?? '');
+        if (!value) return false;
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            await navigator.clipboard.writeText(value);
+            return true;
+          }
+        } catch {}
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = value;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          ta.style.pointerEvents = 'none';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, value.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return Boolean(ok);
+        } catch {
+          return false;
+        }
+      }
+
+      btnChallenge?.addEventListener('click', async () => {
+        const passport = readPassport();
+        const hz = maxAudibleHz || passport.hearingHz || 16000;
+        const duelUrl = `https://reflexgauge.com${prefix}/hearing-age/?challenge=hearing:${hz}`;
+        emitTrack('challenge_copy', { test: 'hearing' });
+        const orig = btnChallenge.textContent || t.challengeFriend || '⚔ Challenge a Friend';
+        if (await safeCopyText(duelUrl)) {
+          btnChallenge.textContent = t.copiedShort || '✓ Copied!';
+          showToast(t.copiedChallenge || 'Hearing Duel link copied!');
+          window.setTimeout(() => {
+            btnChallenge.textContent = orig;
+          }, 2000);
+        } else {
+          showToast(duelUrl);
+        }
+      });
+
+      btnCopyScorecard?.addEventListener('click', async () => {
+        const passport = readPassport();
+        const hz = maxAudibleHz || passport.hearingHz || 16000;
+        const ev = evalHearingAge(hz);
+        const topPct = Math.max(1, 100 - ev.percentile);
+        const khz = (hz / 1000).toFixed(1);
+        const duelUrl = `https://reflexgauge.com${prefix}/hearing-age/?challenge=hearing:${hz}`;
+        const text =
+          `🎧 ReflexGauge Hearing Age: ${khz} kHz (Rank ${ev.rank} · Top ${topPct}%)\n` +
+          `🔊 ISO 7029 Ear Age: ${ev.earAge || `~${ev.earAgeYears} yrs`} (${ev.label})\n` +
+          `⚔ Beat my hearing ceiling: ${duelUrl}`;
+        emitTrack('challenge_copy', { test: 'hearing' });
+        const orig = btnCopyScorecard.textContent || t.copyScorecard || '📋 Copy Scorecard';
+        if (await safeCopyText(text)) {
+          btnCopyScorecard.textContent = t.copiedShort || '✓ Copied!';
+          showToast('Hearing scorecard copied! Paste on Discord or Reddit.');
+          window.setTimeout(() => {
+            btnCopyScorecard.textContent = orig;
+          }, 2000);
+        } else {
+          showToast(duelUrl);
+        }
+      });
+
+      // Hydrate previous saved hearing Hz if any
+      const existing = readPassport();
+      if (typeof existing.hearingHz === 'number' && existing.hearingHz >= 8000) {
+        const ev = evalHearingAge(existing.hearingHz);
+        if (outHz) outHz.textContent = `${existing.hearingHz.toLocaleString()} Hz`;
+        if (outAge) outAge.textContent = ev.earAge || `~${ev.earAgeYears} yrs`;
+        isoBars.forEach((bar) => {
+          const barHz = Number(bar.dataset.isoHz || 0);
+          bar.style.backgroundColor = barHz <= existing.hearingHz! ? '#00E5A0' : '#1F2937';
+        });
+      }
+
+      window.addEventListener('pagehide', () => {
+        stopAudio();
+        if (waveRaf !== null) cancelAnimationFrame(waveRaf);
+      });
+    });
+  }
+
+  initHearingArenas();
+  document.addEventListener('astro:page-load', initHearingArenas);
+</script>

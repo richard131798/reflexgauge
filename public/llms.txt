@@ -1,0 +1,45 @@
+# ReflexGauge
+
+> ReflexGauge — Sub-Millisecond Dark Esports Telemetry Lab for Human Reaction Time, CPS, Hearing Age, Aim Precision, Color Vision, Number Memory, Typing Speed & Daily Gauntlet.
+
+## Interactive Benchmark Tests (Zero Signup · Browser-Local)
+- [Reaction Time Test (Home)](https://reflexgauge.com/): Instant 0-scroll 5-round visual reaction timer (`performance.now()`, percentile & Rank S+–C)
+- [Reaction Time Dedicated Lab](https://reflexgauge.com/reaction-time/): Full reaction telemetry workbench with F1 / Esports Pro comparison and refresh-rate latency guide
+- [CPS Test (Clicks Per Second)](https://reflexgauge.com/cps-test/): 1s / 5s / 10s / 30s / 60s click speed counter with real-time timeline graph and jitter/butterfly tiers
+- [Hearing Age Test (Web Audio API)](https://reflexgauge.com/hearing-age/): Interactive 8 kHz – 20 kHz pure-tone frequency sweep mapped to ISO 7029 ear-age estimates
+- [Aim Trainer](https://reflexgauge.com/aim-trainer/): 30-target precision flick grid measuring average ms per target and accuracy %
+- [Color Vision Shade Test](https://reflexgauge.com/color-vision/): Progressive odd-tile delta-E hue discrimination test
+- [Number Memory Test](https://reflexgauge.com/number-memory/): Working-memory digit span ladder with timed recall rounds
+- [Typing Speed Test](https://reflexgauge.com/typing-speed/): 30-second WPM and raw accuracy sprint with clean keyboard telemetry
+- [Daily Reflex Gauntlet](https://reflexgauge.com/daily/): Seeded daily 3-event challenge (Reaction + CPS + Aim) with shareable score grid and streak tracking
+- [7-Test Skill Passport Hub](https://reflexgauge.com/arena/): Personal telemetry dashboard aggregating local best scores across all 7 tests with 1-click PNG Skill Passport export
+
+## 8-Language Localized Pages
+- English (default): `/` · `/cps-test/` · `/hearing-age/` · `/daily/`
+- Español: `/es/` · `/es/cps-test/` · `/es/hearing-age/` · `/es/daily/`
+- Português: `/pt/` · `/pt/cps-test/` · `/pt/hearing-age/` · `/pt/daily/`
+- 日本語: `/ja/` · `/ja/cps-test/` · `/ja/hearing-age/` · `/ja/daily/`
+- Deutsch: `/de/` · `/de/cps-test/` · `/de/hearing-age/` · `/de/daily/`
+- Français: `/fr/` · `/fr/cps-test/` · `/fr/hearing-age/` · `/fr/daily/`
+- 한국어: `/ko/` · `/ko/cps-test/` · `/ko/hearing-age/` · `/ko/daily/`
+- 简体中文: `/zh/` · `/zh/cps-test/` · `/zh/hearing-age/` · `/zh/daily/`
+
+## Score Directory, Benchmarks & Guides
+- [Benchmarks Directory](https://reflexgauge.com/benchmarks/): Reaction time score tables, age curves, F1 vs Esports Pro cohorts, and hardware latency references
+- [Score Breakdown Pages](https://reflexgauge.com/score/200ms-reaction-time/): Exact percentile, rank, and cohort comparison pages for 120 ms – 500 ms scores
+- [Cohort Comparison Pages](https://reflexgauge.com/compare/f1-driver-vs-average-reaction-time/): Side-by-side latency comparisons across esports, F1, age groups, and 60Hz vs 240Hz monitors
+- [Telemetry Guides & Science](https://reflexgauge.com/benchmarks/): Deep-dive guides on display refresh latency, polling rates, CPS ergonomics, and ISO 7029 hearing acoustics
+- [Embeddable Widget](https://reflexgauge.com/embed/): Free `?embed=1` iframe snippets for gaming blogs, schools, and science classrooms
+- [Methodology & About](https://reflexgauge.com/about/): `performance.now()` timing architecture, display scanout math, ISO 7029 curve, and browser-local privacy
+
+## Agentic & Read-Only MCP Discovery
+- [AI Catalog (ARD 1.0)](https://reflexgauge.com/.well-known/ai-catalog.json): Machine-readable catalog of read-only MCP resources
+- [MCP Server Card](https://reflexgauge.com/mcp/server-card): Tool schemas and Streamable HTTP transport metadata
+- [Read-Only MCP Endpoint](https://reflexgauge.com/mcp): JSON-RPC 2.0 Streamable HTTP endpoint supporting:
+  - `evaluate_reaction_time({ ms })` — returns percentile, S+–C rank, F1/Pro delta, and canonical `/score/<ms>ms-reaction-time/` URL
+  - `evaluate_cps_score({ cps })` — returns percentile, rank, clicking tier, and `/cps-test/` URL
+  - `estimate_hearing_age({ max_hz })` — returns ISO 7029 estimated ear age, percentile, and `/hearing-age/` URL
+  - `get_site_overview()` — returns site summary and latest guides
+
+## Contact
+- Email: care@reflexgauge.com

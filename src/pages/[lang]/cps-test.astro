@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CpsArena from '../../components/CpsArena.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import ContextualGearStrip from '../../components/ContextualGearStrip.astro';
+import { SITE } from '../../config/site';
+import { LOCALES, NON_DEFAULT_LOCALES, type LocaleCode } from '../../data/locales';
+
+export function getStaticPaths() {
+  return NON_DEFAULT_LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as LocaleCode;
+const loc = LOCALES[lang] || LOCALES.en;
+const prefix = loc.prefix;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: loc.cpsTitle,
+    inLanguage: loc.hreflang,
+    url: `${SITE.url}${prefix}/cps-test/`,
+    image: `${SITE.url}/og/og-cps.png`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (Browser-Based)',
+    description: loc.cpsDescription,
+    offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: loc.nav.reaction, item: `${SITE.url}${prefix}/` },
+      { '@type': 'ListItem', position: 2, name: loc.nav.cps, item: `${SITE.url}${prefix}/cps-test/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: loc.faqs.slice(0, 3).map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const nextSteps = [
+  { href: `${prefix}/`, label: loc.nav.reaction, title: loc.ui.reactionCardTitle, desc: loc.ui.reactionCardDesc },
+  { href: `${prefix}/hearing-age/`, label: loc.nav.hearing, title: loc.ui.hearingCardTitle, desc: loc.ui.hearingCardDesc },
+  { href: `${prefix}/daily/`, label: loc.nav.daily, title: loc.ui.dailyCardTitle, desc: loc.ui.dailyCardDesc },
+];
+---
+
+<BaseLayout
+  title={loc.cpsTitle}
+  description={loc.cpsDescription}
+  ogImage={`${SITE.url}/og/og-cps.png`}
+  lang={lang}
+  multilingualPath="/cps-test/"
+  jsonLd={jsonLd}
+  nextSteps={nextSteps}
+>
+  <section data-mf-track="hero" class="mx-auto max-w-5xl px-4 pt-4 pb-2 sm:px-6">
+    <div class="mf-embed-hide flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="rg-badge hidden sm:inline-flex">02 · CPS TELEMETRY</span>
+        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight" style="color:var(--mf-ink)">
+          {loc.cpsH1}
+        </h1>
+      </div>
+      <span class="font-mono text-[11px] hidden sm:inline" style="color:var(--mf-muted)">
+        1s · 5s · 10s · 30s · 60s · {loc.nativeName}
+      </span>
+    </div>
+
+    <div data-mf-track="tool-workbench">
+      <CpsArena lang={lang} ui={loc.ui} defaultDuration={5} />
+    </div>
+  </section>
+
+  <AdSlot slot="below-tool" />
+
+  <div class="mx-auto max-w-5xl px-4 py-6 sm:px-6 space-y-8 mf-embed-hide">
+    <section data-mf-track="benchmarks" class="mf-card p-6 space-y-4">
+      <h2 class="text-xl font-bold" style="color:var(--mf-ink)">{loc.cpsH1} · Reference Tiers</h2>
+      <p class="text-sm leading-relaxed" style="color:var(--mf-muted)">{loc.cpsLead}</p>
+      <div class="overflow-x-auto rounded-lg border" style="border-color:var(--mf-border)">
+        <table class="rg-table">
+          <thead>
+            <tr>
+              <th>Clicking Technique</th>
+              <th>5s Pace</th>
+              <th>ms / Click</th>
+              <th>Rank</th>
+              <th>Percentile (2026)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">Regular Single-Finger</td>
+              <td class="font-mono">6.5 CPS</td>
+              <td class="font-mono">154 ms</td>
+              <td class="font-mono">B</td>
+              <td class="font-mono">50% Median</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Fast Single-Finger</td>
+              <td class="font-mono">8.5 CPS</td>
+              <td class="font-mono">118 ms</td>
+              <td class="font-mono">A</td>
+              <td class="font-mono">Top 25%</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Jitter Clicking</td>
+              <td class="font-mono font-bold" style="color:var(--mf-cyan)">12.0 CPS</td>
+              <td class="font-mono">83 ms</td>
+              <td class="font-mono">S</td>
+              <td class="font-mono">Top 8%</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Butterfly Clicking</td>
+              <td class="font-mono font-bold" style="color:var(--mf-accent)">16.0 CPS</td>
+              <td class="font-mono">62 ms</td>
+              <td class="font-mono">S+</td>
+              <td class="font-mono">Top 2%</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Drag Clicking</td>
+              <td class="font-mono font-bold" style="color:var(--mf-amber)">20.0+ CPS</td>
+              <td class="font-mono">&le; 50 ms</td>
+              <td class="font-mono">Specialist</td>
+              <td class="font-mono">Top 0.5%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rounded-xl border p-4 space-y-2" style="background:var(--mf-bg);border-color:var(--mf-border)">
+        <h3 class="text-sm font-bold" style="color:var(--mf-ink)">
+          4-Point Click Hardware &amp; Polling Checklist
+        </h3>
+        <ul class="space-y-1.5 text-xs sm:text-sm list-disc pl-5" style="color:var(--mf-muted)">
+          <li><strong style="color:var(--mf-ink)">Lock 1000 Hz USB Polling:</strong> Avoid 125 Hz office polling (8 ms frames) so rapid bursts register at 1 ms resolution.</li>
+          <li><strong style="color:var(--mf-ink)">Use Front-Edge Leverage:</strong> Tap near the front 10 mm edge of the left button to reduce switch actuation force by ~15%.</li>
+          <li><strong style="color:var(--mf-ink)">Check Switch Debounce:</strong> Optical switches eliminate contact bounce completely; tunable 4 ms mechanical debounce supports high-speed butterfly cadence.</li>
+          <li><strong style="color:var(--mf-ink)">Pace Tendon Recovery:</strong> Cap intense 5-second and 10-second click drills at 10 minutes per day with 60-second wrist rests.</li>
+        </ul>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono">
+        <a href="/score/10-cps/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">10 CPS Norm →</a>
+        <a href="/score/12-cps/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">12 CPS Norm →</a>
+        <a href="/compare/jitter-click-vs-butterfly-click/" class="px-3 py-1.5 rounded-lg border hover:border-[#38BDF8]" style="border-color:var(--mf-border-bright);color:var(--mf-cyan)">Jitter vs Butterfly →</a>
+        <a href="/benchmarks/cps-clicking-techniques-jitter-butterfly-drag/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-accent)">CPS Techniques Guide →</a>
+      </div>
+    </section>
+
+    <ContextualGearStrip context="cps" lang={lang} sourcePage={`lang_${lang}_cps`} />
+
+    <section data-mf-track="faq" class="mf-card p-6 space-y-4">
+      <h2 class="text-xl font-bold" style="color:var(--mf-ink)">{loc.ui.faqHeading}</h2>
+      <div class="space-y-3">
+        {loc.faqs.map((item) => (
+          <details class="rounded-xl border p-4" style="background:var(--mf-bg);border-color:var(--mf-border)">
+            <summary class="cursor-pointer font-semibold text-sm flex items-center justify-between gap-3" style="color:var(--mf-ink)">
+              <span>{item.q}</span>
+              <span class="font-mono text-xs" style="color:var(--mf-accent)">+</span>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm leading-relaxed" style="color:var(--mf-muted)">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

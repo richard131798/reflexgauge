@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DailyGauntlet from '../../components/DailyGauntlet.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import ContextualGearStrip from '../../components/ContextualGearStrip.astro';
+import { SITE } from '../../config/site';
+import { LOCALES, NON_DEFAULT_LOCALES, type LocaleCode } from '../../data/locales';
+
+export function getStaticPaths() {
+  return NON_DEFAULT_LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as LocaleCode;
+const loc = LOCALES[lang] || LOCALES.en;
+const prefix = loc.prefix;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: loc.dailyTitle,
+    inLanguage: loc.hreflang,
+    url: `${SITE.url}${prefix}/daily/`,
+    image: `${SITE.url}/og/og-daily.png`,
+    applicationCategory: 'GameApplication',
+    operatingSystem: 'Any (Browser-Based)',
+    description: loc.dailyDescription,
+    offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: loc.nav.reaction, item: `${SITE.url}${prefix}/` },
+      { '@type': 'ListItem', position: 2, name: loc.nav.daily, item: `${SITE.url}${prefix}/daily/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: loc.faqs.slice(0, 3).map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const nextSteps = [
+  { href: `${prefix}/`, label: loc.nav.reaction, title: loc.ui.reactionCardTitle, desc: loc.ui.reactionCardDesc },
+  { href: `${prefix}/cps-test/`, label: loc.nav.cps, title: loc.ui.cpsCardTitle, desc: loc.ui.cpsCardDesc },
+  { href: '/arena/', label: loc.nav.arena, title: loc.ui.allTestsHeading, desc: loc.footerDesc },
+];
+---
+
+<BaseLayout
+  title={loc.dailyTitle}
+  description={loc.dailyDescription}
+  ogImage={`${SITE.url}/og/og-daily.png`}
+  lang={lang}
+  multilingualPath="/daily/"
+  jsonLd={jsonLd}
+  nextSteps={nextSteps}
+>
+  <section data-mf-track="hero" class="mx-auto max-w-5xl px-4 pt-4 pb-2 sm:px-6">
+    <div class="mf-embed-hide flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="rg-badge hidden sm:inline-flex" style="border-color:var(--mf-amber-border);color:var(--mf-amber);background:var(--mf-amber-soft)">
+          DAILY SEEDED EVENT
+        </span>
+        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight" style="color:var(--mf-ink)">
+          {loc.dailyH1}
+        </h1>
+      </div>
+      <span class="font-mono text-[11px] hidden sm:inline" style="color:var(--mf-muted)">
+        00:00 UTC · {loc.nativeName}
+      </span>
+    </div>
+
+    <div data-mf-track="tool-workbench">
+      <DailyGauntlet lang={lang} ui={loc.ui} />
+    </div>
+  </section>
+
+  <AdSlot slot="below-tool" />
+
+  <div class="mx-auto max-w-5xl px-4 py-6 sm:px-6 space-y-8 mf-embed-hide">
+    <section data-mf-track="benchmarks" class="mf-card p-6 space-y-4">
+      <h2 class="text-xl font-bold" style="color:var(--mf-ink)">{loc.dailyH1} · 3-Stage Protocol</h2>
+      <p class="text-sm leading-relaxed" style="color:var(--mf-muted)">{loc.dailyLead}</p>
+      <div class="overflow-x-auto rounded-lg border" style="border-color:var(--mf-border)">
+        <table class="rg-table">
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>Challenge</th>
+              <th>S-Rank Cutoff</th>
+              <th>Weight</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-mono font-bold" style="color:var(--mf-accent)">01</td>
+              <td>{loc.ui.reactionCardTitle} (3x)</td>
+              <td class="font-mono">&lt; 195 ms</td>
+              <td class="font-mono">34%</td>
+            </tr>
+            <tr>
+              <td class="font-mono font-bold" style="color:var(--mf-cyan)">02</td>
+              <td>{loc.ui.cpsCardTitle} (5s)</td>
+              <td class="font-mono">9.5+ CPS</td>
+              <td class="font-mono">33%</td>
+            </tr>
+            <tr>
+              <td class="font-mono font-bold" style="color:var(--mf-amber)">03</td>
+              <td>{loc.ui.colorCardTitle} (15s)</td>
+              <td class="font-mono">12+ levels</td>
+              <td class="font-mono">33%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rounded-xl border p-4 space-y-2" style="background:var(--mf-bg);border-color:var(--mf-border)">
+        <h3 class="text-sm font-bold" style="color:var(--mf-ink)">
+          4-Point Daily Sprint Optimization Tips (2026)
+        </h3>
+        <ul class="space-y-1.5 text-xs sm:text-sm list-disc pl-5" style="color:var(--mf-muted)">
+          <li><strong style="color:var(--mf-ink)">Disable Blue-Light Overlays:</strong> Turn off Night Shift and set brightness to 70% so Stage 3 chromatic deltas stay crisp across 7×7 grids.</li>
+          <li><strong style="color:var(--mf-ink)">Warm Up 2 Minutes First:</strong> Take 5 relaxed practice clicks before starting so cold finger latency does not add 25–40 ms to Stage 1.</li>
+          <li><strong style="color:var(--mf-ink)">Hold 0 mm Hover Gap:</strong> Rest your fingertip lightly on a 1000 Hz mouse button to transition cleanly into the 5-second burst stage.</li>
+          <li><strong style="color:var(--mf-ink)">Track 7-Day UTC Streaks:</strong> Run the shared daily seed at a consistent hour after 7+ hours of sleep to measure real weekly gains.</li>
+        </ul>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono">
+        <a href="/reaction-time/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">{loc.nav.reaction} →</a>
+        <a href={`${prefix}/cps-test/`} class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">{loc.nav.cps} →</a>
+        <a href="/color-vision/" class="px-3 py-1.5 rounded-lg border hover:border-[#F59E0B]" style="border-color:var(--mf-border-bright);color:var(--mf-amber)">{loc.nav.color} →</a>
+        <a href="/benchmarks/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-accent)">All Benchmarks →</a>
+        <a href="/compare/desktop-vs-mobile-touch-reaction-time/" class="px-3 py-1.5 rounded-lg border hover:border-[#38BDF8]" style="border-color:var(--mf-border-bright);color:var(--mf-cyan)">Desktop vs Mobile →</a>
+      </div>
+    </section>
+
+    <ContextualGearStrip context="general" lang={lang} sourcePage={`lang_${lang}_daily`} />
+
+    <section data-mf-track="faq" class="mf-card p-6 space-y-4">
+      <h2 class="text-xl font-bold" style="color:var(--mf-ink)">{loc.ui.faqHeading}</h2>
+      <div class="space-y-3">
+        {loc.faqs.map((item) => (
+          <details class="rounded-xl border p-4" style="background:var(--mf-bg);border-color:var(--mf-border)">
+            <summary class="cursor-pointer font-semibold text-sm flex items-center justify-between gap-3" style="color:var(--mf-ink)">
+              <span>{item.q}</span>
+              <span class="font-mono text-xs" style="color:var(--mf-accent)">+</span>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm leading-relaxed" style="color:var(--mf-muted)">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

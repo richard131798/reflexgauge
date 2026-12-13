@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SecondaryArenas from '../components/SecondaryArenas.astro';
+import AdSlot from '../components/AdSlot.astro';
+import ContextualGearStrip from '../components/ContextualGearStrip.astro';
+import { SITE } from '../config/site';
+
+const faqs = [
+  {
+    q: 'How many digits can the average adult remember in a Number Memory test?',
+    a: 'Psychologist George Miller famously documented the human short-term memory span as 7 ± 2 items. In timed browser number-memory ladders without mnemonic training, the adult median sits right at 7 digits, while 10+ digits places you in the top 7% of test-takers.',
+  },
+  {
+    q: 'What is the fastest technique to jump from 7 digits to 11+ digits?',
+    a: 'Use rhythmic 3-digit chunking. Instead of memorizing "4-9-2-8-1-5-7-3-6" as nine separate digits, subvocalize it as three phone-number blocks ("492, 815, 736"). Chunking compresses 9 raw digits into just 3 working-memory slots.',
+  },
+  {
+    q: 'Why does sleep deprivation tank number memory scores immediately?',
+    a: 'Working memory relies heavily on sustained firing in the dorsolateral prefrontal cortex, which is one of the first brain regions impaired by poor sleep, multitasking noise, or mental fatigue, making a quick digit-span run an honest daily readiness gauge.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'ReflexGauge Number Memory Span Test',
+    url: `${SITE.url}/number-memory/`,
+    image: `${SITE.url}/og-cover.png`,
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Any (Browser-Based)',
+    description:
+      'Escalating digit-span working memory test benchmarking recall capacity against Miller’s 7±2 law and Rank S+–C percentiles.',
+    offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Number Memory Test', item: `${SITE.url}/number-memory/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const nextSteps = [
+  { href: '/typing-speed/', label: 'Cognition', title: 'Typing Speed (WPM)', desc: 'Measure net typing velocity and keystroke accuracy in 30 seconds.' },
+  { href: '/reaction-time/', label: 'Visual Reflex', title: 'Reaction Time Test', desc: 'Pair cognitive span with sub-millisecond visual reflex timing.' },
+  { href: '/arena/', label: 'Passport', title: '7-Test Skill Passport', desc: 'Review all 7 local scores and export your PNG Skill Passport.' },
+];
+---
+
+<BaseLayout
+  title="Number Memory Test: Digit Span Benchmark | ReflexGauge"
+  description="Test how many sequential digits your working memory can hold under a live countdown. Benchmark your recall span against Miller’s 7±2 baseline and Rank S+–C percentiles."
+  jsonLd={jsonLd}
+  nextSteps={nextSteps}
+>
+  <section data-mf-track="hero" class="mx-auto max-w-5xl px-4 pt-4 pb-2 sm:px-6">
+    <div class="mf-embed-hide flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="rg-badge hidden sm:inline-flex" style="border-color:color-mix(in srgb, var(--mf-teal) 40%, transparent);color:var(--mf-teal);background:color-mix(in srgb, var(--mf-teal) 10%, transparent)">
+          06 · WORKING MEMORY
+        </span>
+        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight" style="color:var(--mf-ink)">
+          Number Memory Span Test
+        </h1>
+      </div>
+      <span class="font-mono text-[11px] hidden sm:inline" style="color:var(--mf-muted)">
+        Escalating Digit Ladder · Miller’s 7±2 Benchmark
+      </span>
+    </div>
+
+    <div data-mf-track="tool-workbench">
+      <SecondaryArenas mode="memory" lang="en" />
+    </div>
+  </section>
+
+  <AdSlot slot="below-tool" />
+
+  <div class="mx-auto max-w-5xl px-4 py-6 sm:px-6 space-y-8 mf-embed-hide">
+    <section data-mf-track="benchmarks" class="mf-card p-6 space-y-4">
+      <div class="space-y-1">
+        <span class="font-mono text-[11px] font-bold uppercase tracking-widest" style="color:var(--mf-teal)">
+          COGNITIVE SPAN BENCHMARKS
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold" style="color:var(--mf-ink)">
+          Digit Span Tiers &amp; The Phonological Loop
+        </h2>
+        <p class="text-sm leading-relaxed" style="color:var(--mf-muted)">
+          Forward digit span tests your brain’s phonological loop, the mental rehearsal buffer that keeps spoken or visual sequences alive for a few seconds without external notes. While raw capacity plateaus around 7 digits for untrained adults, structured chunking and rhythm cadence let experienced memory athletes routinely clear 12 to 18 digits in a single glance.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-lg border" style="border-color:var(--mf-border)">
+        <table class="rg-table">
+          <thead>
+            <tr>
+              <th>Digits Recalled</th>
+              <th>Rank Tier</th>
+              <th>Percentile</th>
+              <th>Cognitive Profile</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-mono font-bold" style="color:var(--mf-accent)">12+ Digits</td>
+              <td class="font-mono">S+ (Eidetic)</td>
+              <td class="font-mono">Top 2%</td>
+              <td style="color:var(--mf-muted)">Advanced 3–4 digit chunking or Major System visual encoding</td>
+            </tr>
+            <tr>
+              <td class="font-mono font-bold" style="color:var(--mf-cyan)">10 – 11 Digits</td>
+              <td class="font-mono">S (Grandmaster)</td>
+              <td class="font-mono">Top 7%</td>
+              <td style="color:var(--mf-muted)">Strong rhythmic rehearsal; handles full phone numbers effortlessly</td>
+            </tr>
+            <tr>
+              <td class="font-mono">8 – 9 Digits</td>
+              <td class="font-mono">A (Above Avg)</td>
+              <td class="font-mono">69–84th pct</td>
+              <td style="color:var(--mf-muted)">Exceeds Miller’s 7-digit center line with clean focus</td>
+            </tr>
+            <tr>
+              <td class="font-mono">6 – 7 Digits</td>
+              <td class="font-mono">B (Standard)</td>
+              <td class="font-mono">31–50th pct</td>
+              <td style="color:var(--mf-muted)">Classic human baseline working memory capacity</td>
+            </tr>
+            <tr>
+              <td class="font-mono">5 or Fewer</td>
+              <td class="font-mono">C (Warm-Up)</td>
+              <td class="font-mono">Bottom 30%</td>
+              <td style="color:var(--mf-muted)">Usually reflects distraction or unchunked digit-by-digit reading</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl border p-4 space-y-2" style="background:var(--mf-bg);border-color:var(--mf-border)">
+        <h3 class="text-sm font-bold" style="color:var(--mf-ink)">
+          4-Point Working Memory Chunking Checklist (2026)
+        </h3>
+        <ul class="space-y-1.5 text-xs sm:text-sm list-disc pl-5" style="color:var(--mf-muted)">
+          <li><strong style="color:var(--mf-ink)">Group in 3-Digit Cadences:</strong> Split a 9-digit number into three rhythmic triplets to compress memory load by 66% inside your phonological buffer.</li>
+          <li><strong style="color:var(--mf-ink)">Type Immediately on Reveal End:</strong> Enter the last 3 digits from echoic memory while your first two chunks stay locked in visual recall.</li>
+          <li><strong style="color:var(--mf-ink)">Cut Background Audio:</strong> Spoken lyrics or podcast voices compete directly for the same verbal rehearsal circuit and cut recall span by 20%–30%.</li>
+          <li><strong style="color:var(--mf-ink)">Train 5 Minutes Daily:</strong> Short daily ladders after 7–8 hours of sleep stabilize prefrontal focus more reliably than marathon cramming sessions.</li>
+        </ul>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono">
+        <a href="/benchmarks/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">All Benchmarks →</a>
+        <a href="/benchmarks/how-to-improve-reaction-time-science/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-accent)">Neuroscience Guide →</a>
+        <a href="/compare/caffeine-effect-on-reaction-time/" class="px-3 py-1.5 rounded-lg border hover:border-[#38BDF8]" style="border-color:var(--mf-border-bright);color:var(--mf-cyan)">Caffeine &amp; Focus Data →</a>
+        <a href="/daily/" class="px-3 py-1.5 rounded-lg border hover:border-[#F59E0B]" style="border-color:var(--mf-border-bright);color:var(--mf-amber)">Daily Gauntlet →</a>
+      </div>
+    </section>
+
+    <ContextualGearStrip context="general" lang="en" sourcePage="number_memory" />
+
+    <section data-mf-track="faq" class="mf-card p-6 space-y-4">
+      <h2 class="text-xl font-bold" style="color:var(--mf-ink)">Number Memory FAQ</h2>
+      <div class="space-y-3">
+        {faqs.map((item) => (
+          <details class="rounded-xl border p-4" style="background:var(--mf-bg);border-color:var(--mf-border)">
+            <summary class="cursor-pointer font-semibold text-sm flex items-center justify-between gap-3" style="color:var(--mf-ink)">
+              <span>{item.q}</span>
+              <span class="font-mono text-xs" style="color:var(--mf-accent)">+</span>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm leading-relaxed" style="color:var(--mf-muted)">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,186 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SecondaryArenas from '../components/SecondaryArenas.astro';
+import AdSlot from '../components/AdSlot.astro';
+import ContextualGearStrip from '../components/ContextualGearStrip.astro';
+import { SITE } from '../config/site';
+
+const faqs = [
+  {
+    q: 'What does the odd-tile Color Vision Shade Test measure?',
+    a: 'It measures chromatic contrast and luminance discrimination, showing how small a lightness or hue shift (analogous to perceptual delta-E) your eyes and display panel can separate inside a dense grid of identical tiles.',
+  },
+  {
+    q: 'Does Night Shift, True Tone, or a blue-light filter lower my score?',
+    a: 'Yes, significantly. Warm color overlays compress blue-channel gamut and distort mid-tone luminance steps. Turn off Night Shift, Flux, and adaptive brightness, and view your screen head-on at 60–80% brightness for an accurate score.',
+  },
+  {
+    q: 'Can this test diagnose color blindness (protanopia / deuteranopia)?',
+    a: 'No. While unusually low scores on red/green or blue/yellow rounds can hint at color-vision deficiency or monitor panel limitations, clinical diagnosis requires standardized Ishihara or Farnsworth-Munsell 100-hue plates under calibrated D65 lighting.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'ReflexGauge Color Vision Shade Test',
+    url: `${SITE.url}/color-vision/`,
+    image: `${SITE.url}/og-cover.png`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (Browser-Based)',
+    description:
+      'Progressive odd-tile hue and luminance contrast test quantifying human color acuity and display gamut precision.',
+    offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Color Vision Test', item: `${SITE.url}/color-vision/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const nextSteps = [
+  { href: '/hearing-age/', label: 'Sensory Lab', title: 'Hearing Age Sweep', desc: 'Measure your upper audible frequency ceiling from 8 kHz to 20 kHz.' },
+  { href: '/number-memory/', label: 'Cognition', title: 'Number Memory Test', desc: 'Benchmark your short-term working memory digit span.' },
+  { href: '/arena/', label: 'Passport', title: '7-Test Skill Passport', desc: 'See your combined sensory & reflex radar rank.' },
+];
+---
+
+<BaseLayout
+  title="Color Vision Shade Test: Odd-Tile Hue Acuity | ReflexGauge"
+  description="Spot the subtly shifted color tile across escalating grid sizes and tighter luminance deltas. Benchmark your chromatic acuity against studio colorists and human averages."
+  jsonLd={jsonLd}
+  nextSteps={nextSteps}
+>
+  <section data-mf-track="hero" class="mx-auto max-w-5xl px-4 pt-4 pb-2 sm:px-6">
+    <div class="mf-embed-hide flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="rg-badge hidden sm:inline-flex" style="border-color:rgba(245,158,11,0.4);color:var(--mf-amber);background:rgba(245,158,11,0.1)">
+          05 · CHROMATIC DELTA
+        </span>
+        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight" style="color:var(--mf-ink)">
+          Color Vision Shade Test
+        </h1>
+      </div>
+      <span class="font-mono text-[11px] hidden sm:inline" style="color:var(--mf-muted)">
+        Disable Night Shift / blue-light filters for true calibration
+      </span>
+    </div>
+
+    <div data-mf-track="tool-workbench">
+      <SecondaryArenas mode="color" lang="en" />
+    </div>
+  </section>
+
+  <AdSlot slot="below-tool" />
+
+  <div class="mx-auto max-w-5xl px-4 py-6 sm:px-6 space-y-8 mf-embed-hide">
+    <section data-mf-track="benchmarks" class="mf-card p-6 space-y-4">
+      <div class="space-y-1">
+        <span class="font-mono text-[11px] font-bold uppercase tracking-widest" style="color:var(--mf-amber)">
+          CHROMATIC DISCRIMINATION SCALE
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold" style="color:var(--mf-ink)">
+          How Human Cone Sensitivity &amp; Monitor Bit-Depth Affect Shade Scores
+        </h2>
+        <p class="text-sm leading-relaxed" style="color:var(--mf-muted)">
+          Human trichromatic vision relies on three classes of retinal cone photoreceptors: short (S, blue), medium (M, green), and long (L, red). Because M and L cones overlap heavily in the yellow-green band around 555 nm, most observers spot subtle green and cyan shifts effortlessly while struggling at higher 7×7 and 8×8 levels on deep blues and saturated purples.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-lg border" style="border-color:var(--mf-border)">
+        <table class="rg-table">
+          <thead>
+            <tr>
+              <th>Level Reached</th>
+              <th>Rank Tier</th>
+              <th>Percentile</th>
+              <th>Perceptual Interpretation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-mono font-bold" style="color:var(--mf-accent)">Level 25+</td>
+              <td class="font-mono">S+ (Hawk)</td>
+              <td class="font-mono">Top 3%</td>
+              <td style="color:var(--mf-muted)">Cinema color-grader sensitivity on a true 8-bit/10-bit IPS or OLED screen</td>
+            </tr>
+            <tr>
+              <td class="font-mono font-bold" style="color:var(--mf-cyan)">Level 20 – 24</td>
+              <td class="font-mono">S (Studio Colorist)</td>
+              <td class="font-mono">Top 15%</td>
+              <td style="color:var(--mf-muted)">Detects sub-3% luminance shifts across large 7×7+ tile matrices</td>
+            </tr>
+            <tr>
+              <td class="font-mono">Level 15 – 19</td>
+              <td class="font-mono">A (Sharp Hue Eye)</td>
+              <td class="font-mono">50–80th pct</td>
+              <td style="color:var(--mf-muted)">At or above the global desktop median (Level 15)</td>
+            </tr>
+            <tr>
+              <td class="font-mono">Level 10 – 14</td>
+              <td class="font-mono">B (Standard)</td>
+              <td class="font-mono">20–49th pct</td>
+              <td style="color:var(--mf-muted)">Healthy everyday trichromat vision; check screen glare or dimness</td>
+            </tr>
+            <tr>
+              <td class="font-mono">Below Level 10</td>
+              <td class="font-mono">C (Baseline)</td>
+              <td class="font-mono">Bottom 20%</td>
+              <td style="color:var(--mf-muted)">Often caused by TN viewing angles, Night Shift, or compressed sRGB output</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rounded-xl border p-4 space-y-2" style="background:var(--mf-bg);border-color:var(--mf-border)">
+        <h3 class="text-sm font-bold" style="color:var(--mf-ink)">
+          4-Point Display &amp; Lighting Calibration Checklist (2026)
+        </h3>
+        <ul class="space-y-1.5 text-xs sm:text-sm list-disc pl-5" style="color:var(--mf-muted)">
+          <li><strong style="color:var(--mf-ink)">Disable Warm Color Filters:</strong> Turn off Night Shift, True Tone, and Flux so blue-channel luminance steps stay linear across every 6×6 and 7×7 grid.</li>
+          <li><strong style="color:var(--mf-ink)">Set 60%–80% Screen Brightness:</strong> Dim screens below 30% crush shadow gradations, while glare from overhead lamps washes out 2% contrast shifts.</li>
+          <li><strong style="color:var(--mf-ink)">Check Panel Bit-Depth:</strong> Budget 6-bit+FRC TN laptop screens band gradients below 2.5% delta; verify Level 16+ ceilings on a true 8-bit IPS or OLED display.</li>
+          <li><strong style="color:var(--mf-ink)">Rest Eyes After 3 Minutes:</strong> Chromatic adaptation fades cone contrast on saturated colors; glance at a neutral wall for 15 seconds between retries.</li>
+        </ul>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono">
+        <a href="/benchmarks/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">All Benchmarks →</a>
+        <a href="/compare/60hz-vs-144hz-vs-240hz-reaction-time/" class="px-3 py-1.5 rounded-lg border hover:border-[#38BDF8]" style="border-color:var(--mf-border-bright);color:var(--mf-cyan)">Display Latency Compare →</a>
+        <a href="/hearing-age/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">Hearing Age Sweep →</a>
+        <a href="/daily/" class="px-3 py-1.5 rounded-lg border hover:border-[#F59E0B]" style="border-color:var(--mf-border-bright);color:var(--mf-amber)">Daily Gauntlet →</a>
+      </div>
+    </section>
+
+    <ContextualGearStrip context="general" lang="en" sourcePage="color_vision" />
+
+    <section data-mf-track="faq" class="mf-card p-6 space-y-4">
+      <h2 class="text-xl font-bold" style="color:var(--mf-ink)">Color Vision FAQ</h2>
+      <div class="space-y-3">
+        {faqs.map((item) => (
+          <details class="rounded-xl border p-4" style="background:var(--mf-bg);border-color:var(--mf-border)">
+            <summary class="cursor-pointer font-semibold text-sm flex items-center justify-between gap-3" style="color:var(--mf-ink)">
+              <span>{item.q}</span>
+              <span class="font-mono text-xs" style="color:var(--mf-accent)">+</span>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm leading-relaxed" style="color:var(--mf-muted)">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

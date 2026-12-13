@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+
+const aboutLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About ReflexGauge — Timing Methodology & Telemetry Standards',
+  url: `${SITE.url}/about/`,
+  mainEntity: {
+    '@type': 'Organization',
+    name: 'ReflexGauge',
+    url: SITE.url,
+    logo: `${SITE.url}/brand-icon-512.png`,
+    email: SITE.email,
+    description:
+      'Browser-native human telemetry lab measuring visual reaction time, click cadence, ISO 7029 hearing age, aim precision, color vision, working memory, and typing speed.',
+  },
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'About & Methodology', item: `${SITE.url}/about/` },
+  ],
+};
+---
+
+<BaseLayout
+  title="About ReflexGauge — Sub-Millisecond Timing Methodology & Privacy"
+  description="How ReflexGauge measures visual reaction time with performance.now(), accounts for 60Hz–360Hz display scanout latency, maps ISO 7029 hearing curves, and keeps scores 100% browser-local."
+  jsonLd={[aboutLd, breadcrumbLd]}
+  hideNextSteps={true}
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-10">
+    <header class="space-y-3 border-b pb-6" style="border-color:var(--mf-border)">
+      <span class="rg-badge">TELEMETRY METHODOLOGY</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color:var(--mf-ink)">
+        About ReflexGauge
+      </h1>
+      <p class="text-sm sm:text-base leading-relaxed" style="color:var(--mf-muted)">
+        ReflexGauge is an independent, browser-native human telemetry lab engineered for competitive gamers, sim racers, researchers, and curious users who want clean millisecond measurements without logins, paywalls, or inflated marketing claims.
+      </p>
+    </header>
+
+    <section class="mf-card p-6 space-y-4">
+      <h2 class="text-xl font-bold" style="color:var(--mf-ink)">
+        1. High-Resolution Timing via <code style="color:var(--mf-accent)">performance.now()</code>
+      </h2>
+      <p class="text-sm leading-relaxed" style="color:var(--mf-muted)">
+        Standard JavaScript wall-clock timers (<code class="text-xs">Date.now()</code>) rely on system clock synchronization and can jump backward or forward during NTP adjustments. Every ReflexGauge timing loop—including Visual Reaction Time, CPS cadence windows, and Aim Trainer split timers—uses the monotonic <code class="text-xs">DOMHighResTimeStamp</code> provided by <code class="text-xs">performance.now()</code> paired with <code class="text-xs">requestAnimationFrame</code> paint synchronization.
+      </p>
+      <p class="text-sm leading-relaxed" style="color:var(--mf-muted)">
+        In Visual Reaction mode, the start timestamp is recorded immediately after the browser schedules the green state transition on the active frame, and the stop timestamp is captured on the raw <code class="text-xs">pointerdown</code> or <code class="text-xs">keydown</code> event—eliminating the 40–90 ms release delay caused by waiting for a traditional <code class="text-xs">click</code> event.
+      </p>
+    </section>
+
+    <section class="mf-card p-6 space-y-4">
+      <h2 class="text-xl font-bold" style="color:var(--mf-ink)">
+        2. Display Refresh Rate &amp; Input Chain Latency
+      </h2>
+      <p class="text-sm leading-relaxed" style="color:var(--mf-muted)">
+        Any browser reaction test measures the sum of your biological visual-motor reflex plus your device’s end-to-end hardware pipeline: GPU compositor queue, monitor scanout cycle, and mouse or touchscreen polling interval. Understanding this hardware floor prevents unfair comparisons between a 60 Hz laptop trackpad and a 240 Hz esports rig.
+      </p>
+      <div class="overflow-x-auto rounded-lg border" style="border-color:var(--mf-border)">
+        <table class="rg-table">
+          <thead>
+            <tr>
+              <th>Hardware Setup</th>
+              <th>Frame Interval</th>
+              <th>Typical System Overhead</th>
+              <th>Practical Score Shift</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mobile Phone (60 Hz Touch)</td>
+              <td class="font-mono">16.67 ms</td>
+              <td class="font-mono">55 – 90 ms</td>
+              <td class="font-mono" style="color:var(--mf-amber)">+45 to +80 ms</td>
+            </tr>
+            <tr>
+              <td>Office Laptop (60 Hz + Bluetooth Mouse)</td>
+              <td class="font-mono">16.67 ms</td>
+              <td class="font-mono">30 – 50 ms</td>
+              <td class="font-mono" style="color:var(--mf-muted)">Baseline (0 ms)</td>
+            </tr>
+            <tr>
+              <td>Gaming Desktop (144 Hz + 1 kHz Wired)</td>
+              <td class="font-mono">6.94 ms</td>
+              <td class="font-mono">12 – 20 ms</td>
+              <td class="font-mono" style="color:var(--mf-cyan)">-18 to -28 ms</td>
+            </tr>
+            <tr>
+              <td>Esports Rig (240 Hz / 360 Hz + 8 kHz Optical)</td>
+              <td class="font-mono">2.78 – 4.17 ms</td>
+              <td class="font-mono">5 – 10 ms</td>
+              <td class="font-mono" style="color:var(--mf-accent)">-25 to -38 ms</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mf-card p-6 space-y-4">
+      <h2 class="text-xl font-bold" style="color:var(--mf-ink)">
+        3. ISO 7029:2017 High-Frequency Hearing Reference
+      </h2>
+      <p class="text-sm leading-relaxed" style="color:var(--mf-muted)">
+        Our Hearing Age Test synthesizes pure sine waves locally using the browser’s native Web Audio API (<code class="text-xs">OscillatorNode</code> + smooth gain ramping to eliminate speaker clicks) from 8,000 Hz up to 20,000 Hz. Your upper audible cutoff is mapped against the age-related high-frequency rolloff trend published in <strong>ISO 7029:2017</strong> (statistical distribution of hearing thresholds related to age and gender).
+      </p>
+      <p class="text-xs leading-relaxed p-3.5 rounded-lg border" style="background:var(--mf-bg);border-color:var(--mf-border);color:var(--mf-muted)">
+        <strong style="color:var(--mf-amber)">Important Clinical Disclaimer:</strong> Consumer earbuds, laptop tweeters, Bluetooth AAC/SBC codecs, and room noise significantly alter high-frequency output above 14 kHz. ReflexGauge’s Hearing Age sweep is an educational acoustics demonstration—not a calibrated clinical audiogram or medical diagnostic tool.
+      </p>
+    </section>
+
+    <section class="mf-card p-6 space-y-4">
+      <h2 class="text-xl font-bold" style="color:var(--mf-ink)">
+        4. Browser-Local Privacy &amp; Open Telemetry
+      </h2>
+      <p class="text-sm leading-relaxed" style="color:var(--mf-muted)">
+        ReflexGauge does not require user accounts, email walls, or cloud profiles. Your personal best scores, daily streaks, and 7-test Skill Passport live exclusively inside your own browser’s <code class="text-xs">localStorage</code> under the key <code class="text-xs">rg_passport_v1</code>. Exporting a Skill Passport PNG renders completely client-side via HTML5 Canvas.
+      </p>
+      <p class="text-sm leading-relaxed" style="color:var(--mf-muted)">
+        AI assistants and developers can also query our benchmark percentile math directly through our read-only Streamable HTTP MCP server at <a href="/mcp" class="underline font-mono" style="color:var(--mf-accent)">/mcp</a> (discoverable via <a href="/.well-known/ai-catalog.json" class="underline font-mono" style="color:var(--mf-cyan)">/.well-known/ai-catalog.json</a>).
+      </p>
+      <p class="text-sm leading-relaxed" style="color:var(--mf-muted)">
+        Found a timing quirk, translation fix, or hardware benchmark question? Reach our team at{' '}
+        <a href={`mailto:${SITE.email}`} class="font-semibold underline" style="color:var(--mf-accent)">
+          {SITE.email}
+        </a>.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

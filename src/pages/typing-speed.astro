@@ -1,0 +1,186 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SecondaryArenas from '../components/SecondaryArenas.astro';
+import AdSlot from '../components/AdSlot.astro';
+import ContextualGearStrip from '../components/ContextualGearStrip.astro';
+import { SITE } from '../config/site';
+
+const faqs = [
+  {
+    q: 'How is Net WPM (Words Per Minute) calculated?',
+    a: 'Standard typing benchmarks define one "word" as exactly 5 characters (including spaces). Net WPM divides total correctly typed characters by 5 and scales to 60 seconds, ensuring long technical words and short common words are scored fairly.',
+  },
+  {
+    q: 'What is a fast typing speed for programmers and everyday writers?',
+    a: 'The global adult average sits around 40–48 WPM. Touch typists typically reach 60–75 WPM, experienced software developers and journalists commonly run 80–100 WPM, and top 2% speed typists exceed 100–130+ WPM with 97%+ accuracy.',
+  },
+  {
+    q: 'Should I prioritize accuracy or raw speed to get faster?',
+    a: 'Accuracy always wins. Every single backspace correction costs roughly 0.4–0.7 seconds of forward momentum, equivalent to losing 4–6 WPM on a 30-second sprint. Maintaining 97%+ accuracy builds clean muscle-memory bigrams that naturally accelerate speed.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'ReflexGauge Typing Speed Test (WPM)',
+    url: `${SITE.url}/typing-speed/`,
+    image: `${SITE.url}/og-cover.png`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (Browser-Based)',
+    description:
+      '30-second clean prose typing speed test measuring net WPM, keystroke accuracy %, and esports telemetry rank.',
+    offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Typing Speed Test', item: `${SITE.url}/typing-speed/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const nextSteps = [
+  { href: '/number-memory/', label: 'Working Memory', title: 'Number Memory Test', desc: 'Switch from motor keystroke flow to short-term digit recall.' },
+  { href: '/reaction-time/', label: 'Visual Reflex', title: 'Reaction Time Test', desc: 'Measure single-keystroke visual reaction latency in milliseconds.' },
+  { href: '/arena/', label: 'Passport', title: '7-Test Skill Passport', desc: 'View your full 7-test score card and export a PNG Passport.' },
+];
+---
+
+<BaseLayout
+  title="Typing Speed Test (WPM): 30s Keystroke Telemetry | ReflexGauge"
+  description="Measure your typing speed in net WPM and accuracy % in a clean, distraction-free 30-second sprint. Compare your pace against pro coders and global averages."
+  jsonLd={jsonLd}
+  nextSteps={nextSteps}
+>
+  <section data-mf-track="hero" class="mx-auto max-w-5xl px-4 pt-4 pb-2 sm:px-6">
+    <div class="mf-embed-hide flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="rg-badge hidden sm:inline-flex" style="border-color:color-mix(in srgb, var(--mf-blue) 40%, transparent);color:var(--mf-blue);background:color-mix(in srgb, var(--mf-blue) 10%, transparent)">
+          07 · KEYSTROKE FLOW
+        </span>
+        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight" style="color:var(--mf-ink)">
+          Typing Speed Test (WPM)
+        </h1>
+      </div>
+      <span class="font-mono text-[11px] hidden sm:inline" style="color:var(--mf-muted)">
+        30-Second Sprint · Net WPM &amp; Live Accuracy %
+      </span>
+    </div>
+
+    <div data-mf-track="tool-workbench">
+      <SecondaryArenas mode="typing" lang="en" />
+    </div>
+  </section>
+
+  <AdSlot slot="below-tool" />
+
+  <div class="mx-auto max-w-5xl px-4 py-6 sm:px-6 space-y-8 mf-embed-hide">
+    <section data-mf-track="benchmarks" class="mf-card p-6 space-y-4">
+      <div class="space-y-1">
+        <span class="font-mono text-[11px] font-bold uppercase tracking-widest" style="color:var(--mf-blue)">
+          WPM SPEED BENCHMARKS
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold" style="color:var(--mf-ink)">
+          Typing Speed Percentiles &amp; Keyboard Switch Actuation
+        </h2>
+        <p class="text-sm leading-relaxed" style="color:var(--mf-muted)">
+          High-speed touch typing is a motor-planning pipeline: elite typists read 2–3 words ahead of their fingers so the motor cortex pre-queues familiar letter pairs (bigrams like <em>th</em>, <em>er</em>, <em>in</em>) rather than hunting letter by letter. Low-travel linear switches and Hall-effect Rapid Trigger keyboards reduce key-return hysteresis and help maintain crisp rhythm above 90 WPM.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-lg border" style="border-color:var(--mf-border)">
+        <table class="rg-table">
+          <thead>
+            <tr>
+              <th>Net Speed (WPM)</th>
+              <th>Rank Tier</th>
+              <th>Percentile</th>
+              <th>Profile</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-mono font-bold" style="color:var(--mf-accent)">100+ WPM</td>
+              <td class="font-mono">S+ (Virtuoso)</td>
+              <td class="font-mono">Top 2%</td>
+              <td style="color:var(--mf-muted)">Competitive touch typist; effortless burst flow with 97%+ accuracy</td>
+            </tr>
+            <tr>
+              <td class="font-mono font-bold" style="color:var(--mf-cyan)">78 – 99 WPM</td>
+              <td class="font-mono">S (Pro Coder)</td>
+              <td class="font-mono">Top 9%</td>
+              <td style="color:var(--mf-muted)">Fast developers, technical writers, and court/editorial operators</td>
+            </tr>
+            <tr>
+              <td class="font-mono">58 – 77 WPM</td>
+              <td class="font-mono">A (Touch Typist)</td>
+              <td class="font-mono">68–90th pct</td>
+              <td style="color:var(--mf-muted)">Reliable 10-finger home-row typing comfortably above average</td>
+            </tr>
+            <tr>
+              <td class="font-mono">38 – 57 WPM</td>
+              <td class="font-mono">B (Everyday)</td>
+              <td class="font-mono">33–67th pct</td>
+              <td style="color:var(--mf-muted)">Global adult baseline (~48 WPM); occasional glances at the keyboard</td>
+            </tr>
+            <tr>
+              <td class="font-mono">Under 38 WPM</td>
+              <td class="font-mono">C (Steady Pace)</td>
+              <td class="font-mono">Bottom 32%</td>
+              <td style="color:var(--mf-muted)">Focus on keeping index fingers anchored on F &amp; J without looking down</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl border p-4 space-y-2" style="background:var(--mf-bg);border-color:var(--mf-border)">
+        <h3 class="text-sm font-bold" style="color:var(--mf-ink)">
+          4-Point Speed Typing &amp; Switch Calibration Checklist (2026)
+        </h3>
+        <ul class="space-y-1.5 text-xs sm:text-sm list-disc pl-5" style="color:var(--mf-muted)">
+          <li><strong style="color:var(--mf-ink)">Protect 97%+ Accuracy Floor:</strong> Slowing down 5% to eliminate Backspace stops regularly raises net WPM by 6–10 words per minute.</li>
+          <li><strong style="color:var(--mf-ink)">Verify Full N-Key Rollover (NKRO):</strong> Ensure your keyboard supports NKRO and 1000 Hz USB polling so overlapping 100+ WPM key rolls never drop letters.</li>
+          <li><strong style="color:var(--mf-ink)">Read 1–2 Words Ahead:</strong> Keep your eyes slightly ahead of the active word so spacebar transitions stay rhythmic without mid-word hesitation.</li>
+          <li><strong style="color:var(--mf-ink)">Compare Switch Actuation:</strong> Hall-effect Rapid Trigger keyboards (0.1 mm actuation) cut reset travel compared to traditional 2.0 mm mechanical switches.</li>
+        </ul>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono">
+        <a href="/benchmarks/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">All Benchmarks →</a>
+        <a href="/score/80-wpm/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">80 WPM Breakdown →</a>
+        <a href="/score/100-wpm/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">100 WPM Breakdown →</a>
+        <a href="/compare/mechanical-vs-hall-effect-keyboard-latency/" class="px-3 py-1.5 rounded-lg border hover:border-[#38BDF8]" style="border-color:var(--mf-border-bright);color:var(--mf-cyan)">Mechanical vs Hall-Effect →</a>
+        <a href="/daily/" class="px-3 py-1.5 rounded-lg border hover:border-[#F59E0B]" style="border-color:var(--mf-border-bright);color:var(--mf-amber)">Daily Gauntlet →</a>
+      </div>
+    </section>
+
+    <ContextualGearStrip context="typing" lang="en" sourcePage="typing_speed" />
+
+    <section data-mf-track="faq" class="mf-card p-6 space-y-4">
+      <h2 class="text-xl font-bold" style="color:var(--mf-ink)">Typing Speed FAQ</h2>
+      <div class="space-y-3">
+        {faqs.map((item) => (
+          <details class="rounded-xl border p-4" style="background:var(--mf-bg);border-color:var(--mf-border)">
+            <summary class="cursor-pointer font-semibold text-sm flex items-center justify-between gap-3" style="color:var(--mf-ink)">
+              <span>{item.q}</span>
+              <span class="font-mono text-xs" style="color:var(--mf-accent)">+</span>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm leading-relaxed" style="color:var(--mf-muted)">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

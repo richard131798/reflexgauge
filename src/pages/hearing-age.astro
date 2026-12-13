@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HearingAgeArena from '../components/HearingAgeArena.astro';
+import AdSlot from '../components/AdSlot.astro';
+import ContextualGearStrip from '../components/ContextualGearStrip.astro';
+import { SITE } from '../config/site';
+
+const faqs = [
+  {
+    q: 'What frequency is the famous "mosquito tone"?',
+    a: 'The classic mosquito ringtone sits at 17,400 Hz (17.4 kHz). Because inner-ear stereocilia tuned to ultra-high frequencies naturally wear down first with age, most teenagers and adults under 25 hear 17.4 kHz clearly while many adults over 30–35 hear complete silence.',
+  },
+  {
+    q: 'Should I use headphones or laptop speakers for this test?',
+    a: 'Always use wired over-ear headphones or quality in-ear monitors at a comfortable low-to-moderate volume (around 25–35%). Tiny laptop speakers and compressed Bluetooth codecs frequently roll off sharply above 14–16 kHz, making your ears appear older than they really are.',
+  },
+  {
+    q: 'Is an online hearing age test a medical audiogram?',
+    a: 'No. Clinical audiometry uses calibrated sound-attenuating booths and certified transducers tested across 250 Hz to 8,000 Hz speech bands. ReflexGauge’s Web Audio sine sweep is an educational high-frequency check mapped to ISO 7029 population norms; consult an audiologist if you notice speech muffledness, unilateral loss, or persistent tinnitus.',
+  },
+  {
+    q: 'Why does high-frequency hearing decline faster than low-frequency hearing?',
+    a: 'High-frequency sound waves vibrate hair cells located right at the entrance (base) of the spiral cochlea. Because every incoming sound wave travels past the base on its way to deeper low-frequency regions, those basal hair cells experience the greatest lifetime mechanical wear.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'ReflexGauge Hearing Age Test (8 kHz – 20 kHz)',
+    url: `${SITE.url}/hearing-age/`,
+    image: `${SITE.url}/og/og-hearing.png`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (Browser-Based)',
+    description:
+      'Pure-tone Web Audio API high-frequency sweep from 8 kHz to 20 kHz estimating biological ear age against ISO 7029:2017 norms.',
+    offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Hearing Age Test', item: `${SITE.url}/hearing-age/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const nextSteps = [
+  { href: '/color-vision/', label: 'Visual Acuity', title: 'Color Shade Vision Test', desc: 'Test subtle chromatic hue and luminance sensitivity right after testing your ears.' },
+  { href: '/reaction-time/', label: 'Reflex Lab', title: 'Visual Reaction Time Test', desc: 'Measure your 5-round millisecond visual reflex speed.' },
+  { href: '/arena/', label: 'All 7 Tests', title: '7-Test Skill Passport', desc: 'View your combined sensory and cognitive scores in one dashboard.' },
+];
+---
+
+<BaseLayout
+  title="Hearing Age Test: Pure Sine Sweep (8-20 kHz) | ReflexGauge"
+  description="Find the highest frequency your ears can hear with a Web Audio API pure sine wave sweep (8 kHz – 20 kHz) mapped to ISO 7029:2017 ear-age curves. Zero signup."
+  ogImage={`${SITE.url}/og/og-hearing.png`}
+  lang="en"
+  multilingualPath="/hearing-age/"
+  jsonLd={jsonLd}
+  nextSteps={nextSteps}
+>
+  <section data-mf-track="hero" class="mx-auto max-w-5xl px-4 pt-4 pb-2 sm:px-6">
+    <div class="mf-embed-hide flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="rg-badge hidden sm:inline-flex">03 · ACOUSTIC SWEEP</span>
+        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight" style="color:var(--mf-ink)">
+          Mosquito Tone &amp; Hearing Age Test
+        </h1>
+      </div>
+      <span class="font-mono text-[11px] hidden sm:inline" style="color:var(--mf-amber)">
+        Set volume to ~30% before starting · Web Audio Pure Sine
+      </span>
+    </div>
+
+    <div data-mf-track="tool-workbench">
+      <HearingAgeArena lang="en" />
+    </div>
+  </section>
+
+  <AdSlot slot="below-tool" />
+
+  <div class="mx-auto max-w-5xl px-4 py-6 sm:px-6 space-y-8 mf-embed-hide">
+    <section data-mf-track="benchmarks" class="mf-card p-6 space-y-4">
+      <div class="space-y-1">
+        <span class="font-mono text-[11px] font-bold uppercase tracking-widest" style="color:var(--mf-violet)">
+          ISO 7029:2017 FREQUENCY CURVE
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold" style="color:var(--mf-ink)">
+          High-Frequency Hearing Thresholds by Age Group
+        </h2>
+        <p class="text-sm leading-relaxed" style="color:var(--mf-muted)">
+          Young human ears can theoretically detect frequencies up to 20,000 Hz, but natural presbycusis (age-related cochlear wear) gradually lowers that upper ceiling decade by decade. Because Web Audio synthesizes mathematically clean sine waves directly inside your browser rather than streaming lossy MP3 files (which strip frequencies above 16 kHz), you get a crisp 2026 reference signal limited only by your headphones and hearing.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-lg border" style="border-color:var(--mf-border)">
+        <table class="rg-table">
+          <thead>
+            <tr>
+              <th>Max Audible Tone</th>
+              <th>Estimated Ear Age</th>
+              <th>Percentile</th>
+              <th>Acoustic Characteristics</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-mono font-bold" style="color:var(--mf-accent)">18,000 – 20,000 Hz</td>
+              <td class="font-mono">~18 years or younger</td>
+              <td class="font-mono">Top 4%</td>
+              <td style="color:var(--mf-muted)">Full ultrasonic shimmer; hears electronic coil whine and CRT flybacks</td>
+            </tr>
+            <tr>
+              <td class="font-mono font-bold" style="color:var(--mf-cyan)">17,000 – 17,900 Hz</td>
+              <td class="font-mono">~20 – 24 years</td>
+              <td class="font-mono">Top 13%</td>
+              <td style="color:var(--mf-muted)">Hears the 17.4 kHz mosquito tone clearly</td>
+            </tr>
+            <tr>
+              <td class="font-mono">15,500 – 16,900 Hz</td>
+              <td class="font-mono">~25 – 34 years</td>
+              <td class="font-mono">Top 24–36%</td>
+              <td style="color:var(--mf-muted)">Healthy prime adult treble clarity for music &amp; directional audio</td>
+            </tr>
+            <tr>
+              <td class="font-mono">14,000 – 15,400 Hz</td>
+              <td class="font-mono">~35 – 44 years</td>
+              <td class="font-mono">50th pct</td>
+              <td style="color:var(--mf-muted)">Normal mid-life high-frequency rolloff; speech remains sharp</td>
+            </tr>
+            <tr>
+              <td class="font-mono">12,000 – 13,900 Hz</td>
+              <td class="font-mono">~45 – 54 years</td>
+              <td class="font-mono">35th pct</td>
+              <td style="color:var(--mf-muted)">Mature band; verify with wired headphones before interpreting</td>
+            </tr>
+            <tr>
+              <td class="font-mono">8,000 – 11,900 Hz</td>
+              <td class="font-mono">55 – 65+ years</td>
+              <td class="font-mono">10–20th pct</td>
+              <td style="color:var(--mf-muted)">Common among older adults or loud-venue noise exposure</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rounded-xl border p-4 space-y-2" style="background:var(--mf-bg);border-color:var(--mf-border)">
+        <h3 class="text-sm font-bold" style="color:var(--mf-ink)">
+          4-Point Audio Safety &amp; Calibration Checklist
+        </h3>
+        <ul class="space-y-1.5 text-xs sm:text-sm list-disc pl-5" style="color:var(--mf-muted)">
+          <li><strong style="color:var(--mf-ink)">Cap System Volume at 25%–35%:</strong> Never turn volume to 100% when 17–20 kHz tones disappear; inaudible high-SPL energy can still stress inner-ear hair cells and damage drivers.</li>
+          <li><strong style="color:var(--mf-ink)">Use Wired Over-Ear Headphones:</strong> Lossy Bluetooth codecs (SBC/AAC) and tiny laptop speakers often roll off sharply above 15 kHz, making ears test 10–15 years older.</li>
+          <li><strong style="color:var(--mf-ink)">Test in a Quiet Room:</strong> Pause fans and AC units so ambient room noise stays low; subtle upper-band tones vanish quickly against 45+ dB background hum.</li>
+          <li><strong style="color:var(--mf-ink)">Repeat Twice for Consistency:</strong> Run two 30-second sweeps separated by 2 minutes to verify your exact cutoff against ISO 7029:2017 norms (educational use, not medical diagnosis).</li>
+        </ul>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono">
+        <a href="/compare/hearing-frequency-by-age/" class="px-3 py-1.5 rounded-lg border hover:border-[#38BDF8]" style="border-color:var(--mf-border-bright);color:var(--mf-cyan)">Hearing by Age Compare →</a>
+        <a href="/benchmarks/mosquito-tone-hearing-frequency-chart/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-accent)">Mosquito Tone Chart Guide →</a>
+        <a href="/daily/" class="px-3 py-1.5 rounded-lg border hover:border-[#F59E0B]" style="border-color:var(--mf-border-bright);color:var(--mf-amber)">Daily Gauntlet →</a>
+        <a href="/benchmarks/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">All Benchmarks →</a>
+      </div>
+    </section>
+
+    <ContextualGearStrip context="hearing" lang="en" sourcePage="hearing_age" />
+
+    <section data-mf-track="faq" class="mf-card p-6 space-y-4">
+      <h2 class="text-xl font-bold" style="color:var(--mf-ink)">Hearing Age Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        {faqs.map((item) => (
+          <details class="rounded-xl border p-4" style="background:var(--mf-bg);border-color:var(--mf-border)">
+            <summary class="cursor-pointer font-semibold text-sm flex items-center justify-between gap-3" style="color:var(--mf-ink)">
+              <span>{item.q}</span>
+              <span class="font-mono text-xs" style="color:var(--mf-accent)">+</span>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm leading-relaxed" style="color:var(--mf-muted)">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

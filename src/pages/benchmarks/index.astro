@@ -1,0 +1,377 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import ContextualGearStrip from '../../components/ContextualGearStrip.astro';
+import { SITE } from '../../config/site';
+import { PILLAR_GUIDES } from '../../data/guides';
+import { COMPARE_PAGES, SCORE_PAGES } from '../../data/scores';
+
+const reactionScores = SCORE_PAGES.filter((s) => s.kind === 'reaction');
+const cpsScores = SCORE_PAGES.filter((s) => s.kind === 'cps');
+const typingScores = SCORE_PAGES.filter((s) => s.kind === 'typing');
+
+const hubFaqs = [
+  {
+    q: 'How are ReflexGauge percentiles calculated?',
+    a: 'Percentiles map desktop browser telemetry distributions across reaction time (median 255 ms), click speed (median 6.5 CPS), and typing speed (median 40 WPM) alongside published reference benchmarks from FIA motorsport, NVIDIA Reflex, and ISO 7029:2017.',
+  },
+  {
+    q: 'Why do individual score pages embed a live test?',
+    a: 'Every score lookup page (from 130 ms to 380 ms, 4 CPS to 17 CPS, and 30 WPM to 150 WPM) embeds the matching live browser arena so you can immediately verify whether you beat that threshold on your current hardware.',
+  },
+  {
+    q: 'Are the hardware latency comparisons tested against real refresh rates?',
+    a: 'Yes. Display latency tables combine exact frame-scanout math (16.67 ms at 60 Hz, 6.94 ms at 144 Hz, 4.17 ms at 240 Hz) with real compositor queueing and grey-to-grey pixel response measurements.',
+  },
+];
+
+const canonicalUrl = `${SITE.url}/benchmarks/`;
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ReflexGauge', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Benchmarks & Research', item: canonicalUrl },
+  ],
+};
+
+const itemListLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'ReflexGauge Human Telemetry Benchmarks & Guides',
+  description:
+    'Complete index of 4 research guides, 12 cohort/hardware comparisons, and 56 score lookup benchmarks across reaction time, CPS, and typing speed.',
+  numberOfItems: PILLAR_GUIDES.length + COMPARE_PAGES.length + SCORE_PAGES.length,
+  itemListElement: [
+    ...PILLAR_GUIDES.map((g, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: g.title,
+      url: `${SITE.url}/benchmarks/${g.slug}/`,
+    })),
+    ...COMPARE_PAGES.map((c, i) => ({
+      '@type': 'ListItem',
+      position: PILLAR_GUIDES.length + i + 1,
+      name: c.h1,
+      url: `${SITE.url}/compare/${c.slug}/`,
+    })),
+  ],
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: hubFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="Human Performance Benchmarks & Score Directory | ReflexGauge"
+  description="Browse all 4 research guides, 12 hardware and cohort comparisons, and 56 percentile score lookups for reaction time (130–380 ms), CPS (4–17), and WPM (30–150)."
+  jsonLd={[breadcrumbLd, itemListLd, faqLd]}
+  hideNextSteps={true}
+>
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10 text-[#F3F4F6]">
+    <!-- Hero Header -->
+    <header class="mf-card mb-8 p-6 sm:p-8 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+      <div class="flex flex-wrap items-center gap-2.5 mb-3 text-xs font-mono">
+        <span class="rounded-lg border border-[#00E5A0]/40 bg-[#00E5A0]/10 px-2.5 py-1 text-[#00E5A0]">
+          TELEMETRY RESEARCH HUB
+        </span>
+        <span class="rounded-lg border border-[#1F2937] bg-[#0B0F17] px-2.5 py-1 text-[#38BDF8]">
+          72 DATA PAGES INDEXED (2026)
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#F3F4F6] mb-3">
+        Human Benchmarks, Hardware Telemetry &amp; Score Directory
+      </h1>
+      <p class="text-base sm:text-lg text-[#CBD5E1] max-w-3xl leading-relaxed mb-6">
+        Explore peer-reviewed benchmarks covering visual reaction time, clicking cadence, high-frequency hearing norms (ISO 7029:2017), and typing throughput. Every score page includes exact percentiles, hardware diagnostics, and a live browser test.
+      </p>
+
+      <!-- Quick Filter & Jump Controls -->
+      <div class="flex flex-wrap items-center gap-3">
+        <label class="sr-only" for="bench-filter">Filter scores and comparisons</label>
+        <input
+          id="bench-filter"
+          name="benchmarkFilter"
+          type="search"
+          placeholder="Filter scores (e.g. 180 ms, 12 CPS, 90 WPM, 240Hz, F1)..."
+          class="w-full sm:w-80 rounded-xl border border-[#1F2937] bg-[#0B0F17] px-4 py-2.5 text-sm text-[#F3F4F6] placeholder-[#64748B] focus:border-[#00E5A0] focus:outline-none"
+        />
+        <a href="#guides" class="rounded-xl border border-[#1F2937] bg-[#0B0F17] px-3.5 py-2 text-xs font-mono text-[#CBD5E1] hover:border-[#00E5A0]">
+          4 Guides
+        </a>
+        <a href="#comparisons" class="rounded-xl border border-[#1F2937] bg-[#0B0F17] px-3.5 py-2 text-xs font-mono text-[#CBD5E1] hover:border-[#00E5A0]">
+          12 Comparisons
+        </a>
+        <a href="#scores" class="rounded-xl border border-[#1F2937] bg-[#0B0F17] px-3.5 py-2 text-xs font-mono text-[#CBD5E1] hover:border-[#00E5A0]">
+          56 Score Lookups
+        </a>
+      </div>
+    </header>
+
+    <!-- Summary Reference Table -->
+    <section class="mb-10 mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+      <h2 class="text-xl font-bold text-[#F3F4F6] mb-3">
+        Quick Reference: Human Baseline Norms (2026)
+      </h2>
+      <div class="overflow-x-auto rounded-xl border border-[#1F2937]">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead class="bg-[#0B0F17] text-xs uppercase tracking-wider font-mono text-[#94A3B8]">
+            <tr>
+              <th class="px-4 py-3 border-b border-[#1F2937]">Telemetry Metric</th>
+              <th class="px-4 py-3 border-b border-[#1F2937]">Human Median (50%)</th>
+              <th class="px-4 py-3 border-b border-[#1F2937]">Top 10% (A/S Tier)</th>
+              <th class="px-4 py-3 border-b border-[#1F2937]">Elite / Pro (Top 1%)</th>
+              <th class="px-4 py-3 border-b border-[#1F2937]">Live Arena</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#1F2937] text-[#CBD5E1]">
+            <tr class="hover:bg-[#0B0F17]/60">
+              <td class="px-4 py-3 font-medium text-[#F3F4F6]">Visual Reaction Time</td>
+              <td class="px-4 py-3 font-mono">255 ms</td>
+              <td class="px-4 py-3 font-mono text-[#38BDF8]">&le; 195 ms</td>
+              <td class="px-4 py-3 font-mono text-[#00E5A0]">&le; 160 ms</td>
+              <td class="px-4 py-3"><a href="/reaction-time/" class="font-mono text-xs text-[#00E5A0] hover:underline">Test &rarr;</a></td>
+            </tr>
+            <tr class="hover:bg-[#0B0F17]/60">
+              <td class="px-4 py-3 font-medium text-[#F3F4F6]">Click Speed (5s CPS)</td>
+              <td class="px-4 py-3 font-mono">6.5 CPS</td>
+              <td class="px-4 py-3 font-mono text-[#38BDF8]">11+ CPS</td>
+              <td class="px-4 py-3 font-mono text-[#00E5A0]">16+ CPS</td>
+              <td class="px-4 py-3"><a href="/cps-test/" class="font-mono text-xs text-[#00E5A0] hover:underline">Test &rarr;</a></td>
+            </tr>
+            <tr class="hover:bg-[#0B0F17]/60">
+              <td class="px-4 py-3 font-medium text-[#F3F4F6]">Upper Hearing Cutoff</td>
+              <td class="px-4 py-3 font-mono">14.5 kHz (Age 35)</td>
+              <td class="px-4 py-3 font-mono text-[#38BDF8]">17.4 kHz (Youth)</td>
+              <td class="px-4 py-3 font-mono text-[#00E5A0]">19–20 kHz</td>
+              <td class="px-4 py-3"><a href="/hearing-age/" class="font-mono text-xs text-[#00E5A0] hover:underline">Test &rarr;</a></td>
+            </tr>
+            <tr class="hover:bg-[#0B0F17]/60">
+              <td class="px-4 py-3 font-medium text-[#F3F4F6]">Typing Speed (Net WPM)</td>
+              <td class="px-4 py-3 font-mono">40 WPM</td>
+              <td class="px-4 py-3 font-mono text-[#38BDF8]">85+ WPM</td>
+              <td class="px-4 py-3 font-mono text-[#00E5A0]">120+ WPM</td>
+              <td class="px-4 py-3"><a href="/typing-speed/" class="font-mono text-xs text-[#00E5A0] hover:underline">Test &rarr;</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 1. Pillar Research Guides (4) -->
+    <section id="guides" class="mb-10 scroll-mt-20">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-bold text-[#F3F4F6]">
+          Deep Research Guides ({PILLAR_GUIDES.length})
+        </h2>
+        <span class="font-mono text-xs text-[#00E5A0]">900–1,200 WORD TELEMETRY BRIEFS</span>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        {PILLAR_GUIDES.map((g) => (
+          <a
+            href={`/benchmarks/${g.slug}/`}
+            data-filter-item={`${g.title} ${g.category} ${g.metaDesc}`.toLowerCase()}
+            class="mf-card group flex flex-col justify-between p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl hover:border-[#00E5A0]/60 transition"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs font-mono mb-3">
+                <span class="text-[#00E5A0]">{g.category}</span>
+                <span class="text-[#94A3B8]">{g.readTime}</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#F3F4F6] group-hover:text-[#00E5A0] transition mb-2">
+                {g.title}
+              </h3>
+              <p class="text-sm text-[#94A3B8] leading-relaxed mb-4">
+                {g.metaDesc}
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-[#1F2937] text-xs font-mono">
+              <span class="text-[#64748B] truncate max-w-[70%]">{g.source}</span>
+              <span class="text-[#38BDF8] shrink-0">Read Guide &rarr;</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <AdSlot slot="in-feed" label="Sponsor" />
+
+    <!-- 2. Cohort & Hardware Comparisons (12) -->
+    <section id="comparisons" class="my-10 scroll-mt-20">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-bold text-[#F3F4F6]">
+          Cohort &amp; Hardware Comparisons ({COMPARE_PAGES.length})
+        </h2>
+        <span class="font-mono text-xs text-[#38BDF8]">SOURCE-VERIFIED HEAD-TO-HEAD DATA</span>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {COMPARE_PAGES.map((c) => (
+          <a
+            href={`/compare/${c.slug}/`}
+            data-filter-item={`${c.h1} ${c.source} ${c.colA} ${c.colB}`.toLowerCase()}
+            class="mf-card group flex flex-col justify-between p-5 bg-[#131A26] border border-[#1F2937] rounded-2xl hover:border-[#38BDF8]/60 transition"
+          >
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-[#38BDF8] mb-2">
+                {c.testMode} telemetry &middot; {c.sourceYear}
+              </div>
+              <h3 class="text-base font-bold text-[#F3F4F6] group-hover:text-[#00E5A0] transition mb-2">
+                {c.h1}
+              </h3>
+              <p class="text-xs text-[#94A3B8] leading-relaxed mb-3">
+                {c.metaDesc}
+              </p>
+            </div>
+            <div class="text-xs font-mono text-[#00E5A0]">
+              Open Comparison &rarr;
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- 3. All 56 Score Lookup Pages Grouped by Metric -->
+    <section id="scores" class="my-10 space-y-8 scroll-mt-20">
+      <div>
+        <h2 class="text-2xl font-bold text-[#F3F4F6] mb-1">
+          Score Percentile Directory ({SCORE_PAGES.length} Pages)
+        </h2>
+        <p class="text-sm text-[#94A3B8]">
+          Select any exact score below to inspect percentile rank, F1 and esports deltas, hardware diagnostics, and a live browser test.
+        </p>
+      </div>
+
+      <!-- Reaction Time (26) -->
+      <div class="mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-lg font-bold text-[#F3F4F6]">
+            Visual Reaction Time Scores (130 ms to 380 ms &middot; {reactionScores.length} Pages)
+          </h3>
+          <a href="/reaction-time/" class="font-mono text-xs text-[#00E5A0] hover:underline">
+            Launch Reaction Arena &rarr;
+          </a>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-2.5">
+          {reactionScores.map((s) => (
+            <a
+              href={`/score/${s.slug}/`}
+              data-filter-item={`${s.value} ms reaction time ${s.rank} ${s.tierName}`.toLowerCase()}
+              class="rounded-xl border border-[#1F2937] bg-[#0B0F17] p-3 hover:border-[#00E5A0]/60 transition"
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-sm font-bold text-[#F3F4F6]">{s.value} ms</span>
+                <span class="font-mono text-[11px] text-[#00E5A0]">{s.rank}</span>
+              </div>
+              <div class="text-[11px] text-[#94A3B8] mt-0.5">{s.percentile}%</div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- CPS Click Speed (14) -->
+      <div class="mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-lg font-bold text-[#F3F4F6]">
+            CPS Click Speed Scores (4 CPS to 17 CPS &middot; {cpsScores.length} Pages)
+          </h3>
+          <a href="/cps-test/" class="font-mono text-xs text-[#00E5A0] hover:underline">
+            Launch CPS Arena &rarr;
+          </a>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2.5">
+          {cpsScores.map((s) => (
+            <a
+              href={`/score/${s.slug}/`}
+              data-filter-item={`${s.value} cps click speed ${s.rank} ${s.tierName}`.toLowerCase()}
+              class="rounded-xl border border-[#1F2937] bg-[#0B0F17] p-3 hover:border-[#38BDF8]/60 transition"
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-sm font-bold text-[#F3F4F6]">{s.value} CPS</span>
+                <span class="font-mono text-[11px] text-[#38BDF8]">{s.rank}</span>
+              </div>
+              <div class="text-[11px] text-[#94A3B8] mt-0.5">{s.percentile}%</div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Typing Speed WPM (16) -->
+      <div class="mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-lg font-bold text-[#F3F4F6]">
+            Typing Speed Scores (30 WPM to 150 WPM &middot; {typingScores.length} Pages)
+          </h3>
+          <a href="/typing-speed/" class="font-mono text-xs text-[#00E5A0] hover:underline">
+            Launch Typing Test &rarr;
+          </a>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2.5">
+          {typingScores.map((s) => (
+            <a
+              href={`/score/${s.slug}/`}
+              data-filter-item={`${s.value} wpm typing speed ${s.rank} ${s.tierName}`.toLowerCase()}
+              class="rounded-xl border border-[#1F2937] bg-[#0B0F17] p-3 hover:border-[#00E5A0]/60 transition"
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-sm font-bold text-[#F3F4F6]">{s.value} WPM</span>
+                <span class="font-mono text-[11px] text-[#00E5A0]">{s.rank}</span>
+              </div>
+              <div class="text-[11px] text-[#94A3B8] mt-0.5">{s.percentile}%</div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <ContextualGearStrip context="general" />
+
+    <!-- Hub Methodology Notes & FAQs -->
+    <section class="my-8 mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl" data-mf-track="faq">
+      <h2 class="text-2xl font-bold text-[#F3F4F6] mb-4">
+        Benchmark Directory FAQs
+      </h2>
+      <ul class="mb-5 list-disc pl-5 text-sm text-[#94A3B8] space-y-1.5">
+        <li>All 56 score pages and 12 comparisons use local browser timing (`performance.now()`) with zero external login wall.</li>
+        <li>Need to share a live reaction or CPS widget on your own blog, school lab, or esports community? Visit our <a href="/embed/" class="text-[#00E5A0] hover:underline">Free Embed Widget Generator</a>.</li>
+        <li>Every benchmark table reflects 2025 to 2026 desktop and mobile hardware telemetry standards.</li>
+      </ul>
+      <div class="divide-y divide-[#1F2937]">
+        {hubFaqs.map((faq) => (
+          <details class="py-3.5" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between text-base font-semibold text-[#F3F4F6]">
+              <span>{faq.q}</span>
+              <span class="ml-3 font-mono text-[#00E5A0] text-sm">+</span>
+            </summary>
+            <p class="mt-2 text-sm leading-relaxed text-[#CBD5E1]">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var input = document.getElementById('bench-filter');
+      if (!input) return;
+      var items = Array.prototype.slice.call(document.querySelectorAll('[data-filter-item]'));
+      input.addEventListener('input', function () {
+        var q = String(input.value || '').trim().toLowerCase();
+        for (var i = 0; i < items.length; i++) {
+          var hay = items[i].getAttribute('data-filter-item') || '';
+          items[i].style.display = !q || hay.indexOf(q) !== -1 ? '' : 'none';
+        }
+      });
+    })();
+  </script>
+</BaseLayout>

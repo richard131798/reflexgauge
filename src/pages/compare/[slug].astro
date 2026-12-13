@@ -1,0 +1,288 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReactionArena from '../../components/ReactionArena.astro';
+import CpsArena from '../../components/CpsArena.astro';
+import HearingAgeArena from '../../components/HearingAgeArena.astro';
+import SecondaryArenas from '../../components/SecondaryArenas.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import ContextualGearStrip from '../../components/ContextualGearStrip.astro';
+import { SITE } from '../../config/site';
+import { COMPARE_PAGES, SCORE_PAGES, type ComparePage } from '../../data/scores';
+import { PILLAR_GUIDES } from '../../data/guides';
+
+export function getStaticPaths() {
+  return COMPARE_PAGES.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: ComparePage;
+}
+
+const { page } = Astro.props;
+
+const relatedCompares = COMPARE_PAGES.filter((c) => c.slug !== page.slug).slice(0, 4);
+const sampleScores = SCORE_PAGES.filter((s) =>
+  page.testMode === 'cps'
+    ? s.kind === 'cps'
+    : page.testMode === 'typing'
+      ? s.kind === 'typing'
+      : s.kind === 'reaction'
+).filter((_, idx) => idx % 3 === 0).slice(0, 4);
+
+const matchedGuide =
+  page.testMode === 'hearing'
+    ? PILLAR_GUIDES[2]
+    : page.testMode === 'cps'
+      ? PILLAR_GUIDES[3]
+      : page.slug.includes('60hz') || page.slug.includes('mouse') || page.slug.includes('keyboard')
+        ? PILLAR_GUIDES[1]
+        : PILLAR_GUIDES[0];
+
+const gearContext =
+  page.testMode === 'hearing'
+    ? 'hearing'
+    : page.testMode === 'cps'
+      ? 'cps'
+      : page.testMode === 'typing'
+        ? 'typing'
+        : 'reaction';
+
+const canonicalUrl = `${SITE.url}/compare/${page.slug}/`;
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ReflexGauge', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Benchmarks', item: `${SITE.url}/benchmarks/` },
+    { '@type': 'ListItem', position: 3, name: page.h1, item: canonicalUrl },
+  ],
+};
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: page.h1,
+  description: page.metaDesc,
+  url: canonicalUrl,
+  datePublished: '2026-04-10',
+  dateModified: '2026-04-10',
+  author: { '@type': 'Organization', name: 'ReflexGauge Telemetry Lab', url: SITE.url },
+  publisher: { '@type': 'Organization', name: 'ReflexGauge', url: SITE.url },
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: page.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+const compareOgImage =
+  page.testMode === 'cps'
+    ? `${SITE.url}/og/og-cps.png`
+    : page.testMode === 'hearing'
+      ? `${SITE.url}/og/og-hearing.png`
+      : page.testMode === 'aim'
+        ? `${SITE.url}/og/og-aim.png`
+        : `${SITE.url}/og-cover.png`;
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.metaDesc}
+  ogImage={compareOgImage}
+  jsonLd={[breadcrumbLd, articleLd, faqLd]}
+  hideNextSteps={true}
+>
+  <article class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:py-10 text-[#F3F4F6]">
+    <!-- Breadcrumbs -->
+    <nav aria-label="Breadcrumb" class="mb-5 flex flex-wrap items-center gap-2 text-xs text-[#94A3B8]">
+      <a href="/" class="hover:text-[#00E5A0] transition-colors">Home</a>
+      <span>/</span>
+      <a href="/benchmarks/" class="hover:text-[#00E5A0] transition-colors">Benchmarks</a>
+      <span>/</span>
+      <span class="text-[#F3F4F6]">{page.h1}</span>
+    </nav>
+
+    <!-- Header with Verified Source Badge -->
+    <header class="mf-card mb-7 p-6 sm:p-8 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center gap-1.5 rounded-lg border border-[#00E5A0]/40 bg-[#00E5A0]/10 px-3 py-1 font-mono text-xs text-[#00E5A0]">
+          <span>VERIFIED SOURCE:</span>
+          <span class="font-semibold">{page.source} ({page.sourceYear})</span>
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#F3F4F6] mb-3">
+        {page.h1}
+      </h1>
+
+      <p class="text-base sm:text-lg leading-relaxed text-[#CBD5E1]">
+        {page.uniqueIntro}
+      </p>
+    </header>
+
+    <!-- Live Matching Interactive Test -->
+    <section class="mb-8" data-mf-track="tool-workbench">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xl font-bold text-[#F3F4F6]">
+          Measure Your Own Telemetry Live
+        </h2>
+        <span class="font-mono text-xs text-[#00E5A0]">CLIENT-SIDE BENCHMARK</span>
+      </div>
+
+      {page.testMode === 'reaction' && <ReactionArena compact={true} />}
+      {page.testMode === 'cps' && <CpsArena defaultDuration={5} />}
+      {page.testMode === 'hearing' && <HearingAgeArena />}
+      {page.testMode === 'typing' && <SecondaryArenas mode="typing" />}
+    </section>
+
+    <AdSlot slot="below-tool" label="Sponsor" />
+
+    <!-- Side-by-Side Comparison Table -->
+    <section class="my-8 mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+      <h2 class="text-2xl font-bold text-[#F3F4F6] mb-4">
+        Side-by-Side Telemetry Breakdown
+      </h2>
+
+      <div class="overflow-x-auto rounded-xl border border-[#1F2937] mb-5">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead class="bg-[#0B0F17] text-xs uppercase tracking-wider font-mono text-[#94A3B8]">
+            <tr>
+              <th class="px-4 py-3 border-b border-[#1F2937]">Telemetry Metric</th>
+              <th class="px-4 py-3 border-b border-[#1F2937] text-[#00E5A0]">{page.colA}</th>
+              <th class="px-4 py-3 border-b border-[#1F2937] text-[#38BDF8]">{page.colB}</th>
+              <th class="px-4 py-3 border-b border-[#1F2937]">Measured Delta</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#1F2937]">
+            {page.rows.map((row) => (
+              <tr class="hover:bg-[#0B0F17]/60 text-[#CBD5E1]">
+                <td class="px-4 py-3 font-medium text-[#F3F4F6]">{row.metric}</td>
+                <td class="px-4 py-3 font-mono text-[#00E5A0]">{row.a}</td>
+                <td class="px-4 py-3 font-mono text-[#38BDF8]">{row.b}</td>
+                <td class="px-4 py-3 font-mono text-xs text-[#F3F4F6]">{row.delta}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Takeaway Callout -->
+      <div class="rounded-xl border border-[#00E5A0]/30 bg-[#00E5A0]/5 p-4">
+        <div class="font-mono text-xs uppercase tracking-wider text-[#00E5A0] mb-1">
+          Bottom-Line Telemetry Takeaway
+        </div>
+        <p class="text-sm sm:text-base text-[#F3F4F6] leading-relaxed">
+          {page.takeaway}
+        </p>
+      </div>
+    </section>
+
+    <!-- Key Engineering Findings + Methodology -->
+    <div class="grid gap-6 md:grid-cols-2 my-8">
+      <section class="mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+        <h2 class="text-xl font-bold text-[#F3F4F6] mb-3">
+          Key Performance Findings
+        </h2>
+        <ul class="space-y-3 text-sm leading-relaxed text-[#CBD5E1] list-disc pl-5">
+          {page.deepDivePoints.map((pt) => (
+            <li>{pt}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl flex flex-col justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-[#F3F4F6] mb-3">
+            Measurement Methodology &amp; Citation
+          </h2>
+          <p class="text-sm leading-relaxed text-[#CBD5E1] mb-4">
+            {page.methodology}
+          </p>
+          <div class="rounded-lg bg-[#0B0F17] border border-[#1F2937] p-3.5 text-xs font-mono text-[#94A3B8]">
+            Primary Reference: <span class="text-[#F3F4F6]">{page.source} ({page.sourceYear})</span>
+          </div>
+        </div>
+        <div class="mt-4 pt-4 border-t border-[#1F2937]">
+          <a
+            href={`/benchmarks/${matchedGuide.slug}/`}
+            class="inline-flex items-center gap-1.5 text-xs font-mono text-[#00E5A0] hover:underline"
+          >
+            Deep Guide: {matchedGuide.title} &rarr;
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <ContextualGearStrip context={gearContext} lang="en" sourcePage={`compare_${page.slug}`} />
+
+    <!-- Related Comparisons & Score Lookups -->
+    <section class="my-8 grid gap-6 md:grid-cols-2">
+      <div class="mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+        <h2 class="text-lg font-bold text-[#F3F4F6] mb-3">
+          More Cohort &amp; Hardware Comparisons
+        </h2>
+        <ul class="space-y-2.5">
+          {relatedCompares.map((rel) => (
+            <li>
+              <a
+                href={`/compare/${rel.slug}/`}
+                class="flex items-center justify-between gap-2 rounded-lg bg-[#0B0F17] border border-[#1F2937] px-3.5 py-2.5 text-sm text-[#CBD5E1] hover:border-[#00E5A0]/50 hover:text-[#00E5A0] transition"
+              >
+                <span>{rel.h1}</span>
+                <span class="font-mono text-xs">&rarr;</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+        <h2 class="text-lg font-bold text-[#F3F4F6] mb-3">
+          Explore Specific Score Benchmarks
+        </h2>
+        <div class="grid grid-cols-2 gap-2.5 mb-4">
+          {sampleScores.map((s) => (
+            <a
+              href={`/score/${s.slug}/`}
+              class="rounded-lg bg-[#0B0F17] border border-[#1F2937] p-3 hover:border-[#38BDF8]/60 transition"
+            >
+              <div class="font-mono text-sm font-bold text-[#F3F4F6]">{s.value} {s.unit}</div>
+              <div class="text-xs text-[#94A3B8]">{s.percentile}th pct &middot; {s.rank}</div>
+            </a>
+          ))}
+        </div>
+        <a href="/benchmarks/" class="text-xs font-mono text-[#38BDF8] hover:underline">
+          Browse Complete Benchmarks Directory &rarr;
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="my-8 mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl" data-mf-track="faq">
+      <h2 class="text-2xl font-bold text-[#F3F4F6] mb-4">
+        Frequently Asked Questions
+      </h2>
+      <div class="divide-y divide-[#1F2937]">
+        {page.faqs.map((faq) => (
+          <details class="py-4" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between text-base font-semibold text-[#F3F4F6]">
+              <span>{faq.q}</span>
+              <span class="ml-3 font-mono text-[#00E5A0] text-sm">+</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#CBD5E1]">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>

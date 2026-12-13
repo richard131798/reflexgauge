@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SecondaryArenas from '../components/SecondaryArenas.astro';
+import AdSlot from '../components/AdSlot.astro';
+import ContextualGearStrip from '../components/ContextualGearStrip.astro';
+import { SITE } from '../config/site';
+
+const faqs = [
+  {
+    q: 'What is a good average time per target in a 30-target Aim Trainer?',
+    a: 'Most casual desktop players average 500–620 ms per target. Competitive Valorant, CS2, and Apex Legends players routinely clock 360–440 ms per target with 92%+ accuracy, while top-tier flick specialists push under 320 ms per target.',
+  },
+  {
+    q: 'What mouse DPI and sensitivity work best for browser aim drills?',
+    a: 'Most esports pros run 400–1600 DPI with Windows "Enhance pointer precision" (mouse acceleration) disabled. A consistent low-to-medium sensitivity paired with a controlled cloth mousepad eliminates micro-overshoot on small targets.',
+  },
+  {
+    q: 'Why does ReflexGauge measure both ms/target and hit accuracy?',
+    a: 'Spamming rapid clicks while missing half your shots inflates speed at the expense of real match performance. Tracking hit accuracy alongside average time per target trains clean first-shot acquisition, the exact habit that wins tactical shooter duels.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'ReflexGauge 30-Target Precision Aim Trainer',
+    url: `${SITE.url}/aim-trainer/`,
+    image: `${SITE.url}/og/og-aim.png`,
+    applicationCategory: 'GameApplication',
+    operatingSystem: 'Any (Browser-Based)',
+    description:
+      'Browser-native 30-target precision flick aim trainer measuring average milliseconds per target, hit accuracy %, and Rank S+–C.',
+    offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Aim Trainer', item: `${SITE.url}/aim-trainer/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const nextSteps = [
+  { href: '/reaction-time/', label: 'Visual Reflex', title: 'Reaction Time Test', desc: 'Isolate pure visual reflex latency without mouse movement overhead.' },
+  { href: '/cps-test/', label: 'Click Cadence', title: 'CPS Speed Test', desc: 'Benchmark raw burst click speed across 1s, 5s, and 10s intervals.' },
+  { href: '/daily/', label: 'Daily Seed', title: 'Daily Reflex Gauntlet', desc: 'Take on today’s global seeded 3-stage challenge.' },
+];
+---
+
+<BaseLayout
+  title="Aim Trainer: 30-Target Precision Flick Benchmark | ReflexGauge"
+  description="Train FPS flick speed and mouse precision with 30 randomized targets. Track average milliseconds per target, hit accuracy %, and esports Rank S+–C directly in your browser."
+  ogImage={`${SITE.url}/og/og-aim.png`}
+  jsonLd={jsonLd}
+  nextSteps={nextSteps}
+>
+  <section data-mf-track="hero" class="mx-auto max-w-5xl px-4 pt-4 pb-2 sm:px-6">
+    <div class="mf-embed-hide flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="rg-badge hidden sm:inline-flex" style="border-color:color-mix(in srgb, var(--mf-rose) 40%, transparent);color:var(--mf-rose);background:color-mix(in srgb, var(--mf-rose) 10%, transparent)">
+          04 · PRECISION FLICK
+        </span>
+        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight" style="color:var(--mf-ink)">
+          30-Target Precision Aim Trainer
+        </h1>
+      </div>
+      <span class="font-mono text-[11px] hidden sm:inline" style="color:var(--mf-muted)">
+        PointerDown 0-lag · ms/Target + Accuracy %
+      </span>
+    </div>
+
+    <div data-mf-track="tool-workbench">
+      <SecondaryArenas mode="aim" lang="en" />
+    </div>
+  </section>
+
+  <AdSlot slot="below-tool" />
+
+  <div class="mx-auto max-w-5xl px-4 py-6 sm:px-6 space-y-8 mf-embed-hide">
+    <section data-mf-track="benchmarks" class="mf-card p-6 space-y-4">
+      <div class="space-y-1">
+        <span class="font-mono text-[11px] font-bold uppercase tracking-widest" style="color:var(--mf-rose)">
+          AIM TELEMETRY BENCHMARKS
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold" style="color:var(--mf-ink)">
+          Aim Trainer Speed Tiers &amp; Mouse Control Science
+        </h2>
+        <p class="text-sm leading-relaxed" style="color:var(--mf-muted)">
+          Effective FPS aiming is governed by Fitts’s Law: the time required to move your pointer onto a target scales with the ratio of travel distance to target diameter. Every flick breaks down into three measurable phases: visual detection (160–240 ms), a fast ballistic arm or wrist sweep toward the target, and a fine fingertip micro-correction right before clicking.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-lg border" style="border-color:var(--mf-border)">
+        <table class="rg-table">
+          <thead>
+            <tr>
+              <th>Tier / Rank</th>
+              <th>Avg Time / Target</th>
+              <th>Target Accuracy</th>
+              <th>Typical Player Profile</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-mono font-bold" style="color:var(--mf-accent)">Rank S+ (Aimbot Flick)</td>
+              <td class="font-mono">&lt; 320 ms</td>
+              <td class="font-mono">95%+</td>
+              <td style="color:var(--mf-muted)">Top 3% FPS competitors; one-motion ballistic flicks</td>
+            </tr>
+            <tr>
+              <td class="font-mono font-bold" style="color:var(--mf-cyan)">Rank S (Radiant Tracker)</td>
+              <td class="font-mono">320 – 409 ms</td>
+              <td class="font-mono">90%+</td>
+              <td style="color:var(--mf-muted)">High-rank tactical shooter players on 144–240 Hz displays</td>
+            </tr>
+            <tr>
+              <td class="font-mono font-bold">Rank A (Tactical Marksman)</td>
+              <td class="font-mono">410 – 499 ms</td>
+              <td class="font-mono">85%+</td>
+              <td style="color:var(--mf-muted)">Above desktop median with reliable micro-corrections</td>
+            </tr>
+            <tr>
+              <td class="font-mono">Rank B (Standard Pointer)</td>
+              <td class="font-mono">500 – 609 ms</td>
+              <td class="font-mono">80%+</td>
+              <td style="color:var(--mf-muted)">Global human median (~520 ms/target) on everyday setups</td>
+            </tr>
+            <tr>
+              <td class="font-mono">Rank C (Calibrating Aim)</td>
+              <td class="font-mono">610+ ms</td>
+              <td class="font-mono">Variable</td>
+              <td style="color:var(--mf-muted)">Trackpads, high-acceleration settings, or warmup runs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rounded-xl border p-4 space-y-2" style="background:var(--mf-bg);border-color:var(--mf-border)">
+        <h3 class="text-sm font-bold" style="color:var(--mf-ink)">
+          4-Point Precision Aim &amp; DPI Calibration Checklist (2026)
+        </h3>
+        <ul class="space-y-1.5 text-xs sm:text-sm list-disc pl-5" style="color:var(--mf-muted)">
+          <li><strong style="color:var(--mf-ink)">Lock 400–1600 DPI Without Acceleration:</strong> Disable OS Enhance Pointer Precision so 10 cm of mouse travel always moves the exact same pixel distance.</li>
+          <li><strong style="color:var(--mf-ink)">Run 2 Accuracy Sets First:</strong> Complete two deliberate 30-target runs aiming for 98%+ hit rate before pushing full speed for 5 minutes.</li>
+          <li><strong style="color:var(--mf-ink)">Eyes Lead the Crosshair:</strong> Lock your gaze on the center dot of each newly spawned target before initiating the ballistic sweep to cut overshoot by 15%.</li>
+          <li><strong style="color:var(--mf-ink)">Pair with High-Polling Hardware:</strong> A 1000 Hz+ wireless or wired sensor on a balanced cloth surface eliminates stutter on sub-400 ms flicks.</li>
+        </ul>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono">
+        <a href="/benchmarks/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">All Benchmarks →</a>
+        <a href="/score/180ms-reaction-time/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">180 ms Reaction Norm →</a>
+        <a href="/compare/wired-vs-wireless-gaming-mouse-latency/" class="px-3 py-1.5 rounded-lg border hover:border-[#38BDF8]" style="border-color:var(--mf-border-bright);color:var(--mf-cyan)">Wired vs Wireless Mouse →</a>
+        <a href="/daily/" class="px-3 py-1.5 rounded-lg border hover:border-[#F59E0B]" style="border-color:var(--mf-border-bright);color:var(--mf-amber)">Daily Gauntlet →</a>
+      </div>
+    </section>
+
+    <ContextualGearStrip context="aim" lang="en" sourcePage="aim_trainer" />
+
+    <section data-mf-track="faq" class="mf-card p-6 space-y-4">
+      <h2 class="text-xl font-bold" style="color:var(--mf-ink)">Aim Trainer FAQ</h2>
+      <div class="space-y-3">
+        {faqs.map((item) => (
+          <details class="rounded-xl border p-4" style="background:var(--mf-bg);border-color:var(--mf-border)">
+            <summary class="cursor-pointer font-semibold text-sm flex items-center justify-between gap-3" style="color:var(--mf-ink)">
+              <span>{item.q}</span>
+              <span class="font-mono text-xs" style="color:var(--mf-accent)">+</span>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm leading-relaxed" style="color:var(--mf-muted)">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

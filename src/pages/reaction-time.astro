@@ -1,0 +1,246 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ReactionArena from '../components/ReactionArena.astro';
+import AdSlot from '../components/AdSlot.astro';
+import ContextualGearStrip from '../components/ContextualGearStrip.astro';
+import { SITE } from '../config/site';
+
+const faqs = [
+  {
+    q: 'What is the average human visual reaction time on a computer?',
+    a: 'Across millions of browser trials, the adult desktop median visual reaction time is roughly 255 ms (typically 215–285 ms for ages 18–35). Scores below 200 ms place you in the top 10%, while competitive FPS players and Formula 1 drivers commonly average 155–185 ms on high-refresh equipment.',
+  },
+  {
+    q: 'Why does ReflexGauge measure 5 rounds instead of a single click?',
+    a: 'A single trial can be skewed by a lucky anticipation or a momentary blink. Averaging 5 randomized trials with random 1.5–4.5 second hold delays filters out guesswork and produces a statistically stable personal benchmark.',
+  },
+  {
+    q: 'How much faster is a 240 Hz monitor compared to a 60 Hz laptop screen?',
+    a: 'A 60 Hz panel draws a new frame every 16.67 ms, whereas a 240 Hz esports monitor refreshes every 4.17 ms. Combined with faster pixel transitions and a wired 1 kHz+ gaming mouse, upgrading from an office laptop to a 240 Hz setup regularly improves measured browser reaction times by 20–35 ms.',
+  },
+  {
+    q: 'Can you actually train visual reaction time to be faster?',
+    a: 'Your baseline nerve conduction speed has a biological floor near 140–150 ms, but most people leave 25–50 ms on the table due to poor sleep, low hydration, unfocused gaze, and high-latency peripherals. Consistent 5-minute warmups, 7+ hours of sleep, and zero-lag pointer habits sharpen consistency measurably.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'ReflexGauge Visual Reaction Time Test',
+    url: `${SITE.url}/reaction-time/`,
+    image: `${SITE.url}/og-cover.png`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (Browser-Based)',
+    description:
+      '5-round visual reaction time test using sub-millisecond performance.now() timing, F1 driver & esports pro comparisons, and PNG Skill Passport export.',
+    offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Reaction Time Test', item: `${SITE.url}/reaction-time/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const nextSteps = [
+  { href: '/cps-test/', label: 'Speed Test', title: 'CPS Click Speed Test', desc: 'Measure your peak burst and sustained clicks per second across 1s–60s modes.' },
+  { href: '/aim-trainer/', label: 'Precision', title: '30-Target Aim Trainer', desc: 'Combine visual reaction with mouse flick speed and hit accuracy.' },
+  { href: '/daily/', label: 'Daily Challenge', title: 'Daily Reflex Gauntlet', desc: 'Play today’s global 3-event seeded challenge and lock in your daily streak.' },
+];
+---
+
+<BaseLayout
+  title="Visual Reaction Time Test: Millisecond Lab | ReflexGauge"
+  description="Test your visual reaction time in milliseconds with 5 randomized rounds. Compare your speed against F1 drivers (180 ms), Valorant & CS2 pros (165 ms), and human percentiles."
+  ogImage={`${SITE.url}/og-cover.png`}
+  jsonLd={jsonLd}
+  nextSteps={nextSteps}
+>
+  <section data-mf-track="hero" class="mx-auto max-w-5xl px-4 pt-4 pb-2 sm:px-6">
+    <div class="mf-embed-hide flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="rg-badge hidden sm:inline-flex">01 · VISUAL REFLEX</span>
+        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight" style="color:var(--mf-ink)">
+          Visual Reaction Time Test
+        </h1>
+      </div>
+      <span class="font-mono text-[11px] hidden sm:inline" style="color:var(--mf-muted)">
+        5-round median · performance.now() · Spacebar or Click
+      </span>
+    </div>
+
+    <div data-mf-track="tool-workbench">
+      <ReactionArena lang="en" />
+    </div>
+  </section>
+
+  <AdSlot slot="below-tool" />
+
+  <div class="mx-auto max-w-5xl px-4 py-6 sm:px-6 space-y-8 mf-embed-hide">
+    <!-- Benchmark Reference Table -->
+    <section data-mf-track="benchmarks" class="mf-card p-6 space-y-4">
+      <div class="space-y-1">
+        <span class="font-mono text-[11px] font-bold uppercase tracking-widest" style="color:var(--mf-accent)">
+          REFERENCE COHORTS
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold" style="color:var(--mf-ink)">
+          Visual Reaction Time Benchmarks: Human Average vs. F1 &amp; Esports Pros
+        </h2>
+        <p class="text-sm leading-relaxed" style="color:var(--mf-muted)">
+          Visual reaction time is the elapsed interval between a sudden change in light on your screen and the physical actuation of your finger. Unlike auditory reflexes (which average 140–170 ms because the cochlea bypasses slower retinal phototransduction), pure visual responses pass through the retina, optic nerve, visual cortex, and motor cortex before reaching your hand.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-lg border" style="border-color:var(--mf-border)">
+        <table class="rg-table">
+          <thead>
+            <tr>
+              <th>Cohort / Tier</th>
+              <th>Typical Score</th>
+              <th>Rank</th>
+              <th>Hardware &amp; Context</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">Pro FPS Esports Players (CS2 / Valorant)</td>
+              <td class="font-mono font-bold" style="color:var(--mf-accent)">150 – 170 ms</td>
+              <td class="font-mono">S+</td>
+              <td style="color:var(--mf-muted)">240–360 Hz monitor, 1–8 kHz optical mouse, warmed-up focus</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Formula 1 Drivers (Lights-Out Start)</td>
+              <td class="font-mono font-bold" style="color:var(--mf-cyan)">175 – 200 ms</td>
+              <td class="font-mono">S</td>
+              <td style="color:var(--mf-muted)">5-red-light extinguishment under extreme cockpit load</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Competitive PC Gamers (Top 25%)</td>
+              <td class="font-mono">195 – 230 ms</td>
+              <td class="font-mono">A</td>
+              <td style="color:var(--mf-muted)">144 Hz desktop display with low-latency wired mouse</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Desktop Human Median (Ages 18–35)</td>
+              <td class="font-mono">240 – 275 ms</td>
+              <td class="font-mono">B</td>
+              <td style="color:var(--mf-muted)">Standard 60 Hz laptop or office monitor baseline</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Mobile Touchscreen Users</td>
+              <td class="font-mono">295 – 350 ms</td>
+              <td class="font-mono">B / C</td>
+              <td style="color:var(--mf-muted)">Includes +45–80 ms touch digitizer &amp; mobile OS compositor lag</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 text-sm leading-relaxed" style="color:var(--mf-muted)">
+        <div class="p-4 rounded-xl border space-y-1.5" style="background:var(--mf-bg);border-color:var(--mf-border)">
+          <h3 class="text-sm font-bold" style="color:var(--mf-ink)">Why Anticipation Does Not Count</h3>
+          <p class="text-xs leading-relaxed">
+            In Olympic track sprinting, any push off the starting blocks faster than 100 ms after the gun fires is automatically disqualified as a false start because human neural conduction cannot physically execute faster. On visual stimuli, sub-130 ms readings almost always reflect rhythmic guessing, which is why ReflexGauge randomizes every waiting interval and flags early taps immediately.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border space-y-1.5" style="background:var(--mf-bg);border-color:var(--mf-border)">
+          <h3 class="text-sm font-bold" style="color:var(--mf-ink)">How to Drop 15–30 ms Today</h3>
+          <p class="text-xs leading-relaxed">
+            First, switch from a trackpad or Bluetooth mouse to a wired USB mouse or Spacebar tap to avoid wireless sleep wakeups. Second, confirm your operating system is actually outputting 144 Hz or 240 Hz in Display Settings rather than defaulting to 60 Hz. Third, stare softly at the center of the arena instead of corner text, since peripheral luminance detection fires slightly faster through magnocellular pathways.
+          </p>
+        </div>
+      </div>
+
+      <!-- Compact Hardware Latency Budget Table -->
+      <div class="pt-2 space-y-2.5">
+        <h3 class="text-base font-bold" style="color:var(--mf-ink)">
+          2026 End-to-End Hardware Latency Budget (Display + Input)
+        </h3>
+        <div class="overflow-x-auto rounded-lg border" style="border-color:var(--mf-border)">
+          <table class="rg-table">
+            <thead>
+              <tr>
+                <th>Setup Tier</th>
+                <th>Frame Scanout</th>
+                <th>Mouse + Compositor</th>
+                <th>Total Hardware Overhead</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold">60 Hz Laptop + Bluetooth Mouse</td>
+                <td class="font-mono">16.67 ms</td>
+                <td class="font-mono">25 – 35 ms</td>
+                <td class="font-mono font-bold" style="color:var(--mf-amber)">+42 – 52 ms</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">144 Hz IPS + 1000 Hz USB Mouse</td>
+                <td class="font-mono">6.94 ms</td>
+                <td class="font-mono">8 – 14 ms</td>
+                <td class="font-mono font-bold" style="color:var(--mf-cyan)">+15 – 21 ms</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">240 Hz OLED + 4–8 kHz Optical</td>
+                <td class="font-mono">4.17 ms</td>
+                <td class="font-mono">3 – 6 ms</td>
+                <td class="font-mono font-bold" style="color:var(--mf-accent)">+7 – 10 ms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4-Item Lab Calibration Checklist -->
+      <div class="rounded-xl border p-4 space-y-2" style="background:var(--mf-bg);border-color:var(--mf-border)">
+        <h3 class="text-sm font-bold" style="color:var(--mf-ink)">
+          4-Point Visual Reflex Calibration Checklist
+        </h3>
+        <ul class="space-y-1.5 text-xs sm:text-sm list-disc pl-5" style="color:var(--mf-muted)">
+          <li><strong style="color:var(--mf-ink)">Lock Native Refresh Rate:</strong> Verify 144 Hz or 240 Hz in OS display settings; 60 Hz panels add up to 40 ms of combined frame and compositor lag.</li>
+          <li><strong style="color:var(--mf-ink)">Eliminate Finger Travel:</strong> Rest your fingertip flush on the button with 0 mm hover gap rather than dropping from 6 mm in mid-air.</li>
+          <li><strong style="color:var(--mf-ink)">Protect Sleep &amp; Hydration:</strong> Aim for 7–8 hours of sleep and 500 ml of water 30 minutes before testing to avoid a 10%–15% vigilance penalty.</li>
+          <li><strong style="color:var(--mf-ink)">Cap Sets to 5 Minutes:</strong> Run 3 short 5-round sets instead of 100 continuous clicks so retinal adaptation does not inflate late-set averages.</li>
+        </ul>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono">
+        <a href="/score/180ms-reaction-time/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">180 ms Breakdown →</a>
+        <a href="/score/200ms-reaction-time/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">200 ms Breakdown →</a>
+        <a href="/compare/60hz-vs-144hz-vs-240hz-reaction-time/" class="px-3 py-1.5 rounded-lg border hover:border-[#38BDF8]" style="border-color:var(--mf-border-bright);color:var(--mf-cyan)">60 Hz vs 240 Hz Compare →</a>
+        <a href="/benchmarks/how-to-improve-reaction-time-science/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-accent)">Reaction Science Guide →</a>
+      </div>
+    </section>
+
+    <ContextualGearStrip context="reaction" lang="en" sourcePage="reaction_time" />
+
+    <!-- FAQ -->
+    <section data-mf-track="faq" class="mf-card p-6 space-y-4">
+      <h2 class="text-xl font-bold" style="color:var(--mf-ink)">Reaction Time Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        {faqs.map((item) => (
+          <details class="rounded-xl border p-4 group" style="background:var(--mf-bg);border-color:var(--mf-border)">
+            <summary class="cursor-pointer font-semibold text-sm flex items-center justify-between gap-3" style="color:var(--mf-ink)">
+              <span>{item.q}</span>
+              <span class="font-mono text-xs" style="color:var(--mf-accent)">+</span>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm leading-relaxed" style="color:var(--mf-muted)">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

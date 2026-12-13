@@ -1,0 +1,393 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import ContextualGearStrip from '../components/ContextualGearStrip.astro';
+import { SITE } from '../config/site';
+
+const canonicalUrl = `${SITE.url}/embed/`;
+
+const embedFaqs = [
+  {
+    q: 'Is the ReflexGauge iframe embed widget completely free to use?',
+    a: 'Yes. You can embed our Reaction Time, CPS Click Speed, Hearing Age, and Aim Precision widgets on gaming blogs, esports team sites, physics or biology classrooms, and Notion or WordPress pages with zero API keys or usage fees.',
+  },
+  {
+    q: 'How does the ?embed=1 mode optimize layout inside an iframe?',
+    a: 'Appending ?embed=1 automatically hides the site navigation bar, footer, and peripheral chrome while preserving the full interactive Dark Telemetry arena and millisecond performance.now() timing loop.',
+  },
+  {
+    q: 'Does the embedded widget collect personal data from my visitors?',
+    a: 'No personal accounts or cookies are required to run any test. Timing loops execute 100% locally inside the visitor’s browser frame.',
+  },
+  {
+    q: 'What iframe dimensions work best on desktop and mobile sites?',
+    a: 'Setting width to 100% (with a container max-width of 760 px to 920 px) and height to 560 px or 620 px prevents internal scrollbars across desktop monitors and 390 px mobile viewports.',
+  },
+];
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ReflexGauge', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Free Embed Widget', item: canonicalUrl },
+  ],
+};
+
+const appLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'ReflexGauge Embeddable Human Telemetry Widget',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web',
+  url: canonicalUrl,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: embedFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="Free Reaction Time, CPS & Hearing Test Embed Widget | ReflexGauge"
+  description="Generate a free dark-theme iframe widget for Reaction Time, CPS Test, Hearing Age, or Aim Trainer. Instant live preview, zero API keys, and responsive HTML code."
+  jsonLd={[breadcrumbLd, appLd, faqLd]}
+  hideNextSteps={true}
+>
+  <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:py-10 text-[#F3F4F6]">
+    <!-- Breadcrumbs -->
+    <nav aria-label="Breadcrumb" class="mb-5 flex flex-wrap items-center gap-2 text-xs text-[#94A3B8]">
+      <a href="/" class="hover:text-[#00E5A0] transition-colors">Home</a>
+      <span>/</span>
+      <span class="text-[#F3F4F6]">Embed Widget</span>
+    </nav>
+
+    <!-- Header -->
+    <header class="mf-card mb-8 p-6 sm:p-8 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+      <div class="flex flex-wrap items-center gap-2.5 mb-3 text-xs font-mono">
+        <span class="rounded-lg border border-[#00E5A0]/40 bg-[#00E5A0]/10 px-2.5 py-1 text-[#00E5A0]">
+          FREE IFRAME GENERATOR
+        </span>
+        <span class="rounded-lg border border-[#1F2937] bg-[#0B0F17] px-2.5 py-1 text-[#38BDF8]">
+          ZERO API KEY &middot; RESPONSIVE ?embed=1
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#F3F4F6] mb-3">
+        Embed a Free Reaction Time, CPS, Hearing, or Aim Widget
+      </h1>
+      <p class="text-base sm:text-lg text-[#CBD5E1] leading-relaxed">
+        Add a live, zero-login browser benchmark directly to your gaming guide, esports portal, WordPress article, or classroom lab page. Choose a telemetry module below, inspect the live dark preview, and copy the single HTML snippet.
+      </p>
+    </header>
+
+    <!-- Interactive Widget Builder -->
+    <section class="mf-card p-6 sm:p-7 bg-[#131A26] border border-[#1F2937] rounded-2xl mb-8" data-mf-track="tool-workbench">
+      <div class="grid gap-6 lg:grid-cols-12">
+        <!-- Controls -->
+        <div class="lg:col-span-5 space-y-5">
+          <div>
+            <h2 class="text-lg font-bold text-[#F3F4F6] mb-3">1. Choose Telemetry Module</h2>
+            <div class="grid grid-cols-2 gap-2.5" id="embed-mode-group">
+              <button
+                type="button"
+                data-embed-mode="reaction"
+                data-embed-path="/reaction-time/"
+                data-embed-title="Reaction Time Test"
+                class="embed-mode-btn rounded-xl border border-[#00E5A0] bg-[#00E5A0]/15 px-3.5 py-2.5 text-left text-xs font-semibold text-[#00E5A0] transition"
+              >
+                <div class="font-mono">Reaction Time</div>
+                <div class="text-[11px] text-[#94A3B8] font-normal mt-0.5">5-round ms test</div>
+              </button>
+              <button
+                type="button"
+                data-embed-mode="cps"
+                data-embed-path="/cps-test/"
+                data-embed-title="CPS Click Speed Test"
+                class="embed-mode-btn rounded-xl border border-[#1F2937] bg-[#0B0F17] px-3.5 py-2.5 text-left text-xs font-semibold text-[#F3F4F6] hover:border-[#38BDF8] transition"
+              >
+                <div class="font-mono">CPS Click Speed</div>
+                <div class="text-[11px] text-[#94A3B8] font-normal mt-0.5">1s / 5s / 10s / 30s / 60s modes</div>
+              </button>
+              <button
+                type="button"
+                data-embed-mode="hearing"
+                data-embed-path="/hearing-age/"
+                data-embed-title="Hearing Age Test"
+                class="embed-mode-btn rounded-xl border border-[#1F2937] bg-[#0B0F17] px-3.5 py-2.5 text-left text-xs font-semibold text-[#F3F4F6] hover:border-[#38BDF8] transition"
+              >
+                <div class="font-mono">Hearing Age</div>
+                <div class="text-[11px] text-[#94A3B8] font-normal mt-0.5">8–20 kHz sine sweep</div>
+              </button>
+              <button
+                type="button"
+                data-embed-mode="aim"
+                data-embed-path="/aim-trainer/"
+                data-embed-title="Aim Precision Trainer"
+                class="embed-mode-btn rounded-xl border border-[#1F2937] bg-[#0B0F17] px-3.5 py-2.5 text-left text-xs font-semibold text-[#F3F4F6] hover:border-[#38BDF8] transition"
+              >
+                <div class="font-mono">Aim Trainer</div>
+                <div class="text-[11px] text-[#94A3B8] font-normal mt-0.5">30-target precision</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="embed-width" class="block text-xs font-mono text-[#94A3B8] mb-1.5">
+                Width
+              </label>
+              <select
+                id="embed-width"
+                name="embedWidth"
+                class="w-full rounded-xl border border-[#1F2937] bg-[#0B0F17] px-3 py-2 text-sm text-[#F3F4F6] focus:border-[#00E5A0] focus:outline-none"
+              >
+                <option value="100%" selected>100% (Responsive)</option>
+                <option value="760px">760 px (Article)</option>
+                <option value="640px">640 px (Compact)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="embed-height" class="block text-xs font-mono text-[#94A3B8] mb-1.5">
+                Height
+              </label>
+              <select
+                id="embed-height"
+                name="embedHeight"
+                class="w-full rounded-xl border border-[#1F2937] bg-[#0B0F17] px-3 py-2 text-sm text-[#F3F4F6] focus:border-[#00E5A0] focus:outline-none"
+              >
+                <option value="540">540 px (Compact)</option>
+                <option value="600" selected>600 px (Recommended)</option>
+                <option value="680">680 px (Spacious)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="embed-code-output" class="text-xs font-mono uppercase tracking-wider text-[#38BDF8]">
+                2. Copy Embed Snippet
+              </label>
+              <button
+                type="button"
+                id="embed-copy-btn"
+                class="rounded-lg bg-[#00E5A0] px-3 py-1 text-xs font-bold text-[#0B0F17] hover:brightness-110 transition cursor-pointer"
+              >
+                Copy HTML
+              </button>
+            </div>
+            <textarea
+              id="embed-code-output"
+              name="embedSnippet"
+              rows="7"
+              readonly
+              class="w-full rounded-xl border border-[#1F2937] bg-[#0B0F17] p-3 font-mono text-xs leading-relaxed text-[#CBD5E1] focus:border-[#00E5A0] focus:outline-none"
+            ></textarea>
+            <p class="mt-2 text-xs text-[#94A3B8]">
+              Keep the lightweight attribution link intact to support free unlimited browser hosting.
+            </p>
+          </div>
+        </div>
+
+        <!-- Live Preview Pane -->
+        <div class="lg:col-span-7">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-xs uppercase tracking-wider text-[#00E5A0]">
+              Live Dark Preview (<span id="embed-preview-label">Reaction Time Test</span>)
+            </span>
+            <a
+              id="embed-open-tab"
+              href="/reaction-time/?embed=1"
+              target="_blank"
+              rel="noopener"
+              class="font-mono text-xs text-[#38BDF8] hover:underline"
+            >
+              Open Direct ?embed=1 &rarr;
+            </a>
+          </div>
+          <div class="rounded-2xl border border-[#1F2937] bg-[#0B0F17] p-2 overflow-hidden">
+            <iframe
+              id="embed-preview-frame"
+              src="/reaction-time/?embed=1"
+              title="ReflexGauge Live Widget Preview"
+              loading="lazy"
+              class="w-full rounded-xl border-0 bg-[#0B0F17]"
+              style="height: 520px;"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <AdSlot slot="below-tool" label="Sponsor" />
+
+    <!-- Embed Technical Specs Table -->
+    <section class="my-8 mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+      <h2 class="text-2xl font-bold text-[#F3F4F6] mb-3">
+        Widget Specifications &amp; Browser Compatibility
+      </h2>
+      <p class="text-sm sm:text-base text-[#CBD5E1] leading-relaxed mb-5">
+        Every ReflexGauge embed route ships with relaxed framing headers on `?embed=1`, clean `X-Robots-Tag: noindex, follow` directives so embedded frames never create duplicate SEO copies, and zero third-party ad injection inside the widget viewport.
+      </p>
+
+      <div class="overflow-x-auto rounded-xl border border-[#1F2937]">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead class="bg-[#0B0F17] text-xs uppercase tracking-wider font-mono text-[#94A3B8]">
+            <tr>
+              <th class="px-4 py-3 border-b border-[#1F2937]">Module</th>
+              <th class="px-4 py-3 border-b border-[#1F2937]">Embed Endpoint</th>
+              <th class="px-4 py-3 border-b border-[#1F2937]">Min Recommended Size</th>
+              <th class="px-4 py-3 border-b border-[#1F2937]">Best Use Case</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#1F2937] text-[#CBD5E1]">
+            <tr class="hover:bg-[#0B0F17]/60">
+              <td class="px-4 py-3 font-medium text-[#F3F4F6]">Reaction Time</td>
+              <td class="px-4 py-3 font-mono text-xs text-[#00E5A0]">/reaction-time/?embed=1</td>
+              <td class="px-4 py-3 font-mono text-xs">360 px &times; 540 px</td>
+              <td class="px-4 py-3 text-xs">Esports guides, monitor reviews, driver safety labs</td>
+            </tr>
+            <tr class="hover:bg-[#0B0F17]/60">
+              <td class="px-4 py-3 font-medium text-[#F3F4F6]">CPS Click Speed</td>
+              <td class="px-4 py-3 font-mono text-xs text-[#00E5A0]">/cps-test/?embed=1</td>
+              <td class="px-4 py-3 font-mono text-xs">360 px &times; 580 px</td>
+              <td class="px-4 py-3 text-xs">Gaming mouse reviews, Minecraft PvP hubs</td>
+            </tr>
+            <tr class="hover:bg-[#0B0F17]/60">
+              <td class="px-4 py-3 font-medium text-[#F3F4F6]">Hearing Age Sweep</td>
+              <td class="px-4 py-3 font-mono text-xs text-[#00E5A0]">/hearing-age/?embed=1</td>
+              <td class="px-4 py-3 font-mono text-xs">360 px &times; 600 px</td>
+              <td class="px-4 py-3 text-xs">Biology classes, headphone &amp; DAC testing articles</td>
+            </tr>
+            <tr class="hover:bg-[#0B0F17]/60">
+              <td class="px-4 py-3 font-medium text-[#F3F4F6]">Aim Trainer</td>
+              <td class="px-4 py-3 font-mono text-xs text-[#00E5A0]">/aim-trainer/?embed=1</td>
+              <td class="px-4 py-3 font-mono text-xs">480 px &times; 620 px</td>
+              <td class="px-4 py-3 text-xs">FPS sensitivity calculators, warm-up portals</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Implementation Checklist -->
+    <section class="my-8 mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+      <h2 class="text-xl font-bold text-[#F3F4F6] mb-3">
+        CMS &amp; Classroom Integration Tips
+      </h2>
+      <ul class="space-y-2.5 text-sm text-[#CBD5E1] list-disc pl-5">
+        <li><strong>WordPress / Ghost / Webflow:</strong> Paste the generated snippet directly into a Custom HTML block; the `loading="lazy"` attribute ensures zero impact on your page’s Largest Contentful Paint (LCP).</li>
+        <li><strong>Audio permission for Hearing Age:</strong> Web Audio API requires one direct user click inside the iframe before generating sound, so visitors always control playback safely at 30% volume.</li>
+        <li><strong>Mobile responsiveness:</strong> Keep width at `100%` so the frame adapts cleanly down to 390 px mobile viewports without horizontal overflow.</li>
+        <li><strong>Want deeper telemetry reference tables?</strong> Link your readers to our <a href="/compare/60hz-vs-144hz-vs-240hz-reaction-time/" class="text-[#00E5A0] hover:underline">60Hz vs 144Hz vs 240Hz comparison</a> or the full <a href="/benchmarks/" class="text-[#38BDF8] hover:underline">Benchmarks Directory</a>.</li>
+      </ul>
+    </section>
+
+    <ContextualGearStrip context="general" />
+
+    <!-- FAQs -->
+    <section class="my-8 mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl" data-mf-track="faq">
+      <h2 class="text-2xl font-bold text-[#F3F4F6] mb-4">
+        Embed Widget FAQs
+      </h2>
+      <div class="divide-y divide-[#1F2937]">
+        {embedFaqs.map((faq) => (
+          <details class="py-3.5" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between text-base font-semibold text-[#F3F4F6]">
+              <span>{faq.q}</span>
+              <span class="ml-3 font-mono text-[#00E5A0] text-sm">+</span>
+            </summary>
+            <p class="mt-2 text-sm leading-relaxed text-[#CBD5E1]">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var BASE = 'https://reflexgauge.com';
+      var activePath = '/reaction-time/';
+      var activeTitle = 'Reaction Time Test';
+
+      var modeBtns = Array.prototype.slice.call(document.querySelectorAll('.embed-mode-btn'));
+      var widthSel = document.getElementById('embed-width');
+      var heightSel = document.getElementById('embed-height');
+      var outArea = document.getElementById('embed-code-output');
+      var copyBtn = document.getElementById('embed-copy-btn');
+      var frame = document.getElementById('embed-preview-frame');
+      var labelEl = document.getElementById('embed-preview-label');
+      var openTab = document.getElementById('embed-open-tab');
+
+      function renderEmbed() {
+        var w = widthSel ? widthSel.value : '100%';
+        var h = heightSel ? heightSel.value : '600';
+        var iframeUrl = BASE + activePath + '?embed=1';
+        var linkUrl = BASE + activePath;
+
+        var snippet =
+          '<div style="max-width:' + (w === '100%' ? '820px' : w) + ';margin:0 auto;">\n' +
+          '  <iframe src="' + iframeUrl + '" title="' + activeTitle + ' — ReflexGauge" ' +
+          'width="' + w + '" height="' + h + '" loading="lazy" ' +
+          'style="border:1px solid #1F2937;border-radius:16px;background:#0B0F17;display:block;"></iframe>\n' +
+          '  <p style="margin:6px 0 0;font:12px/1.4 system-ui,sans-serif;text-align:right;color:#94A3B8;">\n' +
+          '    Powered by <a href="' + linkUrl + '" target="_blank" rel="noopener" style="color:#00E5A0;text-decoration:none;">ReflexGauge</a>\n' +
+          '  </p>\n' +
+          '</div>';
+
+        if (outArea) outArea.value = snippet;
+        if (frame) {
+          var nextLocal = activePath + '?embed=1';
+          if (frame.getAttribute('src') !== nextLocal) frame.setAttribute('src', nextLocal);
+          frame.style.height = Math.min(620, Math.max(460, Number(h) - 60)) + 'px';
+        }
+        if (labelEl) labelEl.textContent = activeTitle;
+        if (openTab) openTab.setAttribute('href', activePath + '?embed=1');
+      }
+
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activePath = btn.getAttribute('data-embed-path') || '/reaction-time/';
+          activeTitle = btn.getAttribute('data-embed-title') || 'Reaction Time Test';
+          modeBtns.forEach(function (b) {
+            var selected = b === btn;
+            b.className = selected
+              ? 'embed-mode-btn rounded-xl border border-[#00E5A0] bg-[#00E5A0]/15 px-3.5 py-2.5 text-left text-xs font-semibold text-[#00E5A0] transition'
+              : 'embed-mode-btn rounded-xl border border-[#1F2937] bg-[#0B0F17] px-3.5 py-2.5 text-left text-xs font-semibold text-[#F3F4F6] hover:border-[#38BDF8] transition';
+          });
+          renderEmbed();
+        });
+      });
+
+      if (widthSel) widthSel.addEventListener('change', renderEmbed);
+      if (heightSel) heightSel.addEventListener('change', renderEmbed);
+
+      if (copyBtn && outArea) {
+        copyBtn.addEventListener('click', function () {
+          var text = outArea.value || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copyBtn.textContent = 'Copied!';
+              setTimeout(function () { copyBtn.textContent = 'Copy HTML'; }, 1800);
+            });
+          } else {
+            outArea.select();
+            document.execCommand('copy');
+            copyBtn.textContent = 'Copied!';
+            setTimeout(function () { copyBtn.textContent = 'Copy HTML'; }, 1800);
+          }
+        });
+      }
+
+      renderEmbed();
+    })();
+  </script>
+</BaseLayout>

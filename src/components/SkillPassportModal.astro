@@ -1,0 +1,1162 @@
+---
+interface Props {
+  lang?: string;
+  ui?: Record<string, string>;
+}
+
+const { lang = 'en', ui = {} } = Astro.props;
+
+const I18N: Record<string, Record<string, string>> = {
+  en: {
+    modalTitle: 'SKILL PASSPORT GENERATOR',
+    modalSub: 'Export a high-res esports telemetry card for Stories, X, or Discord.',
+    formatLabel: 'Canvas Format',
+    storyBtn: 'Story 9:16 (1080×1920)',
+    squareBtn: 'Square 1:1 (1080×1080)',
+    themeLabel: 'Visual Theme',
+    callsignLabel: 'Player Callsign',
+    downloadPng: '⬇ Download PNG',
+    copyTextScorecard: '📋 Copy Text Scorecard',
+    copiedShort: '✓ Copied!',
+    nativeShare: '↗ Share',
+    savedBanner: 'Saved! Next: Play Today’s Daily Gauntlet →',
+    close: 'Close',
+  },
+  es: {
+    modalTitle: 'PASAPORTE DE HABILIDAD PNG',
+    modalSub: 'Exporta tu tarjeta de telemetría en alta resolución.',
+    formatLabel: 'Formato',
+    storyBtn: 'Historia 9:16',
+    squareBtn: 'Cuadrado 1:1',
+    themeLabel: 'Tema visual',
+    callsignLabel: 'Nombre / Callsign',
+    downloadPng: '⬇ Descargar PNG',
+    copyTextScorecard: '📋 Copiar resumen',
+    copiedShort: '✓ ¡Copiado!',
+    nativeShare: '↗ Compartir',
+    savedBanner: '¡Guardado! Siguiente: Juega el Desafío Diario →',
+    close: 'Cerrar',
+  },
+  pt: {
+    modalTitle: 'GERADOR DE PASSAPORTE PNG',
+    modalSub: 'Exporte seu card de telemetria em alta resolução.',
+    formatLabel: 'Formato',
+    storyBtn: 'Story 9:16',
+    squareBtn: 'Quadrado 1:1',
+    themeLabel: 'Tema visual',
+    callsignLabel: 'Nome / Callsign',
+    downloadPng: '⬇ Baixar PNG',
+    copyTextScorecard: '📋 Copiar placar',
+    copiedShort: '✓ Copiado!',
+    nativeShare: '↗ Compartilhar',
+    savedBanner: 'Salvo! Próximo: Jogue o Desafio Diário →',
+    close: 'Fechar',
+  },
+  ja: {
+    modalTitle: 'スキルパスポート PNG 生成',
+    modalSub: '高解像度テレメトリカードを書き出してSNSでシェア。',
+    formatLabel: 'サイズ比率',
+    storyBtn: 'ストーリー 9:16',
+    squareBtn: 'スクエア 1:1',
+    themeLabel: 'カラーテーマ',
+    callsignLabel: 'プレイヤー名',
+    downloadPng: '⬇ PNG をダウンロード',
+    copyTextScorecard: '📋 戦績テキストをコピー',
+    copiedShort: '✓ コピー済',
+    nativeShare: '↗ シェア',
+    savedBanner: '保存完了！次は今日のデイリーガントレットに挑戦 →',
+    close: '閉じる',
+  },
+  de: {
+    modalTitle: 'SKILL-PASS GENERATOR',
+    modalSub: 'Exportiere deine hochauflösende Telemetrie-Karte.',
+    formatLabel: 'Format',
+    storyBtn: 'Story 9:16',
+    squareBtn: 'Quadrat 1:1',
+    themeLabel: 'Farbthema',
+    callsignLabel: 'Spielername',
+    downloadPng: '⬇ PNG herunterladen',
+    copyTextScorecard: '📋 Text-Score kopieren',
+    copiedShort: '✓ Kopiert!',
+    nativeShare: '↗ Teilen',
+    savedBanner: 'Gespeichert! Weiter zum täglichen Gauntlet →',
+    close: 'Schließen',
+  },
+  fr: {
+    modalTitle: 'PASSEPORT DE COMPÉTENCES PNG',
+    modalSub: 'Exportez votre carte de télémétrie en haute définition.',
+    formatLabel: 'Format',
+    storyBtn: 'Story 9:16',
+    squareBtn: 'Carré 1:1',
+    themeLabel: 'Thème visuel',
+    callsignLabel: 'Pseudo / Callsign',
+    downloadPng: '⬇ Télécharger PNG',
+    copyTextScorecard: '📋 Copier le résumé',
+    copiedShort: '✓ Copié !',
+    nativeShare: '↗ Partager',
+    savedBanner: 'Enregistré ! Jouez au Défi Quotidien →',
+    close: 'Fermer',
+  },
+  ko: {
+    modalTitle: '스킬 패스포트 PNG 생성기',
+    modalSub: '고해상도 텔레메트리 카드를 저장하고 공유하세요.',
+    formatLabel: '캔버스 비율',
+    storyBtn: '스토리 9:16',
+    squareBtn: '정사각형 1:1',
+    themeLabel: '비주얼 테마',
+    callsignLabel: '플레이어 닉네임',
+    downloadPng: '⬇ PNG 다운로드',
+    copyTextScorecard: '📋 텍스트 기록 복사',
+    copiedShort: '✓ 복사됨!',
+    nativeShare: '↗ 공유하기',
+    savedBanner: '저장 완료! 오늘의 데일리 건틀릿에 도전해 보세요 →',
+    close: '닫기',
+  },
+  zh: {
+    modalTitle: '技能护照 PNG 生成器',
+    modalSub: '一键导出 1080p 电竞风人类反应遥测战报卡。',
+    formatLabel: '画布尺寸',
+    storyBtn: '竖屏 9:16 (1080×1920)',
+    squareBtn: '方图 1:1 (1080×1080)',
+    themeLabel: '视觉主题',
+    callsignLabel: '玩家代号 Callsign',
+    downloadPng: '⬇ 下载高清 PNG',
+    copyTextScorecard: '📋 复制文字战绩卡',
+    copiedShort: '✓ 已复制',
+    nativeShare: '↗ 系统分享',
+    savedBanner: '已保存！下一步：挑战今日每日三项赛 →',
+    close: '关闭',
+  },
+};
+
+const t = { ...(I18N[lang] || I18N.en), ...ui };
+const dailyHref = lang && lang !== 'en' ? `/${lang}/daily/` : '/daily/';
+---
+
+<div
+  id="rg-passport-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="rg-passport-heading"
+  class="rg-passport-modal hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-2.5 sm:p-4"
+  data-t={JSON.stringify(t)}
+>
+  <div class="relative flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#1F2937] bg-[#0B0F17] shadow-[0_24px_80px_rgba(0,0,0,0.75)]">
+    <!-- Modal Header -->
+    <div class="flex items-center justify-between border-b border-[#1F2937] bg-[#131A26] px-4 py-3">
+      <div>
+        <h2 id="rg-passport-heading" class="font-display text-base sm:text-lg font-extrabold tracking-wide text-[#F3F4F6]">
+          ⚡ {t.modalTitle}
+        </h2>
+        <p class="text-[11px] sm:text-xs text-[#94A3B8]">{t.modalSub}</p>
+      </div>
+      <button
+        type="button"
+        name="close_passport_modal"
+        data-el="btn-close"
+        aria-label={t.close}
+        class="cursor-pointer rounded-lg border border-[#1F2937] bg-[#0B0F17] px-3 py-1.5 font-mono text-xs font-bold text-[#94A3B8] hover:border-[#F3F4F6] hover:text-[#F3F4F6]"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="grid flex-1 grid-cols-1 md:grid-cols-12 gap-4 overflow-y-auto p-3.5 sm:p-5">
+      <!-- Live Canvas Preview -->
+      <div class="md:col-span-6 flex items-center justify-center rounded-xl border border-[#1F2937] bg-[#070A10] p-3">
+        <canvas
+          data-el="passport-canvas"
+          width="1080"
+          height="1920"
+          class="max-h-[430px] sm:max-h-[500px] w-auto max-w-full rounded-lg shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
+        ></canvas>
+      </div>
+
+      <!-- Controls & Share Panel -->
+      <div class="md:col-span-6 flex flex-col justify-between gap-3.5">
+        <div class="flex flex-col gap-3.5">
+          <!-- Callsign Input -->
+          <div>
+            <label for="rg-callsign-input" class="mb-1 block font-mono text-[11px] uppercase tracking-wider text-[#94A3B8]">
+              {t.callsignLabel}
+            </label>
+            <input
+              id="rg-callsign-input"
+              type="text"
+              name="passport_callsign"
+              maxlength="18"
+              value="PLAYER 01"
+              data-el="input-callsign"
+              class="w-full rounded-xl border border-[#1F2937] bg-[#131A26] px-3.5 py-2.5 font-mono text-sm font-bold uppercase tracking-wider text-[#F3F4F6] focus:border-[#00E5A0] focus:outline-none"
+            />
+          </div>
+
+          <!-- Format Switch -->
+          <div>
+            <div class="mb-1.5 font-mono text-[11px] uppercase tracking-wider text-[#94A3B8]">{t.formatLabel}</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                name="passport_format_story"
+                data-fmt="story"
+                class="rg-fmt-btn cursor-pointer rounded-xl border border-[#00E5A0] bg-[#00E5A0]/15 px-3 py-2 font-mono text-xs font-bold text-[#00E5A0]"
+              >
+                {t.storyBtn}
+              </button>
+              <button
+                type="button"
+                name="passport_format_square"
+                data-fmt="square"
+                class="rg-fmt-btn cursor-pointer rounded-xl border border-[#1F2937] bg-[#131A26] px-3 py-2 font-mono text-xs font-bold text-[#94A3B8]"
+              >
+                {t.squareBtn}
+              </button>
+            </div>
+          </div>
+
+          <!-- Visual Theme Switch -->
+          <div>
+            <div class="mb-1.5 font-mono text-[11px] uppercase tracking-wider text-[#94A3B8]">{t.themeLabel}</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                name="passport_theme_mint"
+                data-theme="mint"
+                class="rg-theme-btn cursor-pointer rounded-xl border border-[#00E5A0] bg-[#00E5A0]/15 px-2.5 py-2 font-mono text-[11px] font-bold text-[#00E5A0]"
+              >
+                Obsidian Mint
+              </button>
+              <button
+                type="button"
+                name="passport_theme_crimson"
+                data-theme="crimson"
+                class="rg-theme-btn cursor-pointer rounded-xl border border-[#1F2937] bg-[#131A26] px-2.5 py-2 font-mono text-[11px] font-bold text-[#94A3B8]"
+              >
+                Cyber Crimson
+              </button>
+              <button
+                type="button"
+                name="passport_theme_cyan"
+                data-theme="cyan"
+                class="rg-theme-btn cursor-pointer rounded-xl border border-[#1F2937] bg-[#131A26] px-2.5 py-2 font-mono text-[11px] font-bold text-[#94A3B8]"
+              >
+                Blueprint Cyan
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary Download CTA + Copy Text Scorecard -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button
+              type="button"
+              name="download_skill_passport_png"
+              data-el="btn-download"
+              class="w-full cursor-pointer rounded-xl bg-[#00E5A0] px-4 py-3 text-xs sm:text-sm font-extrabold text-[#0B0F17] shadow-[0_0_24px_rgba(0,229,160,0.25)] transition hover:brightness-110 active:scale-[0.99]"
+            >
+              {t.downloadPng}
+            </button>
+            <button
+              type="button"
+              name="copy_passport_text_scorecard"
+              data-el="btn-copy-text"
+              class="w-full cursor-pointer rounded-xl border border-[#00E5A0]/50 bg-[#00E5A0]/12 px-4 py-3 text-xs sm:text-sm font-extrabold text-[#00E5A0] transition hover:bg-[#00E5A0]/20 active:scale-[0.99]"
+            >
+              {t.copyTextScorecard || '📋 Copy Text Scorecard'}
+            </button>
+          </div>
+
+          <!-- Social Share Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <a
+              data-el="share-x"
+              href="https://twitter.com/intent/tweet"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-lg border border-[#1F2937] bg-[#131A26] px-2.5 py-2 font-mono text-xs font-bold text-[#F3F4F6] hover:border-[#38BDF8]"
+            >
+              𝕏 Twitter
+            </a>
+            <a
+              data-el="share-reddit"
+              href="https://www.reddit.com/submit"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-lg border border-[#1F2937] bg-[#131A26] px-2.5 py-2 font-mono text-xs font-bold text-[#F3F4F6] hover:border-[#FF4500]"
+            >
+              Reddit
+            </a>
+            <a
+              data-el="share-wa"
+              href="https://wa.me/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-lg border border-[#1F2937] bg-[#131A26] px-2.5 py-2 font-mono text-xs font-bold text-[#F3F4F6] hover:border-[#00E5A0]"
+            >
+              WhatsApp
+            </a>
+            <a
+              data-el="share-line"
+              href="https://social-plugins.line.me/lineit/share"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-lg border border-[#1F2937] bg-[#131A26] px-2.5 py-2 font-mono text-xs font-bold text-[#F3F4F6] hover:border-[#00E5A0]"
+            >
+              LINE
+            </a>
+            <button
+              type="button"
+              name="native_share_passport"
+              data-el="btn-native-share"
+              class="col-span-2 sm:col-span-2 cursor-pointer rounded-lg border border-[#38BDF8]/40 bg-[#38BDF8]/10 px-2.5 py-2 font-mono text-xs font-bold text-[#38BDF8] hover:bg-[#38BDF8]/20"
+            >
+              {t.nativeShare}
+            </button>
+          </div>
+        </div>
+
+        <!-- Post-Download Cross-Test Loop Banner -->
+        <a
+          href={dailyHref}
+          data-el="post-download-banner"
+          class="hidden rounded-xl border border-[#FACC15]/50 bg-[#FACC15]/10 px-3.5 py-3 text-center text-xs sm:text-sm font-extrabold text-[#FACC15] transition hover:bg-[#FACC15]/20"
+        >
+          ⚡ {t.savedBanner}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .rg-passport-modal {
+    font-family: 'Manrope', var(--mf-font-sans, -apple-system, BlinkMacSystemFont, sans-serif);
+  }
+  .rg-passport-modal .font-display {
+    font-family: 'Syne', var(--mf-font-display, sans-serif);
+  }
+  .rg-passport-modal .font-mono {
+    font-family: 'Fira Code', var(--mf-font-mono, ui-monospace, monospace);
+  }
+</style>
+
+<script>
+  import {
+    computeOverallPassportRank,
+    evalAim,
+    evalColorVision,
+    evalCps,
+    evalHearingAge,
+    evalMemory,
+    evalReactionTime,
+    evalTyping,
+    readPassport,
+    type PassportData,
+  } from '../lib/benchmark-math';
+
+  type FormatKey = 'story' | 'square';
+  type ThemeKey = 'mint' | 'crimson' | 'cyan';
+
+  interface ThemePalette {
+    bg: string;
+    bgGrad: string;
+    card: string;
+    border: string;
+    accent: string;
+    accentSoft: string;
+    secondary: string;
+    ink: string;
+    muted: string;
+    gold: string;
+  }
+
+  const THEMES: Record<ThemeKey, ThemePalette> = {
+    mint: {
+      bg: '#0B0F17',
+      bgGrad: '#0F1B24',
+      card: '#131A26',
+      border: '#1F2937',
+      accent: '#00E5A0',
+      accentSoft: 'rgba(0, 229, 160, 0.22)',
+      secondary: '#38BDF8',
+      ink: '#F3F4F6',
+      muted: '#94A3B8',
+      gold: '#FACC15',
+    },
+    crimson: {
+      bg: '#0E0A10',
+      bgGrad: '#240E18',
+      card: '#1A1118',
+      border: '#3B1E2A',
+      accent: '#FF3B5C',
+      accentSoft: 'rgba(255, 59, 92, 0.24)',
+      secondary: '#FACC15',
+      ink: '#F8FAFC',
+      muted: '#A199A8',
+      gold: '#FACC15',
+    },
+    cyan: {
+      bg: '#07111E',
+      bgGrad: '#0D213A',
+      card: '#0F1C2E',
+      border: '#1D3554',
+      accent: '#38BDF8',
+      accentSoft: 'rgba(56, 189, 248, 0.24)',
+      secondary: '#00E5A0',
+      ink: '#F0F9FF',
+      muted: '#93B4D4',
+      gold: '#FACC15',
+    },
+  };
+
+  function drawRoundRect(
+    ctx: CanvasRenderingContext2D,
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    r: number
+  ) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawHexRadar(
+    ctx: CanvasRenderingContext2D,
+    cx: number,
+    cy: number,
+    radius: number,
+    values: { label: string; score: number }[],
+    pal: ThemePalette
+  ) {
+    const count = 6;
+    const angleFor = (i: number) => -Math.PI / 2 + (i * Math.PI * 2) / count;
+
+    // 4 concentric hexagonal rings
+    for (let ring = 1; ring <= 4; ring++) {
+      const r = (radius * ring) / 4;
+      ctx.beginPath();
+      for (let i = 0; i < count; i++) {
+        const a = angleFor(i);
+        const px = cx + Math.cos(a) * r;
+        const py = cy + Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = ring === 4 ? 'rgba(148,163,184,0.4)' : 'rgba(148,163,184,0.18)';
+      ctx.lineWidth = ring === 4 ? 2 : 1.5;
+      ctx.stroke();
+    }
+
+    // Spokes
+    for (let i = 0; i < count; i++) {
+      const a = angleFor(i);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius);
+      ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    // Data polygon
+    ctx.beginPath();
+    values.forEach((v, i) => {
+      const a = angleFor(i);
+      const norm = Math.max(0.14, Math.min(1, v.score / 100));
+      const px = cx + Math.cos(a) * radius * norm;
+      const py = cy + Math.sin(a) * radius * norm;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    });
+    ctx.closePath();
+    ctx.fillStyle = pal.accentSoft;
+    ctx.fill();
+    ctx.strokeStyle = pal.accent;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Vertex nodes + labels
+    values.forEach((v, i) => {
+      const a = angleFor(i);
+      const norm = Math.max(0.14, Math.min(1, v.score / 100));
+      const px = cx + Math.cos(a) * radius * norm;
+      const py = cy + Math.sin(a) * radius * norm;
+
+      ctx.beginPath();
+      ctx.arc(px, py, 7, 0, Math.PI * 2);
+      ctx.fillStyle = pal.accent;
+      ctx.fill();
+      ctx.strokeStyle = pal.bg;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      const lx = cx + Math.cos(a) * (radius + 42);
+      const ly = cy + Math.sin(a) * (radius + 36);
+      ctx.textAlign = Math.abs(Math.cos(a)) < 0.2 ? 'center' : Math.cos(a) > 0 ? 'left' : 'right';
+      ctx.textBaseline = 'middle';
+      ctx.font = '700 21px "Fira Code", monospace';
+      ctx.fillStyle = pal.ink;
+      ctx.fillText(v.label, lx, ly - 10);
+      ctx.font = '700 18px "Fira Code", monospace';
+      ctx.fillStyle = v.score > 0 ? pal.accent : pal.muted;
+      ctx.fillText(v.score > 0 ? `P${v.score}` : '—', lx, ly + 13);
+    });
+  }
+
+  function buildMetricCards(p: PassportData) {
+    const rx = typeof p.reactionMs === 'number' ? evalReactionTime(p.reactionMs) : null;
+    const cps = typeof p.cps === 'number' ? evalCps(p.cps) : null;
+    const aim = typeof p.aimMs === 'number' ? evalAim(p.aimMs) : null;
+    const col = typeof p.colorLevel === 'number' ? evalColorVision(p.colorLevel) : null;
+    const hear = typeof p.hearingHz === 'number' ? evalHearingAge(p.hearingHz) : null;
+    const cogVal =
+      typeof p.typingWpm === 'number'
+        ? `${p.typingWpm} WPM`
+        : typeof p.memoryDigits === 'number'
+          ? `${p.memoryDigits} DIGITS`
+          : 'UNRANKED';
+    const cogEval =
+      typeof p.typingWpm === 'number'
+        ? evalTyping(p.typingWpm)
+        : typeof p.memoryDigits === 'number'
+          ? evalMemory(p.memoryDigits)
+          : null;
+
+    return [
+      {
+        title: 'REACTION TIME',
+        value: typeof p.reactionMs === 'number' ? `${p.reactionMs} ms` : 'UNRANKED',
+        sub: rx ? rx.label : 'Run 5-round radar',
+        rank: rx ? rx.rank : '—',
+        pct: rx ? rx.percentile : 0,
+      },
+      {
+        title: 'CLICK SPEED',
+        value: typeof p.cps === 'number' ? `${p.cps.toFixed(1)} CPS` : 'UNRANKED',
+        sub: cps ? cps.label : 'Run 5s CPS burst',
+        rank: cps ? cps.rank : '—',
+        pct: cps ? cps.percentile : 0,
+      },
+      {
+        title: 'AIM PRECISION',
+        value: typeof p.aimMs === 'number' ? `${p.aimMs} ms` : 'UNRANKED',
+        sub: aim ? aim.label : 'Run 30-target aim',
+        rank: aim ? aim.rank : '—',
+        pct: aim ? aim.percentile : 0,
+      },
+      {
+        title: 'COLOR VISION',
+        value: typeof p.colorLevel === 'number' ? `LV. ${p.colorLevel}` : 'UNRANKED',
+        sub: col ? col.label : 'Run odd-tile hue test',
+        rank: col ? col.rank : '—',
+        pct: col ? col.percentile : 0,
+      },
+      {
+        title: 'HEARING AGE',
+        value: typeof p.hearingHz === 'number' ? `${(p.hearingHz / 1000).toFixed(1)} kHz` : 'UNRANKED',
+        sub: hear ? `Ear Age ${hear.earAge || ''}` : 'Run ISO 7029 tone',
+        rank: hear ? hear.rank : '—',
+        pct: hear ? hear.percentile : 0,
+      },
+      {
+        title: 'TYPING / MEMORY',
+        value: cogVal,
+        sub: cogEval ? cogEval.label : 'Run typing or digits',
+        rank: cogEval ? cogEval.rank : '—',
+        pct: cogEval ? cogEval.percentile : 0,
+      },
+    ];
+  }
+
+  function initSkillPassportModal() {
+    const modal = document.getElementById('rg-passport-modal');
+    if (!modal || modal.dataset.initialized === '1') return;
+    modal.dataset.initialized = '1';
+
+    const t: Record<string, string> = JSON.parse(modal.dataset.t || '{}');
+    const canvas = modal.querySelector<HTMLCanvasElement>('[data-el="passport-canvas"]');
+    const btnClose = modal.querySelector<HTMLButtonElement>('[data-el="btn-close"]');
+    const callsignInput = modal.querySelector<HTMLInputElement>('[data-el="input-callsign"]');
+    const fmtBtns = modal.querySelectorAll<HTMLButtonElement>('.rg-fmt-btn');
+    const themeBtns = modal.querySelectorAll<HTMLButtonElement>('.rg-theme-btn');
+    const btnDownload = modal.querySelector<HTMLButtonElement>('[data-el="btn-download"]');
+    const btnCopyText = modal.querySelector<HTMLButtonElement>('[data-el="btn-copy-text"]');
+    const btnNativeShare = modal.querySelector<HTMLButtonElement>('[data-el="btn-native-share"]');
+    const shareX = modal.querySelector<HTMLAnchorElement>('[data-el="share-x"]');
+    const shareReddit = modal.querySelector<HTMLAnchorElement>('[data-el="share-reddit"]');
+    const shareWa = modal.querySelector<HTMLAnchorElement>('[data-el="share-wa"]');
+    const shareLine = modal.querySelector<HTMLAnchorElement>('[data-el="share-line"]');
+    const postBanner = modal.querySelector<HTMLElement>('[data-el="post-download-banner"]');
+
+    function countCalibrated(p: PassportData): number {
+      const r = computeOverallPassportRank(p).radarScores;
+      return [r.reaction, r.cps, r.aim, r.color, r.hearing, r.cognition].filter((v) => v > 0).length;
+    }
+
+    function emitTrack(event: string, payload: Record<string, unknown>) {
+      (window as unknown as { mfTrack?: (e: string, p?: Record<string, unknown>) => void }).mfTrack?.(event, payload);
+    }
+
+    let format: FormatKey = 'story';
+    let theme: ThemeKey = 'mint';
+    let duelInfo: { challengerName?: string; challengerMs?: number; userMs?: number; won?: boolean; diffMs?: number } | null = null;
+
+    function updateShareLinks(p: PassportData) {
+      const overall = computeOverallPassportRank(p);
+      const rxText = typeof p.reactionMs === 'number' ? `${p.reactionMs}ms` : 'Unranked';
+      const cpsText = typeof p.cps === 'number' ? `${p.cps.toFixed(1)} CPS` : '';
+      const summary = `⚡ My ReflexGauge Skill Passport: Rank ${overall.rank} (Top ${Math.max(1, 100 - overall.averagePercentile)}%) · Reaction ${rxText}${cpsText ? ' · ' + cpsText : ''} — Can you beat my score?`;
+      const url = 'https://reflexgauge.com/';
+
+      if (shareX) {
+        shareX.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(summary)}&url=${encodeURIComponent(url)}`;
+      }
+      if (shareReddit) {
+        shareReddit.href = `https://www.reddit.com/submit?url=${encodeURIComponent(url)}&title=${encodeURIComponent(summary)}`;
+      }
+      if (shareWa) {
+        shareWa.href = `https://wa.me/?text=${encodeURIComponent(`${summary} ${url}`)}`;
+      }
+      if (shareLine) {
+        shareLine.href = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}&text=${encodeURIComponent(summary)}`;
+      }
+    }
+
+    function renderPassportCanvas() {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const passport = readPassport();
+      const overall = computeOverallPassportRank(passport);
+      const cards = buildMetricCards(passport);
+      const pal = THEMES[theme];
+      const callsign = ((callsignInput?.value || 'PLAYER 01').trim() || 'PLAYER 01').toUpperCase();
+      const dateStamp = new Date().toISOString().slice(0, 10);
+
+      const W = 1080;
+      const H = format === 'story' ? 1920 : 1080;
+      canvas.width = W;
+      canvas.height = H;
+
+      // Background gradient + telemetry dot grid
+      const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.18, 40, W * 0.5, H * 0.5, H * 0.78);
+      bgGrad.addColorStop(0, pal.bgGrad);
+      bgGrad.addColorStop(1, pal.bg);
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.035)';
+      for (let gx = 32; gx < W; gx += 40) {
+        for (let gy = 32; gy < H; gy += 40) {
+          ctx.fillRect(gx, gy, 2, 2);
+        }
+      }
+
+      // Outer telemetry frame
+      drawRoundRect(ctx, 24, 24, W - 48, H - 48, 28);
+      ctx.strokeStyle = pal.border;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      const radarAxes = [
+        { label: 'REACTION', score: overall.radarScores.reaction },
+        { label: 'CPS', score: overall.radarScores.cps },
+        { label: 'AIM', score: overall.radarScores.aim },
+        { label: 'COLOR', score: overall.radarScores.color },
+        { label: 'HEARING', score: overall.radarScores.hearing },
+        { label: 'MIND', score: overall.radarScores.cognition },
+      ];
+
+      if (format === 'story') {
+        const pad = 64;
+        const innerW = W - pad * 2;
+
+        // 1. Top Header Bar
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.font = '800 24px "Fira Code", monospace';
+        ctx.fillStyle = pal.accent;
+        ctx.fillText('⚡ REFLEXGAUGE // SKILL PASSPORT', pad, 92);
+
+        const radarAxesDone = [
+          overall.radarScores.reaction,
+          overall.radarScores.cps,
+          overall.radarScores.aim,
+          overall.radarScores.color,
+          overall.radarScores.hearing,
+          overall.radarScores.cognition,
+        ].filter((v) => v > 0).length;
+        ctx.textAlign = 'right';
+        ctx.font = '700 20px "Fira Code", monospace';
+        ctx.fillStyle = pal.muted;
+        ctx.fillText(`${dateStamp} · ${radarAxesDone}/6 CALIBRATED`, W - pad, 92);
+
+        // 2. Callsign & Rank Crest Panel
+        drawRoundRect(ctx, pad, 134, innerW, 250, 24);
+        ctx.fillStyle = pal.card;
+        ctx.fill();
+        ctx.strokeStyle = pal.border;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.font = '700 20px "Fira Code", monospace';
+        ctx.fillStyle = pal.muted;
+        ctx.fillText('OPERATOR CALLSIGN', pad + 34, 182);
+
+        ctx.font = '800 54px "Syne", "Manrope", sans-serif';
+        ctx.fillStyle = pal.ink;
+        ctx.fillText(callsign, pad + 34, 242);
+
+        ctx.font = '700 22px "Fira Code", monospace';
+        ctx.fillStyle = pal.secondary;
+        ctx.fillText(
+          `${overall.title} · TOP ${Math.max(1, 100 - overall.averagePercentile)}%`,
+          pad + 34,
+          304
+        );
+
+        if (duelInfo && duelInfo.challengerName) {
+          ctx.font = '700 20px "Fira Code", monospace';
+          ctx.fillStyle = duelInfo.won ? pal.accent : '#FF3B5C';
+          const verdict = duelInfo.won
+            ? `⚔ DUEL WON vs ${duelInfo.challengerName} (${duelInfo.diffMs}ms)`
+            : `⚔ DUEL vs ${duelInfo.challengerName} (+${duelInfo.diffMs}ms)`;
+          ctx.fillText(verdict, pad + 34, 348);
+        } else {
+          ctx.font = '600 18px "Fira Code", monospace';
+          ctx.fillStyle = pal.muted;
+          ctx.fillText('HUMAN TELEMETRY VERIFIED · PERFORMANCE.NOW()', pad + 34, 348);
+        }
+
+        // Glowing Rank Crest Badge on Right
+        const bx = W - pad - 115;
+        const by = 259;
+        ctx.save();
+        ctx.shadowColor = pal.accent;
+        ctx.shadowBlur = 34;
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const a = -Math.PI / 2 + (i * Math.PI) / 3;
+          const hx = bx + Math.cos(a) * 86;
+          const hy = by + Math.sin(a) * 86;
+          if (i === 0) ctx.moveTo(hx, hy);
+          else ctx.lineTo(hx, hy);
+        }
+        ctx.closePath();
+        ctx.fillStyle = pal.bg;
+        ctx.fill();
+        ctx.strokeStyle = overall.rank === 'S+' || overall.rank === 'S' ? pal.gold : pal.accent;
+        ctx.lineWidth = 6;
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '800 68px "Fira Code", monospace';
+        ctx.fillStyle = overall.rank === 'S+' || overall.rank === 'S' ? pal.gold : pal.accent;
+        ctx.fillText(overall.rank, bx, by + 4);
+
+        // 3. 6-Axis Radar Panel
+        drawRoundRect(ctx, pad, 412, innerW, 646, 24);
+        ctx.fillStyle = pal.card;
+        ctx.fill();
+        ctx.strokeStyle = pal.border;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.font = '700 20px "Fira Code", monospace';
+        ctx.fillStyle = pal.muted;
+        ctx.fillText('6-AXIS HUMAN TELEMETRY RADAR', pad + 32, 456);
+
+        drawHexRadar(ctx, W / 2, 745, 224, radarAxes, pal);
+
+        // 4. 2x3 Spec Cards Grid
+        const gridTop = 1086;
+        const gap = 22;
+        const cardW = (innerW - gap) / 2;
+        const cardH = 186;
+        cards.forEach((c, idx) => {
+          const col = idx % 2;
+          const row = Math.floor(idx / 2);
+          const x = pad + col * (cardW + gap);
+          const y = gridTop + row * (cardH + gap);
+
+          drawRoundRect(ctx, x, y, cardW, cardH, 20);
+          ctx.fillStyle = pal.card;
+          ctx.fill();
+          ctx.strokeStyle = c.pct > 0 ? pal.border : 'rgba(148,163,184,0.16)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.textAlign = 'left';
+          ctx.font = '700 18px "Fira Code", monospace';
+          ctx.fillStyle = pal.muted;
+          ctx.fillText(c.title, x + 26, y + 36);
+
+          ctx.textAlign = 'right';
+          ctx.font = '800 22px "Fira Code", monospace';
+          ctx.fillStyle = c.rank === 'S+' || c.rank === 'S' ? pal.gold : pal.accent;
+          ctx.fillText(c.rank, x + cardW - 26, y + 36);
+
+          ctx.textAlign = 'left';
+          ctx.font = '800 44px "Fira Code", monospace';
+          ctx.fillStyle = c.pct > 0 ? pal.ink : '#475569';
+          ctx.fillText(c.value, x + 26, y + 96);
+
+          ctx.font = '600 18px "Manrope", sans-serif';
+          ctx.fillStyle = pal.muted;
+          ctx.fillText(c.sub.slice(0, 28), x + 26, y + 138);
+
+          // Progress bar
+          drawRoundRect(ctx, x + 26, y + 158, cardW - 52, 8, 4);
+          ctx.fillStyle = pal.bg;
+          ctx.fill();
+          if (c.pct > 0) {
+            drawRoundRect(ctx, x + 26, y + 158, Math.max(12, ((cardW - 52) * c.pct) / 100), 8, 4);
+            ctx.fillStyle = pal.accent;
+            ctx.fill();
+          }
+        });
+
+        // 5. Bottom Architectural Title Block
+        drawRoundRect(ctx, pad, 1716, innerW, 136, 20);
+        ctx.fillStyle = pal.card;
+        ctx.fill();
+        ctx.strokeStyle = pal.accent;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.font = '800 30px "Syne", "Manrope", sans-serif';
+        ctx.fillStyle = pal.ink;
+        ctx.fillText('REFLEXGAUGE.COM', pad + 32, 1766);
+
+        ctx.font = '700 19px "Fira Code", monospace';
+        ctx.fillStyle = pal.accent;
+        ctx.fillText('8-LANG HUMAN TELEMETRY LAB · FREE BENCHMARK SUITE', pad + 32, 1812);
+
+        // Telemetry barcode accent on right
+        for (let i = 0; i < 16; i++) {
+          const bw = i % 3 === 0 ? 6 : 3;
+          ctx.fillStyle = i % 4 === 0 ? pal.accent : pal.muted;
+          ctx.fillRect(W - pad - 150 + i * 8, 1748, bw, 72);
+        }
+      } else {
+        // SQUARE 1:1 (1080 x 1080)
+        const pad = 48;
+        const innerW = W - pad * 2;
+
+        // 1. Header + Callsign + Rank Crest
+        drawRoundRect(ctx, pad, 46, innerW, 168, 22);
+        ctx.fillStyle = pal.card;
+        ctx.fill();
+        ctx.strokeStyle = pal.border;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.font = '800 20px "Fira Code", monospace';
+        ctx.fillStyle = pal.accent;
+        ctx.fillText(`⚡ REFLEXGAUGE // SKILL PASSPORT · ${dateStamp}`, pad + 28, 84);
+
+        ctx.font = '800 46px "Syne", "Manrope", sans-serif';
+        ctx.fillStyle = pal.ink;
+        ctx.fillText(callsign, pad + 28, 136);
+
+        ctx.font = '700 19px "Fira Code", monospace';
+        ctx.fillStyle = pal.secondary;
+        ctx.fillText(
+          `${overall.title} · TOP ${Math.max(1, 100 - overall.averagePercentile)}% (${overall.completedCount}/6)`,
+          pad + 28,
+          180
+        );
+
+        // Rank hex crest
+        const bx = W - pad - 88;
+        const by = 130;
+        ctx.save();
+        ctx.shadowColor = pal.accent;
+        ctx.shadowBlur = 26;
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const a = -Math.PI / 2 + (i * Math.PI) / 3;
+          const hx = bx + Math.cos(a) * 64;
+          const hy = by + Math.sin(a) * 64;
+          if (i === 0) ctx.moveTo(hx, hy);
+          else ctx.lineTo(hx, hy);
+        }
+        ctx.closePath();
+        ctx.fillStyle = pal.bg;
+        ctx.fill();
+        ctx.strokeStyle = overall.rank === 'S+' || overall.rank === 'S' ? pal.gold : pal.accent;
+        ctx.lineWidth = 5;
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.textAlign = 'center';
+        ctx.font = '800 50px "Fira Code", monospace';
+        ctx.fillStyle = overall.rank === 'S+' || overall.rank === 'S' ? pal.gold : pal.accent;
+        ctx.fillText(overall.rank, bx, by + 3);
+
+        // 2. Left Radar Panel
+        const midTop = 236;
+        const midH = 668;
+        const leftW = 492;
+        drawRoundRect(ctx, pad, midTop, leftW, midH, 22);
+        ctx.fillStyle = pal.card;
+        ctx.fill();
+        ctx.strokeStyle = pal.border;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.font = '700 18px "Fira Code", monospace';
+        ctx.fillStyle = pal.muted;
+        ctx.fillText('6-AXIS TELEMETRY RADAR', pad + 26, midTop + 36);
+
+        drawHexRadar(ctx, pad + leftW / 2, midTop + 356, 152, radarAxes, pal);
+
+        // 3. Right 2x3 Cards
+        const rightX = pad + leftW + 20;
+        const rightW = innerW - leftW - 20;
+        const gap = 16;
+        const cw = (rightW - gap) / 2;
+        const ch = (midH - gap * 2) / 3;
+
+        cards.forEach((c, idx) => {
+          const col = idx % 2;
+          const row = Math.floor(idx / 2);
+          const x = rightX + col * (cw + gap);
+          const y = midTop + row * (ch + gap);
+
+          drawRoundRect(ctx, x, y, cw, ch, 18);
+          ctx.fillStyle = pal.card;
+          ctx.fill();
+          ctx.strokeStyle = pal.border;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.textAlign = 'left';
+          ctx.font = '700 15px "Fira Code", monospace';
+          ctx.fillStyle = pal.muted;
+          ctx.fillText(c.title, x + 18, y + 32);
+
+          ctx.textAlign = 'right';
+          ctx.font = '800 20px "Fira Code", monospace';
+          ctx.fillStyle = c.rank === 'S+' || c.rank === 'S' ? pal.gold : pal.accent;
+          ctx.fillText(c.rank, x + cw - 18, y + 32);
+
+          ctx.textAlign = 'left';
+          ctx.font = '800 32px "Fira Code", monospace';
+          ctx.fillStyle = c.pct > 0 ? pal.ink : '#475569';
+          ctx.fillText(c.value, x + 18, y + 98);
+
+          ctx.font = '600 15px "Manrope", sans-serif';
+          ctx.fillStyle = pal.muted;
+          ctx.fillText(c.sub.slice(0, 21), x + 18, y + 144);
+
+          drawRoundRect(ctx, x + 18, y + ch - 26, cw - 36, 7, 3.5);
+          ctx.fillStyle = pal.bg;
+          ctx.fill();
+          if (c.pct > 0) {
+            drawRoundRect(ctx, x + 18, y + ch - 26, Math.max(10, ((cw - 36) * c.pct) / 100), 7, 3.5);
+            ctx.fillStyle = pal.accent;
+            ctx.fill();
+          }
+        });
+
+        // 4. Bottom Title Block
+        drawRoundRect(ctx, pad, 926, innerW, 104, 20);
+        ctx.fillStyle = pal.card;
+        ctx.fill();
+        ctx.strokeStyle = pal.accent;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.font = '800 26px "Syne", "Manrope", sans-serif';
+        ctx.fillStyle = pal.ink;
+        ctx.fillText('REFLEXGAUGE.COM · 8-LANG HUMAN TELEMETRY LAB', pad + 26, 978);
+
+        for (let i = 0; i < 12; i++) {
+          ctx.fillStyle = i % 3 === 0 ? pal.accent : pal.muted;
+          ctx.fillRect(W - pad - 122 + i * 8, 952, i % 2 === 0 ? 5 : 3, 52);
+        }
+      }
+
+      updateShareLinks(passport);
+    }
+
+    function openModal(detail?: { duel?: typeof duelInfo }) {
+      duelInfo = detail?.duel || null;
+      modal!.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      renderPassportCanvas();
+      const calibrated = countCalibrated(readPassport());
+      emitTrack('passport_open', { calibrated });
+    }
+
+    function closeModal() {
+      modal!.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    window.addEventListener('rg:open-passport', (e: Event) => {
+      const ce = e as CustomEvent<{ duel?: typeof duelInfo }>;
+      openModal(ce.detail);
+    });
+
+    window.addEventListener('rg:passport-updated', () => {
+      if (!modal.classList.contains('hidden')) {
+        renderPassportCanvas();
+      }
+    });
+
+    btnClose?.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    callsignInput?.addEventListener('input', renderPassportCanvas);
+
+    fmtBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        format = (btn.dataset.fmt as FormatKey) || 'story';
+        fmtBtns.forEach((b) => {
+          const active = b.dataset.fmt === format;
+          b.className = active
+            ? 'rg-fmt-btn cursor-pointer rounded-xl border border-[#00E5A0] bg-[#00E5A0]/15 px-3 py-2 font-mono text-xs font-bold text-[#00E5A0]'
+            : 'rg-fmt-btn cursor-pointer rounded-xl border border-[#1F2937] bg-[#131A26] px-3 py-2 font-mono text-xs font-bold text-[#94A3B8]';
+        });
+        renderPassportCanvas();
+      });
+    });
+
+    themeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        theme = (btn.dataset.theme as ThemeKey) || 'mint';
+        themeBtns.forEach((b) => {
+          const active = b.dataset.theme === theme;
+          b.className = active
+            ? 'rg-theme-btn cursor-pointer rounded-xl border border-[#00E5A0] bg-[#00E5A0]/15 px-2.5 py-2 font-mono text-[11px] font-bold text-[#00E5A0]'
+            : 'rg-theme-btn cursor-pointer rounded-xl border border-[#1F2937] bg-[#131A26] px-2.5 py-2 font-mono text-[11px] font-bold text-[#94A3B8]';
+        });
+        renderPassportCanvas();
+      });
+    });
+
+    btnDownload?.addEventListener('click', () => {
+      if (!canvas) return;
+      const calibrated = countCalibrated(readPassport());
+      const slugName = (callsignInput?.value || 'player-01')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'player-01';
+      const link = document.createElement('a');
+      link.download = `reflexgauge-passport-${slugName}-${format === 'story' ? '9x16' : '1x1'}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      postBanner?.classList.remove('hidden');
+      emitTrack('passport_download', { format, theme, calibrated });
+      (window as unknown as { posthog?: { capture: (e: string, p: Record<string, unknown>) => void } }).posthog?.capture(
+        'passport_download',
+        { format, theme, calibrated }
+      );
+    });
+
+    btnCopyText?.addEventListener('click', async () => {
+      const passport = readPassport();
+      const overall = computeOverallPassportRank(passport);
+      const calibrated = countCalibrated(passport);
+      const cards = buildMetricCards(passport);
+      const callsign = ((callsignInput?.value || 'PLAYER 01').trim() || 'PLAYER 01').toUpperCase();
+      const topPct = Math.max(1, 100 - overall.averagePercentile);
+      const line1 = `⚡ REFLEXGAUGE SKILL PASSPORT · ${callsign}`;
+      const line2 = `🏆 Overall Rank: ${overall.rank} (Top ${topPct}%) · ${calibrated}/6 Calibrated`;
+      const line3 = `🟢 Reaction: ${cards[0].value} (${cards[0].rank}) | 🖱️ CPS: ${cards[1].value} (${cards[1].rank})`;
+      const line4 = `🎯 Aim: ${cards[2].value} (${cards[2].rank}) | 🎨 Color: ${cards[3].value} (${cards[3].rank})`;
+      const line5 = `🎧 Hearing: ${cards[4].value} (${cards[4].rank}) | ⌨️ Mind: ${cards[5].value} (${cards[5].rank})`;
+      const line6 = `⚔ Calibrate your 6-axis radar: https://reflexgauge.com/`;
+      const summaryText = [line1, line2, line3, line4, line5, line6].join('\n');
+
+      emitTrack('challenge_copy', { test: 'passport' });
+      const orig = btnCopyText.textContent || t.copyTextScorecard || '📋 Copy Text Scorecard';
+      if (await safeCopyText(summaryText)) {
+        btnCopyText.textContent = t.copiedShort || '✓ Copied!';
+        window.setTimeout(() => {
+          btnCopyText.textContent = orig;
+        }, 2000);
+      }
+    });
+
+    btnNativeShare?.addEventListener('click', async () => {
+      if (!canvas) return;
+      const passport = readPassport();
+      const overall = computeOverallPassportRank(passport);
+      const text = `⚡ ReflexGauge Skill Passport — Rank ${overall.rank} (Top ${Math.max(1, 100 - overall.averagePercentile)}%) · Test your reflexes at reflexgauge.com`;
+      try {
+        if (navigator.share) {
+          const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+          if (blob) {
+            const file = new File([blob], 'reflexgauge-skill-passport.png', { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({ title: 'ReflexGauge Skill Passport', text, files: [file] });
+              return;
+            }
+          }
+          await navigator.share({ title: 'ReflexGauge Skill Passport', text, url: 'https://reflexgauge.com/' });
+        } else {
+          await safeCopyText(`${text} https://reflexgauge.com/`);
+        }
+      } catch {
+        // user cancelled share sheet
+      }
+    });
+  }
+
+  async function safeCopyText(text: string): Promise<boolean> {
+    const value = String(text ?? '');
+    if (!value) return false;
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(value);
+        return true;
+      }
+    } catch {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = value;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      ta.style.pointerEvents = 'none';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, value.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return Boolean(ok);
+    } catch {
+      return false;
+    }
+  }
+
+  initSkillPassportModal();
+  document.addEventListener('astro:page-load', initSkillPassportModal);
+</script>

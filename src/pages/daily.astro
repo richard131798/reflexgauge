@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DailyGauntlet from '../components/DailyGauntlet.astro';
+import AdSlot from '../components/AdSlot.astro';
+import ContextualGearStrip from '../components/ContextualGearStrip.astro';
+import { SITE } from '../config/site';
+
+const faqs = [
+  {
+    q: 'How does the Daily Reflex Gauntlet seed work?',
+    a: 'Every calendar day at 00:00 UTC, ReflexGauge derives a deterministic pseudo-random seed from the date (YYYY-MM-DD). Every player worldwide faces the exact same visual reaction hold intervals and identical color-vision tile matrices, making friend-to-friend score comparisons 100% fair.',
+  },
+  {
+    q: 'How is the composite Daily Gauntlet score calculated?',
+    a: 'Each of the 3 back-to-back stages (3-round Visual Reaction, 5-second CPS Burst, and 15-second Color Vision Sprint) is normalized onto a 0 to 1000 telemetry scale based on 2026 population percentiles, then weighted evenly into your final daily score and Rank tier (S+, S, A, B, or C).',
+  },
+  {
+    q: 'Can I share my Daily Gauntlet grid without spoiling the stage positions?',
+    a: 'Yes. After finishing all 3 stages, click Copy Emoji Scorecard to grab a compact telemetry summary showing today’s UTC date, your 3 splits, overall rank, and active streak ready to paste into Discord, Slack, or X.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'ReflexGauge Daily Reflex Gauntlet',
+    url: `${SITE.url}/daily/`,
+    image: `${SITE.url}/og/og-daily.png`,
+    applicationCategory: 'GameApplication',
+    operatingSystem: 'Any (Browser-Based)',
+    description:
+      'Daily seeded 3-stage reflex challenge combining Visual Reaction Time (3x), 5s CPS Burst, and 15s Color Vision Sprint with streak tracking and shareable score grids.',
+    offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Daily Reflex Gauntlet', item: `${SITE.url}/daily/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const nextSteps = [
+  { href: '/arena/', label: 'Full Suite', title: '7-Test Skill Passport', desc: 'Complete all 7 benchmarks to unlock your full Skill Passport PNG.' },
+  { href: '/reaction-time/', label: 'Warmup', title: 'Visual Reaction Lab', desc: 'Sharpen your 5-round millisecond baseline before tomorrow’s seed.' },
+  { href: '/color-vision/', label: 'Stage 3 Drill', title: 'Color Shade Vision Test', desc: 'Practice progressive odd-tile hue detection to boost Stage 3 scores.' },
+];
+---
+
+<BaseLayout
+  title="Daily Reflex Gauntlet: 3-Stage Skill Challenge | ReflexGauge"
+  description="Play today’s global 3-stage Reflex Gauntlet: Reaction (3x), 5s CPS Burst, and 15s Color Vision on one shared UTC seed. Build your streak and share your daily telemetry grid."
+  ogImage={`${SITE.url}/og/og-daily.png`}
+  lang="en"
+  multilingualPath="/daily/"
+  jsonLd={jsonLd}
+  nextSteps={nextSteps}
+>
+  <section data-mf-track="hero" class="mx-auto max-w-5xl px-4 pt-4 pb-2 sm:px-6">
+    <div class="mf-embed-hide flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="rg-badge hidden sm:inline-flex" style="border-color:var(--mf-amber-border);color:var(--mf-amber);background:var(--mf-amber-soft)">
+          DAILY SEEDED EVENT
+        </span>
+        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight" style="color:var(--mf-ink)">
+          Daily Reflex Gauntlet
+        </h1>
+      </div>
+      <span class="font-mono text-[11px] hidden sm:inline" style="color:var(--mf-muted)">
+        Reaction (3x) + 5s CPS + 15s Color Vision · Resets 00:00 UTC
+      </span>
+    </div>
+
+    <div data-mf-track="tool-workbench">
+      <DailyGauntlet lang="en" />
+    </div>
+  </section>
+
+  <AdSlot slot="below-tool" />
+
+  <div class="mx-auto max-w-5xl px-4 py-6 sm:px-6 space-y-8 mf-embed-hide">
+    <section data-mf-track="benchmarks" class="mf-card p-6 space-y-4">
+      <div class="space-y-1">
+        <span class="font-mono text-[11px] font-bold uppercase tracking-widest" style="color:var(--mf-amber)">
+          3-STAGE COMPOSITE PROTOCOL
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold" style="color:var(--mf-ink)">
+          Why Three Events Measure Real Competitive Readiness Better Than One
+        </h2>
+        <p class="text-sm leading-relaxed" style="color:var(--mf-muted)">
+          Pure visual reaction time tells you how quickly your nervous system fires, but real gaming and athletic performance demands switching cleanly across distinct motor tasks under time pressure. The Daily Reflex Gauntlet chains three complementary skills back-to-back on a single global UTC seed so you can benchmark morning focus, pre-match warmup, or friendly Discord rivalries in under 45 seconds.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-lg border" style="border-color:var(--mf-border)">
+        <table class="rg-table">
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>Format</th>
+              <th>Primary Skill Measured</th>
+              <th>S-Rank Cutoff</th>
+              <th>Weight</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-mono font-bold" style="color:var(--mf-accent)">Stage 01</td>
+              <td class="font-semibold">Reaction Time (3x)</td>
+              <td style="color:var(--mf-muted)">Retinal-to-motor signal latency on seeded wait delays</td>
+              <td class="font-mono">&lt; 195 ms</td>
+              <td class="font-mono">34%</td>
+            </tr>
+            <tr>
+              <td class="font-mono font-bold" style="color:var(--mf-cyan)">Stage 02</td>
+              <td class="font-semibold">5-Second CPS Burst</td>
+              <td style="color:var(--mf-muted)">Fast-twitch finger actuation cadence and switch rebound</td>
+              <td class="font-mono">9.5+ CPS</td>
+              <td class="font-mono">33%</td>
+            </tr>
+            <tr>
+              <td class="font-mono font-bold" style="color:var(--mf-amber)">Stage 03</td>
+              <td class="font-semibold">15-Second Color Vision</td>
+              <td style="color:var(--mf-muted)">Rapid odd-tile chromatic contrast across escalating grids</td>
+              <td class="font-mono">12+ levels</td>
+              <td class="font-mono">33%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 4-Point Daily Sprint Tips -->
+      <div class="rounded-xl border p-4 space-y-2" style="background:var(--mf-bg);border-color:var(--mf-border)">
+        <h3 class="text-sm font-bold" style="color:var(--mf-ink)">
+          4-Point Daily Sprint Optimization Checklist
+        </h3>
+        <ul class="space-y-1.5 text-xs sm:text-sm list-disc pl-5" style="color:var(--mf-muted)">
+          <li><strong style="color:var(--mf-ink)">Disable Blue-Light Overlays First:</strong> Turn off Night Shift or warm filters and set display brightness to 70% so Stage 3 chromatic deltas stay crisp.</li>
+          <li><strong style="color:var(--mf-ink)">Warm Up for 2 Minutes:</strong> Take 5 relaxed reaction clicks before launching the scored run so cold finger latency does not penalize Stage 1 by 25–40 ms.</li>
+          <li><strong style="color:var(--mf-ink)">Keep Zero Hover Gap:</strong> Rest your index fingertip on the 1000 Hz mouse button with 0 mm lift, then transition smoothly into your 5-second burst cadence.</li>
+          <li><strong style="color:var(--mf-ink)">Track 7-Day Circadian Consistency:</strong> Run the Gauntlet at roughly the same time each day after 7+ hours of sleep to build a clean 2026 readiness streak.</li>
+        </ul>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono">
+        <a href="/reaction-time/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">Reaction Lab →</a>
+        <a href="/cps-test/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">CPS Test →</a>
+        <a href="/color-vision/" class="px-3 py-1.5 rounded-lg border hover:border-[#F59E0B]" style="border-color:var(--mf-border-bright);color:var(--mf-amber)">Color Vision →</a>
+        <a href="/benchmarks/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-accent)">All Benchmarks →</a>
+        <a href="/compare/desktop-vs-mobile-touch-reaction-time/" class="px-3 py-1.5 rounded-lg border hover:border-[#38BDF8]" style="border-color:var(--mf-border-bright);color:var(--mf-cyan)">Desktop vs Mobile →</a>
+      </div>
+    </section>
+
+    <ContextualGearStrip context="general" lang="en" sourcePage="daily" />
+
+    <section data-mf-track="faq" class="mf-card p-6 space-y-4">
+      <h2 class="text-xl font-bold" style="color:var(--mf-ink)">Daily Gauntlet FAQ</h2>
+      <div class="space-y-3">
+        {faqs.map((item) => (
+          <details class="rounded-xl border p-4" style="background:var(--mf-bg);border-color:var(--mf-border)">
+            <summary class="cursor-pointer font-semibold text-sm flex items-center justify-between gap-3" style="color:var(--mf-ink)">
+              <span>{item.q}</span>
+              <span class="font-mono text-xs" style="color:var(--mf-accent)">+</span>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm leading-relaxed" style="color:var(--mf-muted)">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HearingAgeArena from '../../components/HearingAgeArena.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import ContextualGearStrip from '../../components/ContextualGearStrip.astro';
+import { SITE } from '../../config/site';
+import { LOCALES, NON_DEFAULT_LOCALES, type LocaleCode } from '../../data/locales';
+
+export function getStaticPaths() {
+  return NON_DEFAULT_LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as LocaleCode;
+const loc = LOCALES[lang] || LOCALES.en;
+const prefix = loc.prefix;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: loc.hearingTitle,
+    inLanguage: loc.hreflang,
+    url: `${SITE.url}${prefix}/hearing-age/`,
+    image: `${SITE.url}/og/og-hearing.png`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (Browser-Based)',
+    description: loc.hearingDescription,
+    offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: loc.nav.reaction, item: `${SITE.url}${prefix}/` },
+      { '@type': 'ListItem', position: 2, name: loc.nav.hearing, item: `${SITE.url}${prefix}/hearing-age/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: loc.faqs.slice(0, 3).map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const nextSteps = [
+  { href: `${prefix}/`, label: loc.nav.reaction, title: loc.ui.reactionCardTitle, desc: loc.ui.reactionCardDesc },
+  { href: `${prefix}/cps-test/`, label: loc.nav.cps, title: loc.ui.cpsCardTitle, desc: loc.ui.cpsCardDesc },
+  { href: `${prefix}/daily/`, label: loc.nav.daily, title: loc.ui.dailyCardTitle, desc: loc.ui.dailyCardDesc },
+];
+---
+
+<BaseLayout
+  title={loc.hearingTitle}
+  description={loc.hearingDescription}
+  ogImage={`${SITE.url}/og/og-hearing.png`}
+  lang={lang}
+  multilingualPath="/hearing-age/"
+  jsonLd={jsonLd}
+  nextSteps={nextSteps}
+>
+  <section data-mf-track="hero" class="mx-auto max-w-5xl px-4 pt-4 pb-2 sm:px-6">
+    <div class="mf-embed-hide flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="rg-badge hidden sm:inline-flex">03 · ISO 7029 AUDIO</span>
+        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight" style="color:var(--mf-ink)">
+          {loc.hearingH1}
+        </h1>
+      </div>
+      <span class="font-mono text-[11px] hidden sm:inline" style="color:var(--mf-amber)">
+        8 kHz – 20 kHz · Web Audio API · {loc.nativeName}
+      </span>
+    </div>
+
+    <div data-mf-track="tool-workbench">
+      <HearingAgeArena lang={lang} ui={loc.ui} />
+    </div>
+  </section>
+
+  <AdSlot slot="below-tool" />
+
+  <div class="mx-auto max-w-5xl px-4 py-6 sm:px-6 space-y-8 mf-embed-hide">
+    <section data-mf-track="benchmarks" class="mf-card p-6 space-y-4">
+      <h2 class="text-xl font-bold" style="color:var(--mf-ink)">{loc.hearingH1} · ISO 7029:2017</h2>
+      <p class="text-sm leading-relaxed" style="color:var(--mf-muted)">{loc.hearingLead}</p>
+      <div class="overflow-x-auto rounded-lg border" style="border-color:var(--mf-border)">
+        <table class="rg-table">
+          <thead>
+            <tr>
+              <th>Max Audible Frequency</th>
+              <th>ISO 7029 Ear Age</th>
+              <th>Rank</th>
+              <th>Percentile</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-mono font-bold" style="color:var(--mf-accent)">18,000 – 20,000 Hz</td>
+              <td class="font-mono">~18 yrs</td>
+              <td class="font-mono">S+</td>
+              <td class="font-mono">Top 4%</td>
+            </tr>
+            <tr>
+              <td class="font-mono font-bold" style="color:var(--mf-cyan)">17,000 – 17,900 Hz</td>
+              <td class="font-mono">~22 yrs</td>
+              <td class="font-mono">S</td>
+              <td class="font-mono">Top 13%</td>
+            </tr>
+            <tr>
+              <td class="font-mono">15,000 – 16,900 Hz</td>
+              <td class="font-mono">~27 – 34 yrs</td>
+              <td class="font-mono">A</td>
+              <td class="font-mono">64 – 76%</td>
+            </tr>
+            <tr>
+              <td class="font-mono">12,000 – 14,900 Hz</td>
+              <td class="font-mono">~41 – 50 yrs</td>
+              <td class="font-mono">B</td>
+              <td class="font-mono">35 – 50%</td>
+            </tr>
+            <tr>
+              <td class="font-mono">8,000 – 11,900 Hz</td>
+              <td class="font-mono">58 – 65+ yrs</td>
+              <td class="font-mono">C</td>
+              <td class="font-mono">10 – 20%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-xl border p-4 space-y-2" style="background:var(--mf-bg);border-color:var(--mf-border)">
+        <h3 class="text-sm font-bold" style="color:var(--mf-ink)">
+          4-Point Audio Safety &amp; Calibration Checklist (2026)
+        </h3>
+        <ul class="space-y-1.5 text-xs sm:text-sm list-disc pl-5" style="color:var(--mf-muted)">
+          <li><strong style="color:var(--mf-ink)">Keep Volume at 25%–35%:</strong> Never raise volume to 100% when 17–20 kHz tones fade; high-SPL sound still stresses inner-ear cells.</li>
+          <li><strong style="color:var(--mf-ink)">Prefer Wired Over-Ear Headphones:</strong> Bluetooth codecs and laptop speakers frequently roll off sharply above 15 kHz, skewing ear-age scores by 10–15 years.</li>
+          <li><strong style="color:var(--mf-ink)">Minimize Room Noise:</strong> Pause fans and background audio so upper-band sine waves stay distinct above ambient floor.</li>
+          <li><strong style="color:var(--mf-ink)">Verify Twice Over 2 Minutes:</strong> Run two 30-second sweeps against ISO 7029:2017 norms (educational reference, not a medical audiogram).</li>
+        </ul>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono">
+        <a href="/compare/hearing-frequency-by-age/" class="px-3 py-1.5 rounded-lg border hover:border-[#38BDF8]" style="border-color:var(--mf-border-bright);color:var(--mf-cyan)">Hearing by Age Compare →</a>
+        <a href="/benchmarks/mosquito-tone-hearing-frequency-chart/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-accent)">Mosquito Tone Guide →</a>
+        <a href={`${prefix}/daily/`} class="px-3 py-1.5 rounded-lg border hover:border-[#F59E0B]" style="border-color:var(--mf-border-bright);color:var(--mf-amber)">{loc.nav.daily} →</a>
+        <a href="/benchmarks/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">All Benchmarks →</a>
+      </div>
+    </section>
+
+    <ContextualGearStrip context="hearing" lang={lang} sourcePage={`lang_${lang}_hearing`} />
+
+    <section data-mf-track="faq" class="mf-card p-6 space-y-4">
+      <h2 class="text-xl font-bold" style="color:var(--mf-ink)">{loc.ui.faqHeading}</h2>
+      <div class="space-y-3">
+        {loc.faqs.map((item) => (
+          <details class="rounded-xl border p-4" style="background:var(--mf-bg);border-color:var(--mf-border)">
+            <summary class="cursor-pointer font-semibold text-sm flex items-center justify-between gap-3" style="color:var(--mf-ink)">
+              <span>{item.q}</span>
+              <span class="font-mono text-xs" style="color:var(--mf-accent)">+</span>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm leading-relaxed" style="color:var(--mf-muted)">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

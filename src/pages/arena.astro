@@ -1,0 +1,593 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import ContextualGearStrip from '../components/ContextualGearStrip.astro';
+import { SITE } from '../config/site';
+
+const hubFaqs = [
+  {
+    q: 'How is my composite ReflexGauge Skill Passport rank calculated?',
+    a: 'Each completed test is converted to a 0 to 100 population percentile using 2026 browser telemetry norms. Your composite rank (S+, S, A, B, or C) averages every completed benchmark so you can track progress across 1 to 7 tests with 100% client-side privacy.',
+  },
+  {
+    q: 'How long does it take to complete all 7 telemetry benchmarks?',
+    a: 'A full 7-test calibration takes roughly 4 to 5 minutes: 25 seconds for 5-round Reaction Time, 5 seconds for CPS Burst, 30 seconds for Hearing Age, 20 seconds for 30-Target Aim, 25 seconds for Color Vision, 45 seconds for Number Memory, and 30 seconds for Typing Speed.',
+  },
+  {
+    q: 'Are my personal bests uploaded to an external database?',
+    a: 'No. Every score is saved strictly in your browser localStorage key (rg_passport_v1) with zero account creation or server tracking. You can export a 1200×630 PNG Skill Passport or wipe local scores anytime.',
+  },
+];
+
+const hubLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'ReflexGauge 7-Test Skill Passport Hub',
+    url: `${SITE.url}/arena/`,
+    image: `${SITE.url}/og-cover.png`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (Browser-Based)',
+    description:
+      'Unified 7-test human reflex and cognitive telemetry dashboard tracking Reaction Time, CPS, Hearing Age, Aim Trainer, Color Vision, Number Memory, and Typing Speed.',
+    offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'All 7 Tests & Skill Passport', item: `${SITE.url}/arena/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: hubFaqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const ARENA_TESTS = [
+  {
+    key: 'reactionMs',
+    unit: 'ms',
+    code: '01 · VISUAL REFLEX',
+    title: 'Reaction Time Test',
+    href: '/reaction-time/',
+    desc: '5-round sub-millisecond visual stimulus timer benchmarked against F1 drivers (180 ms) and esports pros (165 ms).',
+    baseline: 'Human Median: 255 ms',
+    accent: 'var(--mf-accent)',
+  },
+  {
+    key: 'cps',
+    unit: 'CPS',
+    code: '02 · CLICK CADENCE',
+    title: 'CPS Speed Test',
+    href: '/cps-test/',
+    desc: '1s, 5s, 10s, 30s, and 60s clicking cadence counter with real-time graph for regular, jitter, and butterfly techniques.',
+    baseline: 'Human Median: 6.8 CPS',
+    accent: 'var(--mf-cyan)',
+  },
+  {
+    key: 'hearingHz',
+    unit: 'Hz',
+    code: '03 · ACOUSTIC CEILING',
+    title: 'Hearing Age Test',
+    href: '/hearing-age/',
+    desc: 'Pure-tone Web Audio sine sweep from 8 kHz to 20 kHz mapped to ISO 7029:2017 ear-age hearing curves.',
+    baseline: '30s Adult Avg: ~15,500 Hz',
+    accent: 'var(--mf-violet)',
+  },
+  {
+    key: 'aimMs',
+    unit: 'ms/t',
+    code: '04 · PRECISION FLICK',
+    title: 'Aim Trainer',
+    href: '/aim-trainer/',
+    desc: '30-target precision flick grid tracking mean time-to-target in milliseconds and miss-penalized accuracy.',
+    baseline: 'Human Median: 520 ms/t',
+    accent: 'var(--mf-rose)',
+  },
+  {
+    key: 'colorLevel',
+    unit: 'Lv',
+    code: '05 · CHROMATIC DELTA',
+    title: 'Color Vision Test',
+    href: '/color-vision/',
+    desc: 'Progressive odd-tile hue & luminance discrimination challenge quantifying subtle contrast perception.',
+    baseline: 'Human Median: Lv. 15',
+    accent: 'var(--mf-amber)',
+  },
+  {
+    key: 'memoryDigits',
+    unit: 'digits',
+    code: '06 · WORKING MEMORY',
+    title: 'Number Memory Test',
+    href: '/number-memory/',
+    desc: 'Escalating digit-span recall ladder testing short-term chunking capacity beyond Miller’s 7±2 baseline.',
+    baseline: 'Human Median: 7 digits',
+    accent: 'var(--mf-teal)',
+  },
+  {
+    key: 'typingWpm',
+    unit: 'WPM',
+    code: '07 · KEYSTROKE FLOW',
+    title: 'Typing Speed Test',
+    href: '/typing-speed/',
+    desc: '30-second clean prose sprint measuring net words per minute, raw WPM, and live keystroke accuracy.',
+    baseline: 'Human Median: 48 WPM',
+    accent: 'var(--mf-blue)',
+  },
+];
+---
+
+<BaseLayout
+  title="All 7 Human Benchmark Tests & Skill Passport | ReflexGauge"
+  description="Track personal best scores across all 7 ReflexGauge benchmarks: Reaction Time, CPS, Hearing Age, Aim, Color Vision, Number Memory, and Typing Speed."
+  jsonLd={hubLd}
+  hideNextSteps={true}
+>
+  <section data-mf-track="hero" class="mx-auto max-w-6xl px-4 pt-6 pb-4 sm:px-6 space-y-5">
+    <!-- Passport Summary Banner -->
+    <div class="mf-card p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-2xl">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="rg-badge">7-TEST TELEMETRY HUB</span>
+          <span class="font-mono text-[11px]" style="color:var(--mf-muted)">LOCAL STORAGE · ZERO LOGIN</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight" style="color:var(--mf-ink)">
+          Your ReflexGauge Skill Passport
+        </h1>
+        <p class="text-sm leading-relaxed" style="color:var(--mf-muted)">
+          Complete any combination of the 7 browser benchmarks below. Your personal bests automatically sync to this local dashboard so you can track composite rank and export a crisp shareable PNG Skill Passport card.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 shrink-0">
+        <div
+          class="flex items-center gap-4 px-4 py-3 rounded-xl border"
+          style="background:var(--mf-bg);border-color:var(--mf-border-bright)"
+        >
+          <div
+            id="hub-rank-crest"
+            class="flex h-12 w-12 items-center justify-center rounded-lg font-display text-2xl font-extrabold"
+            style="background:var(--mf-accent-soft);border:1px solid var(--mf-accent-border);color:var(--mf-accent)"
+          >
+            --
+          </div>
+          <div class="text-left">
+            <div id="hub-rank-title" class="font-mono text-xs font-bold uppercase tracking-wider" style="color:var(--mf-ink)">
+              UNRANKED · PLAY TO CALIBRATE
+            </div>
+            <div id="hub-rank-meta" class="font-mono text-[11px] mt-0.5" style="color:var(--mf-muted)">
+              0 / 7 tests completed
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button
+            id="hub-export-passport-btn"
+            type="button"
+            class="mf-btn-primary px-4 py-2.5 text-xs font-bold cursor-pointer inline-flex items-center gap-1.5"
+          >
+            <span>⬇ Export PNG Skill Passport</span>
+          </button>
+          <button
+            id="hub-copy-profile-btn"
+            type="button"
+            class="mf-btn-secondary px-3.5 py-2.5 text-xs font-bold cursor-pointer inline-flex items-center gap-1.5"
+          >
+            <span>📋 Copy Full Profile</span>
+          </button>
+          <a href="/daily/" class="mf-btn-secondary px-4 py-2.5 text-xs font-bold inline-flex items-center gap-1.5">
+            <span>⚡ Daily Gauntlet</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Weakest-Axis Bottleneck Diagnosis Strip (appears once >= 2 tests calibrated) -->
+    <div
+      id="hub-weakest-bar"
+      class="hidden rounded-2xl border border-[#38BDF8]/35 bg-[#131A26] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs"
+    >
+      <div class="flex flex-wrap items-center gap-2 min-w-0">
+        <span class="rounded bg-[#38BDF8]/15 px-2 py-0.5 font-mono text-[10px] font-bold text-[#38BDF8]">BOTTLENECK DIAGNOSIS</span>
+        <span id="hub-weakest-text" class="text-[#CBD5E1]"></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a id="hub-weakest-retry" href="/" class="font-mono text-xs font-bold text-[#00E5A0] hover:underline">Re-test Now →</a>
+        <a
+          id="hub-weakest-gear"
+          href="/api/go?p=benq-zowie-240hz&from=arena:weakest_axis"
+          target="_blank"
+          rel="sponsored nofollow noopener"
+          class="font-mono text-xs font-bold text-[#38BDF8] hover:underline"
+        >
+          Upgrade Gear →
+        </a>
+        <span class="font-mono text-[10px] text-[#64748B]">Sponsored · FTC</span>
+      </div>
+    </div>
+
+    <!-- 7-Test Grid -->
+    <div data-mf-track="tool-workbench" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {ARENA_TESTS.map((t) => (
+        <a
+          href={t.href}
+          data-hub-card={t.key}
+          class="mf-card mf-card-interactive p-5 flex flex-col justify-between gap-4 group"
+        >
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-widest" style={`color:${t.accent}`}>
+                {t.code}
+              </span>
+              <span
+                data-hub-rank={t.key}
+                class="font-mono text-[10px] font-bold px-2 py-0.5 rounded border"
+                style="border-color:var(--mf-border-bright);color:var(--mf-muted);background:var(--mf-bg)"
+              >
+                NOT TESTED
+              </span>
+            </div>
+            <h2 class="text-lg font-extrabold group-hover:text-[#00E5A0] transition-colors" style="color:var(--mf-ink)">
+              {t.title}
+            </h2>
+            <p class="text-xs leading-relaxed" style="color:var(--mf-muted)">
+              {t.desc}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t flex items-end justify-between gap-2" style="border-color:var(--mf-border)">
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-wider" style="color:var(--mf-muted)">Personal Best</div>
+              <div data-hub-score={t.key} class="font-mono text-lg font-bold" style="color:var(--mf-ink)">
+                -- <span class="text-xs font-normal" style="color:var(--mf-muted)">{t.unit}</span>
+              </div>
+              <div class="font-mono text-[10px]" style="color:var(--mf-muted)">{t.baseline}</div>
+            </div>
+            <span class="font-mono text-xs font-bold" style="color:var(--mf-accent)">
+              Launch →
+            </span>
+          </div>
+        </a>
+      ))}
+
+      <!-- 8th Card: Daily Reflex Gauntlet -->
+      <a
+        href="/daily/"
+        class="mf-card mf-card-interactive p-5 flex flex-col justify-between gap-4 group"
+        style="border-color:var(--mf-amber-border);background:linear-gradient(135deg, var(--mf-amber-soft), var(--mf-surface))"
+      >
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[10px] font-bold uppercase tracking-widest" style="color:var(--mf-amber)">
+              DAILY SEEDED EVENT
+            </span>
+            <span
+              class="font-mono text-[10px] font-bold px-2 py-0.5 rounded border"
+              style="border-color:var(--mf-amber-border);color:var(--mf-amber);background:var(--mf-amber-soft)"
+            >
+              RESETS 00:00 UTC
+            </span>
+          </div>
+          <h2 class="text-lg font-extrabold group-hover:text-[#F59E0B] transition-colors" style="color:var(--mf-ink)">
+            Daily Reflex Gauntlet
+          </h2>
+          <p class="text-xs leading-relaxed" style="color:var(--mf-muted)">
+            Everyone worldwide gets the same deterministic seed each UTC day: 3× Reaction, 5s CPS Burst, and 15s Color Vision back-to-back.
+          </p>
+        </div>
+        <div class="pt-3 border-t flex items-center justify-between text-xs font-mono font-bold" style="border-color:var(--mf-border);color:var(--mf-amber)">
+          <span>3-Stage Composite + Streak</span>
+          <span>Play Today →</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Reset Local Data Action -->
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs" style="color:var(--mf-muted)">
+      <span>All personal bests are stored locally on this device (<code class="text-[11px]">rg_passport_v1</code>).</span>
+      <button
+        id="hub-reset-btn"
+        type="button"
+        class="font-mono text-[11px] underline hover:text-[#F43F5E] cursor-pointer"
+        style="color:var(--mf-muted)"
+      >
+        Reset local scores
+      </button>
+    </div>
+  </section>
+
+  <AdSlot slot="below-tool" />
+
+  <!-- 7-Test Human Telemetry Baseline Table & Calibration Protocol -->
+  <section data-mf-track="benchmarks" class="mf-embed-hide mx-auto max-w-6xl px-4 py-6 sm:px-6 space-y-6">
+    <div class="mf-card p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="font-mono text-[10px] font-bold uppercase tracking-widest" style="color:var(--mf-cyan)">
+            2026 NORM MATRIX
+          </div>
+          <h2 class="text-lg sm:text-xl font-bold mt-0.5" style="color:var(--mf-ink)">
+            7-Test Human Telemetry Baseline Table
+          </h2>
+        </div>
+        <a href="/benchmarks/" class="font-mono text-xs font-semibold hover:underline" style="color:var(--mf-accent)">
+          Full Benchmarks Directory →
+        </a>
+      </div>
+
+      <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--mf-muted)">
+        Every ReflexGauge benchmark runs 100% locally in your browser using sub-millisecond timing loops. Use the 2026 population medians and S-tier targets below to identify whether your current bottleneck is raw visual speed, motor burst rate, sensory acuity, or working memory.
+      </p>
+
+      <div class="overflow-x-auto rounded-lg border" style="border-color:var(--mf-border)">
+        <table class="rg-table">
+          <thead>
+            <tr>
+              <th>Benchmark Test</th>
+              <th>Global Adult Median</th>
+              <th>S-Tier Threshold (Top 10%)</th>
+              <th>Protocol Duration</th>
+              <th>Direct Launch</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">01 · Reaction Time</td>
+              <td class="font-mono">255 ms</td>
+              <td class="font-mono font-bold" style="color:var(--mf-accent)">&lt; 195 ms</td>
+              <td class="font-mono">5 rounds (~25 s)</td>
+              <td><a href="/reaction-time/" class="font-mono text-xs hover:underline" style="color:var(--mf-cyan)">Run Test →</a></td>
+            </tr>
+            <tr>
+              <td class="font-semibold">02 · CPS Speed Test</td>
+              <td class="font-mono">6.5 CPS</td>
+              <td class="font-mono font-bold" style="color:var(--mf-accent)">10.0+ CPS</td>
+              <td class="font-mono">5 seconds (1s–60s)</td>
+              <td><a href="/cps-test/" class="font-mono text-xs hover:underline" style="color:var(--mf-cyan)">Run Test →</a></td>
+            </tr>
+            <tr>
+              <td class="font-semibold">03 · Hearing Age Sweep</td>
+              <td class="font-mono">15,500 Hz (30 years)</td>
+              <td class="font-mono font-bold" style="color:var(--mf-accent)">17,400+ Hz</td>
+              <td class="font-mono">8–20 kHz (~30 s)</td>
+              <td><a href="/hearing-age/" class="font-mono text-xs hover:underline" style="color:var(--mf-cyan)">Run Test →</a></td>
+            </tr>
+            <tr>
+              <td class="font-semibold">04 · Precision Aim Trainer</td>
+              <td class="font-mono">520 ms/target</td>
+              <td class="font-mono font-bold" style="color:var(--mf-accent)">&lt; 410 ms (90%+)</td>
+              <td class="font-mono">30 targets (~20 s)</td>
+              <td><a href="/aim-trainer/" class="font-mono text-xs hover:underline" style="color:var(--mf-cyan)">Run Test →</a></td>
+            </tr>
+            <tr>
+              <td class="font-semibold">05 · Color Shade Vision</td>
+              <td class="font-mono">Level 15 (7×7 grid)</td>
+              <td class="font-mono font-bold" style="color:var(--mf-accent)">Level 20+</td>
+              <td class="font-mono">Progressive (~30 s)</td>
+              <td><a href="/color-vision/" class="font-mono text-xs hover:underline" style="color:var(--mf-cyan)">Run Test →</a></td>
+            </tr>
+            <tr>
+              <td class="font-semibold">06 · Number Memory Span</td>
+              <td class="font-mono">7 digits</td>
+              <td class="font-mono font-bold" style="color:var(--mf-accent)">10+ digits</td>
+              <td class="font-mono">Escalating (~45 s)</td>
+              <td><a href="/number-memory/" class="font-mono text-xs hover:underline" style="color:var(--mf-cyan)">Run Test →</a></td>
+            </tr>
+            <tr>
+              <td class="font-semibold">07 · Typing Speed (WPM)</td>
+              <td class="font-mono">48 WPM</td>
+              <td class="font-mono font-bold" style="color:var(--mf-accent)">78+ WPM (96%+)</td>
+              <td class="font-mono">30 seconds</td>
+              <td><a href="/typing-speed/" class="font-mono text-xs hover:underline" style="color:var(--mf-cyan)">Run Test →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rounded-xl border p-4 space-y-2.5" style="background:var(--mf-bg);border-color:var(--mf-border)">
+        <h3 class="text-sm font-bold" style="color:var(--mf-ink)">
+          4-Point Full-Suite Calibration Protocol
+        </h3>
+        <ul class="space-y-1.5 text-xs sm:text-sm list-disc pl-5" style="color:var(--mf-muted)">
+          <li><strong style="color:var(--mf-ink)">Run Sensory Tests First:</strong> Complete Hearing Age (at 30% volume with wired headphones) and Color Vision (with Night Shift off at 70% brightness) before eye fatigue sets in.</li>
+          <li><strong style="color:var(--mf-ink)">Lock Hardware Consistency:</strong> Use the same 1000 Hz wired mouse (400–1600 dpi) and native display refresh rate across Reaction, CPS, and Aim drills.</li>
+          <li><strong style="color:var(--mf-ink)">Pace Your 5-Minute Baseline:</strong> Take a 20-second pause between high-tension motor bursts (CPS) and cognitive recall (Number Memory) so hand tremor does not skew typing or focus.</li>
+          <li><strong style="color:var(--mf-ink)">Track 7-Day Readiness:</strong> Pair your full Passport with the <a href="/daily/" class="underline text-[#00E5A0]">Daily Gauntlet</a> and review our <a href="/compare/60hz-vs-144hz-vs-240hz-reaction-time/" class="underline text-[#38BDF8]">display latency comparison</a> to quantify hardware vs neural gains.</li>
+        </ul>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono">
+        <a href="/reaction-time/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">Reaction Lab →</a>
+        <a href="/cps-test/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">CPS Test →</a>
+        <a href="/hearing-age/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">Hearing Age →</a>
+        <a href="/daily/" class="px-3 py-1.5 rounded-lg border hover:border-[#F59E0B]" style="border-color:var(--mf-border-bright);color:var(--mf-amber)">Daily Gauntlet →</a>
+        <a href="/benchmarks/" class="px-3 py-1.5 rounded-lg border hover:border-[#38BDF8]" style="border-color:var(--mf-border-bright);color:var(--mf-cyan)">All Benchmarks →</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <ContextualGearStrip context="general" lang="en" sourcePage="arena" />
+  </div>
+
+  <section data-mf-track="faq" class="mf-embed-hide mx-auto max-w-6xl px-4 pt-2 pb-12 sm:px-6">
+    <div class="mf-card p-6 space-y-4">
+      <h2 class="text-xl font-bold" style="color:var(--mf-ink)">Skill Passport Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        {hubFaqs.map((item) => (
+          <details class="rounded-xl border p-4" style="background:var(--mf-bg);border-color:var(--mf-border)" open>
+            <summary class="cursor-pointer font-semibold text-sm flex items-center justify-between gap-3" style="color:var(--mf-ink)">
+              <span>{item.q}</span>
+              <span class="font-mono text-xs" style="color:var(--mf-accent)">+</span>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm leading-relaxed" style="color:var(--mf-muted)">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import {
+      readPassport,
+      computeOverallPassportRank,
+      evalReactionTime,
+      evalCps,
+      evalHearingAge,
+      evalAim,
+      evalColorVision,
+      evalMemory,
+      evalTyping,
+      PASSPORT_STORAGE_KEY,
+    } from '../lib/benchmark-math';
+
+    function hydrateHub() {
+      const data = readPassport();
+      const overall = computeOverallPassportRank(data);
+
+      const crest = document.getElementById('hub-rank-crest');
+      const titleEl = document.getElementById('hub-rank-title');
+      const metaEl = document.getElementById('hub-rank-meta');
+
+      if (crest) crest.textContent = overall.completedCount > 0 ? overall.rank : '--';
+      if (titleEl) titleEl.textContent = overall.title;
+      if (metaEl) {
+        metaEl.textContent =
+          overall.completedCount > 0
+            ? `${overall.completedCount} / 7 tests · Top ${Math.max(1, 100 - overall.averagePercentile)}% composite (${overall.averagePercentile}th pct)`
+            : '0 / 7 tests completed · Play any test to calibrate';
+      }
+
+      const entries: Array<{
+        key: keyof typeof data;
+        val: number | undefined;
+        fmt: (v: number) => string;
+        evalFn: (v: number) => { rank: string; percentile: number };
+      }> = [
+        { key: 'reactionMs', val: data.reactionMs, fmt: (v) => `${Math.round(v)} ms`, evalFn: evalReactionTime },
+        { key: 'cps', val: data.cps, fmt: (v) => `${v.toFixed(1)} CPS`, evalFn: evalCps },
+        { key: 'hearingHz', val: data.hearingHz, fmt: (v) => `${(v / 1000).toFixed(1)} kHz`, evalFn: evalHearingAge },
+        { key: 'aimMs', val: data.aimMs, fmt: (v) => `${Math.round(v)} ms/t`, evalFn: evalAim },
+        { key: 'colorLevel', val: data.colorLevel, fmt: (v) => `Lv. ${Math.round(v)}`, evalFn: evalColorVision },
+        { key: 'memoryDigits', val: data.memoryDigits, fmt: (v) => `${Math.round(v)} digits`, evalFn: evalMemory },
+        { key: 'typingWpm', val: data.typingWpm, fmt: (v) => `${Math.round(v)} WPM`, evalFn: evalTyping },
+      ];
+
+      const calibratedList: Array<{ key: string; label: string; pct: number; href: string; gearSlug: string; gearLabel: string }> = [];
+      const metaMap: Record<string, { label: string; href: string; gearSlug: string; gearLabel: string }> = {
+        reactionMs: { label: 'Visual Reaction', href: '/reaction-time/', gearSlug: 'benq-zowie-240hz', gearLabel: 'BenQ ZOWIE 240Hz' },
+        cps: { label: 'CPS Click Speed', href: '/cps-test/', gearSlug: 'logitech-gpro-superlight', gearLabel: 'G Pro X Superlight 2' },
+        hearingHz: { label: 'Hearing Ceiling', href: '/hearing-age/', gearSlug: 'hyperx-cloud-alpha', gearLabel: 'HyperX Cloud Alpha' },
+        aimMs: { label: 'Aim Precision', href: '/aim-trainer/', gearSlug: 'artisan-mousepad', gearLabel: 'Artisan Zero Pad' },
+        colorLevel: { label: 'Color Vision', href: '/color-vision/', gearSlug: 'benq-zowie-240hz', gearLabel: 'BenQ ZOWIE 240Hz' },
+        memoryDigits: { label: 'Number Memory', href: '/number-memory/', gearSlug: 'wooting-60he', gearLabel: 'Wooting 60HE+' },
+        typingWpm: { label: 'Typing WPM', href: '/typing-speed/', gearSlug: 'wooting-60he', gearLabel: 'Wooting 60HE+' },
+      };
+
+      for (const item of entries) {
+        const scoreEl = document.querySelector(`[data-hub-score="${item.key}"]`);
+        const rankEl = document.querySelector(`[data-hub-rank="${item.key}"]`) as HTMLElement | null;
+        if (typeof item.val === 'number' && Number.isFinite(item.val) && item.val > 0) {
+          const ev = item.evalFn(item.val);
+          const m = metaMap[item.key];
+          if (m) calibratedList.push({ key: item.key, pct: ev.percentile, ...m });
+          if (scoreEl) scoreEl.textContent = item.fmt(item.val);
+          if (rankEl) {
+            rankEl.textContent = `RANK ${ev.rank} · P${ev.percentile}`;
+            rankEl.style.borderColor = 'var(--mf-accent-border)';
+            rankEl.style.color = 'var(--mf-accent)';
+            rankEl.style.background = 'var(--mf-accent-soft)';
+          }
+        }
+      }
+
+      const weakBar = document.getElementById('hub-weakest-bar');
+      const weakText = document.getElementById('hub-weakest-text');
+      const weakRetry = document.getElementById('hub-weakest-retry') as HTMLAnchorElement | null;
+      const weakGear = document.getElementById('hub-weakest-gear') as HTMLAnchorElement | null;
+      if (weakBar && weakText && weakRetry && weakGear && calibratedList.length >= 2) {
+        calibratedList.sort((a, b) => a.pct - b.pct);
+        const weakest = calibratedList[0];
+        weakText.textContent = `Lowest percentile axis: ${weakest.label} (P${weakest.pct}) — push this score next to lift your composite tier.`;
+        weakRetry.href = weakest.href;
+        weakRetry.textContent = `Re-test ${weakest.label} →`;
+        weakGear.href = `/api/go?p=${weakest.gearSlug}&from=arena:weakest_axis`;
+        weakGear.textContent = `${weakest.gearLabel} →`;
+        weakBar.classList.remove('hidden');
+      } else {
+        weakBar?.classList.add('hidden');
+      }
+    }
+
+    async function safeCopyText(text: string): Promise<boolean> {
+      const value = String(text ?? '');
+      if (!value) return false;
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(value);
+          return true;
+        }
+      } catch {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = value;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.pointerEvents = 'none';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, value.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return Boolean(ok);
+      } catch {
+        return false;
+      }
+    }
+
+    document.getElementById('hub-copy-profile-btn')?.addEventListener('click', async () => {
+      const data = readPassport();
+      const overall = computeOverallPassportRank(data);
+      const lines = [
+        `⚡ ReflexGauge Skill Passport · Rank ${overall.completedCount > 0 ? overall.rank : '--'} (Top ${Math.max(1, 100 - overall.averagePercentile)}%)`,
+        `Reaction: ${data.reactionMs ? Math.round(data.reactionMs) + 'ms' : '—'} | CPS: ${data.cps ? data.cps.toFixed(1) : '—'} | Hearing: ${data.hearingHz ? (data.hearingHz / 1000).toFixed(1) + 'kHz' : '—'}`,
+        `Aim: ${data.aimMs ? Math.round(data.aimMs) + 'ms' : '—'} | Color: ${data.colorLevel ? 'Lv.' + data.colorLevel : '—'} | Typing: ${data.typingWpm ? Math.round(data.typingWpm) + ' WPM' : '—'}`,
+        '⚔ Calibrate yours: https://reflexgauge.com/arena/',
+      ];
+      await safeCopyText(lines.join('\n'));
+      const btn = document.getElementById('hub-copy-profile-btn');
+      if (btn) {
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<span>✓ Copied Profile!</span>';
+        (window as unknown as { mfTrack?: (e: string, p?: Record<string, unknown>) => void }).mfTrack?.('challenge_copy', { test: 'arena_profile' });
+        window.setTimeout(() => { btn.innerHTML = orig; }, 1600);
+      }
+    });
+
+    document.getElementById('hub-export-passport-btn')?.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('rg:open-passport'));
+    });
+
+    document.getElementById('hub-reset-btn')?.addEventListener('click', () => {
+      if (window.confirm('Clear all 7 locally saved ReflexGauge personal bests on this browser?')) {
+        try {
+          window.localStorage.removeItem(PASSPORT_STORAGE_KEY);
+        } catch {}
+        window.location.reload();
+      }
+    });
+
+    hydrateHub();
+    window.addEventListener('rg:passport-updated', hydrateHub);
+  </script>
+</BaseLayout>

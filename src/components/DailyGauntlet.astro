@@ -1,0 +1,967 @@
+---
+interface Props {
+  lang?: string;
+  ui?: Record<string, string>;
+}
+
+const { lang = 'en', ui = {} } = Astro.props;
+
+const I18N: Record<string, Record<string, string>> = {
+  en: {
+    eyebrow: 'DAILY 3-STAGE TELEMETRY GAUNTLET · UTC SEEDED',
+    introTitle: '3 Stages · 45 Seconds · Global Daily Seed',
+    introSub: 'Stage 1: Reaction (3 tries) → Stage 2: 5s CPS Burst → Stage 3: 15s Color Vision.',
+    startBtn: '⚡ Start Today’s Gauntlet',
+    s1Name: '1. Reaction (3x)',
+    s2Name: '2. 5s CPS Burst',
+    s3Name: '3. 15s Color Sprint',
+    rxTap: 'TAP TO LAUNCH TRIAL',
+    rxWait: 'WAIT FOR GREEN...',
+    rxGo: 'CLICK NOW!',
+    rxEarly: 'TOO SOON — TAP TO RETRY',
+    cpsReady: 'TAP RAPIDLY TO START 5s BURST',
+    cpsGo: 'KEEP TAPPING!',
+    colPrompt: 'FIND THE ODD HUE TILE (15s SPRINT)',
+    betterThan: 'Better than ~{pct}% of today’s players',
+    copyCard: '📋 Copy Emoji Scorecard',
+    copied: 'Emoji scorecard copied!',
+    shareX: '𝕏 Share to X',
+    exportPassport: '⬇ Export Skill Passport PNG',
+    nextIn: 'Next Daily Gauntlet in',
+    replay: 'Replay Today’s Seed',
+    challengeFriend: '⚔ Challenge a Friend',
+    copiedChallenge: 'Daily Duel link copied!',
+    copiedShort: '✓ Copied!',
+  },
+  es: {
+    eyebrow: 'DESAFÍO DIARIO DE 3 ETAPAS · SEMILLA UTC',
+    introTitle: '3 Etapas · 45 Segundos · Semilla Global',
+    introSub: 'Etapa 1: Reflejos (3x) → Etapa 2: CPS 5s → Etapa 3: Color 15s.',
+    startBtn: '⚡ Empezar Desafío de Hoy',
+    s1Name: '1. Reflejos (3x)',
+    s2Name: '2. CPS 5s',
+    s3Name: '3. Color 15s',
+    rxTap: 'TOCA PARA INICIAR',
+    rxWait: 'ESPERA AL VERDE...',
+    rxGo: '¡CLIC AHORA!',
+    rxEarly: 'MUY PRONTO — REINTENTA',
+    cpsReady: 'PULSA RÁPIDO PARA EMPEZAR (5s)',
+    cpsGo: '¡SIGUE PULSANDO!',
+    colPrompt: 'ENCUENTRA EL TONO DISTINTO (15s)',
+    betterThan: 'Mejor que el ~{pct}% de los jugadores de hoy',
+    copyCard: '📋 Copiar tarjeta emoji',
+    copied: '¡Tarjeta copiada!',
+    shareX: '𝕏 Compartir en X',
+    exportPassport: '⬇ Exportar Pasaporte PNG',
+    nextIn: 'Próximo desafío en',
+    replay: 'Repetir semilla de hoy',
+  },
+  pt: {
+    eyebrow: 'DESAFIO DIÁRIO DE 3 ETAPAS · SEMENTE UTC',
+    introTitle: '3 Etapas · 45 Segundos · Desafio Global',
+    introSub: 'Etapa 1: Reflexo (3x) → Etapa 2: CPS 5s → Etapa 3: Cores 15s.',
+    startBtn: '⚡ Iniciar Desafio de Hoje',
+    s1Name: '1. Reflexo (3x)',
+    s2Name: '2. CPS 5s',
+    s3Name: '3. Cores 15s',
+    rxTap: 'TOQUE PARA INICIAR',
+    rxWait: 'AGUARDE O VERDE...',
+    rxGo: 'CLIQUE AGORA!',
+    rxEarly: 'CEDO DEMAIS — TENTE DE NOVO',
+    cpsReady: 'CLIQUE RÁPIDO PARA COMEÇAR (5s)',
+    cpsGo: 'CONTINUE CLICANDO!',
+    colPrompt: 'ACHE O BLOCO DIFERENTE (15s)',
+    betterThan: 'Melhor que ~{pct}% dos jogadores de hoje',
+    copyCard: '📋 Copiar placar emoji',
+    copied: 'Placar copiado!',
+    shareX: '𝕏 Compartilhar no X',
+    exportPassport: '⬇ Exportar Passaporte PNG',
+    nextIn: 'Próximo desafio em',
+    replay: 'Jogar novamente',
+  },
+  ja: {
+    eyebrow: 'デイリー3連ガントレット · UTC 共通シード',
+    introTitle: '3ステージ · 約45秒 · 世界共通デイリー問題',
+    introSub: '① 反射神経(3回) → ② 5秒連打CPS → ③ 15秒色彩スプリント',
+    startBtn: '⚡ 今日のガントレットを開始',
+    s1Name: '1. 反射 (3回)',
+    s2Name: '2. 5秒 CPS',
+    s3Name: '3. 15秒 色彩',
+    rxTap: 'タップして計測開始',
+    rxWait: '緑になるまで待機...',
+    rxGo: '今すぐクリック！',
+    rxEarly: 'フライング！もう一度タップ',
+    cpsReady: '連打して5秒タイマー開始',
+    cpsGo: 'そのまま連打！',
+    colPrompt: '異なる色のタイルを探せ（15秒）',
+    betterThan: '本日のプレイヤー上位 {pct}% より高スコア',
+    copyCard: '📋 絵文字スコアをコピー',
+    copied: 'スコアカードをコピーしました！',
+    shareX: '𝕏 Xでシェア',
+    exportPassport: '⬇ スキルパスポートPNG出力',
+    nextIn: '次回更新まで',
+    replay: '今日の問題に再挑戦',
+  },
+  de: {
+    eyebrow: 'TÄGLICHER 3-PHASEN-GAUNTLET · UTC-SEED',
+    introTitle: '3 Phasen · 45 Sekunden · Globaler Tages-Seed',
+    introSub: 'Phase 1: Reflex (3x) → Phase 2: 5s CPS → Phase 3: 15s Farbtest.',
+    startBtn: '⚡ Heutigen Gauntlet starten',
+    s1Name: '1. Reflex (3x)',
+    s2Name: '2. 5s CPS',
+    s3Name: '3. 15s Farbe',
+    rxTap: 'TIPPEN ZUM STARTEN',
+    rxWait: 'AUF GRÜN WARTEN...',
+    rxGo: 'JETZT KLICKEN!',
+    rxEarly: 'ZU FRÜH — NOCHMAL TIPPEN',
+    cpsReady: 'SCHNELL KLICKEN FÜR 5s BURST',
+    cpsGo: 'WEITER KLICKEN!',
+    colPrompt: 'FINDE DIE ABWEICHENDE FARBE (15s)',
+    betterThan: 'Besser als ~{pct}% der heutigen Spieler',
+    copyCard: '📋 Emoji-Score kopieren',
+    copied: 'Scorecard kopiert!',
+    shareX: '𝕏 Auf X teilen',
+    exportPassport: '⬇ Skill-Pass als PNG',
+    nextIn: 'Nächster Gauntlet in',
+    replay: 'Nochmal spielen',
+  },
+  fr: {
+    eyebrow: 'DÉFI QUOTIDIEN 3 ÉTAPES · GRAINE UTC',
+    introTitle: '3 Étapes · 45 Secondes · Graine Mondiale',
+    introSub: 'Étape 1 : Réflexe (3x) → Étape 2 : CPS 5s → Étape 3 : Couleur 15s.',
+    startBtn: '⚡ Lancer le Défi du Jour',
+    s1Name: '1. Réflexe (3x)',
+    s2Name: '2. CPS 5s',
+    s3Name: '3. Couleur 15s',
+    rxTap: 'CLIQUEZ POUR LANCER',
+    rxWait: 'ATTENDEZ LE VERT...',
+    rxGo: 'CLIQUEZ MAINTENANT !',
+    rxEarly: 'TROP TÔT — RÉESSAYEZ',
+    cpsReady: 'CLIQUEZ VITE POUR LANCER (5s)',
+    cpsGo: 'CONTINUEZ !',
+    colPrompt: 'TROUVEZ LA NUANCE DIFFÉRENTE (15s)',
+    betterThan: 'Meilleur que ~{pct}% des joueurs du jour',
+    copyCard: '📋 Copier la carte emoji',
+    copied: 'Carte copiée !',
+    shareX: '𝕏 Partager sur X',
+    exportPassport: '⬇ Exporter Passeport PNG',
+    nextIn: 'Prochain défi dans',
+    replay: 'Rejouer le défi du jour',
+  },
+  ko: {
+    eyebrow: '데일리 3단계 건틀릿 · UTC 글로벌 시드',
+    introTitle: '3단계 · 45초 · 전 세계 동일 데일리 챌린지',
+    introSub: '1단계 반응속도(3회) → 2단계 5초 CPS → 3단계 15초 색감 테스트',
+    startBtn: '⚡ 오늘의 건틀릿 시작',
+    s1Name: '1. 반응 (3회)',
+    s2Name: '2. 5초 CPS',
+    s3Name: '3. 15초 색감',
+    rxTap: '탭해서 시작',
+    rxWait: '초록색을 기다리세요...',
+    rxGo: '지금 클릭!',
+    rxEarly: '너무 빨랐어요 — 다시 탭',
+    cpsReady: '빠르게 클릭해 5초 버스트 시작',
+    cpsGo: '계속 연타하세요!',
+    colPrompt: '다른 색 타일을 찾으세요 (15초)',
+    betterThan: '오늘 참가자의 ~{pct}%보다 뛰어납니다',
+    copyCard: '📋 이모지 스코어 복사',
+    copied: '스코어카드가 복사되었습니다!',
+    shareX: '𝕏 X에 공유',
+    exportPassport: '⬇ 스킬 패스포트 PNG 저장',
+    nextIn: '다음 챌린지까지',
+    replay: '오늘 시드 다시 하기',
+  },
+  zh: {
+    eyebrow: '每日三项极限挑战 · UTC 全球同步种子',
+    introTitle: '3 大关卡 · 45 秒极速通关 · 全球同题',
+    introSub: '第1关 反应速度(3次) → 第2关 5秒手速CPS → 第3关 15秒色感冲刺',
+    startBtn: '⚡ 开始今日挑战',
+    s1Name: '1. 反应(3次)',
+    s2Name: '2. 5秒手速',
+    s3Name: '3. 15秒色感',
+    rxTap: '点击开始本轮',
+    rxWait: '等待变绿...',
+    rxGo: '立即点击！',
+    rxEarly: '抢跑了！点击重试',
+    cpsReady: '快速点击开启 5 秒手速爆发',
+    cpsGo: '全速连点！',
+    colPrompt: '找出不同色块（15秒冲刺）',
+    betterThan: '击败了今日 ~{pct}% 的挑战者',
+    copyCard: '📋 一键复制 Emoji 战绩卡',
+    copied: '战绩卡已复制到剪贴板！',
+    shareX: '𝕏 分享到 X',
+    exportPassport: '⬇ 导出技能护照 PNG',
+    nextIn: '距明日新题刷新',
+    replay: '重玩今日挑战',
+  },
+};
+
+const t = { ...(I18N[lang] || I18N.en), ...ui };
+const uid = `rg-daily-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<section
+  id={uid}
+  class="rg-daily-shell w-full max-w-full overflow-x-clip"
+  data-mf-track="tool-workbench"
+  data-lang={lang}
+  data-t={JSON.stringify(t)}
+>
+  <!-- Optional Daily Friend Duel Banner -->
+  <div
+    data-el="duel-banner"
+    class="hidden mb-3 rounded-xl border border-[#38BDF8]/40 bg-[#131A26] px-3.5 py-2.5 text-xs sm:text-sm text-[#F3F4F6] shadow-[0_0_24px_rgba(56,189,248,0.12)]"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="shrink-0 rounded-md bg-[#38BDF8]/15 px-2 py-0.5 font-mono text-xs font-bold text-[#38BDF8]">⚔ DAILY DUEL</span>
+        <span data-el="duel-text" class="truncate font-medium"></span>
+      </div>
+      <span data-el="duel-verdict" class="hidden rounded-md px-2.5 py-0.5 font-mono text-xs font-bold"></span>
+    </div>
+  </div>
+
+  <div class="rounded-2xl border border-[#1F2937] bg-[#131A26] p-3 sm:p-4 shadow-[0_18px_50px_rgba(0,0,0,0.45)]">
+    <!-- Top Seed Header -->
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block h-2 w-2 rounded-full bg-[#FACC15] shadow-[0_0_10px_#FACC15]"></span>
+        <span class="font-mono text-[11px] uppercase tracking-widest text-[#94A3B8]">{t.eyebrow}</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span
+          data-el="streak-pill"
+          class="rounded-md border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-xs font-extrabold text-[#F59E0B]"
+        >
+          {lang === 'zh' ? '🔥 连胜 0 天' : lang === 'ja' ? '🔥 連続 0 日' : lang === 'ko' ? '🔥 연속 0일' : lang === 'es' ? '🔥 Racha: 0 d' : lang === 'pt' ? '🔥 Sequência: 0 d' : lang === 'de' ? '🔥 Serie: 0 T' : lang === 'fr' ? '🔥 Série : 0 j' : '🔥 Streak: 0 days'}
+        </span>
+        <span
+          data-el="seed-pill"
+          class="rounded-md border border-[#FACC15]/40 bg-[#FACC15]/10 px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#FACC15]"
+        >
+          ReflexGauge #---
+        </span>
+      </div>
+    </div>
+
+    <!-- 3-Stage Stepper -->
+    <div class="mb-3 grid grid-cols-3 gap-1.5 sm:gap-2">
+      <div data-step="1" class="rounded-lg border border-[#1F2937] bg-[#0B0F17] px-2 py-2 text-center">
+        <div class="font-mono text-[10px] text-[#94A3B8]">{t.s1Name}</div>
+        <div data-step-val="1" class="font-mono text-xs sm:text-sm font-bold text-[#475569]">—</div>
+      </div>
+      <div data-step="2" class="rounded-lg border border-[#1F2937] bg-[#0B0F17] px-2 py-2 text-center">
+        <div class="font-mono text-[10px] text-[#94A3B8]">{t.s2Name}</div>
+        <div data-step-val="2" class="font-mono text-xs sm:text-sm font-bold text-[#475569]">—</div>
+      </div>
+      <div data-step="3" class="rounded-lg border border-[#1F2937] bg-[#0B0F17] px-2 py-2 text-center">
+        <div class="font-mono text-[10px] text-[#94A3B8]">{t.s3Name}</div>
+        <div data-step-val="3" class="font-mono text-xs sm:text-sm font-bold text-[#475569]">—</div>
+      </div>
+    </div>
+
+    <!-- Stage Canvas Container -->
+    <div class="relative min-h-[290px] sm:min-h-[330px] rounded-xl border-2 border-[#1F2937] bg-[#0B0F17] overflow-hidden flex flex-col items-center justify-center p-4 text-center">
+      <!-- INTRO -->
+      <div data-pane="intro" class="flex flex-col items-center gap-3 max-w-md">
+        <div class="rounded-full border border-[#00E5A0]/40 bg-[#00E5A0]/10 px-3 py-1 font-mono text-xs font-bold text-[#00E5A0]">
+          ⚡ DAILY SPRINT
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#F3F4F6] leading-tight">
+          {t.introTitle}
+        </h2>
+        <p class="text-xs sm:text-sm text-[#94A3B8]">{t.introSub}</p>
+        <button
+          type="button"
+          name="start_daily_gauntlet"
+          data-el="btn-start"
+          class="mt-1 cursor-pointer rounded-xl bg-[#00E5A0] px-6 py-3 text-sm sm:text-base font-extrabold text-[#0B0F17] shadow-[0_0_26px_rgba(0,229,160,0.28)] transition hover:brightness-110"
+        >
+          {t.startBtn}
+        </button>
+      </div>
+
+      <!-- STAGE 1: REACTION (3 TRIES) -->
+      <button
+        type="button"
+        name="daily_stage1_reaction_pad"
+        data-pane="stage1"
+        data-rx-state="idle"
+        class="hidden rg-daily-rx absolute inset-0 flex w-full h-full flex-col items-center justify-center gap-2 p-4 select-none cursor-pointer"
+      >
+        <span data-el="d1-counter" class="rounded-full bg-black/30 px-3 py-0.5 font-mono text-xs font-bold text-white">
+          TRIAL 1 / 3
+        </span>
+        <div data-el="d1-title" class="font-display text-3xl sm:text-5xl font-extrabold text-[#F3F4F6]">
+          {t.rxTap}
+        </div>
+        <div data-el="d1-sub" class="font-mono text-xs sm:text-sm text-[#94A3B8]"></div>
+      </button>
+
+      <!-- STAGE 2: 5s CPS BURST -->
+      <button
+        type="button"
+        name="daily_stage2_cps_pad"
+        data-pane="stage2"
+        class="hidden absolute inset-0 flex w-full h-full flex-col items-center justify-center gap-2 p-4 select-none cursor-pointer bg-[radial-gradient(circle_at_50%_50%,rgba(56,189,248,0.14),#0B0F17_72%)]"
+        style="touch-action: manipulation;"
+      >
+        <span data-el="d2-timer" class="rounded-full border border-[#38BDF8]/50 bg-[#38BDF8]/15 px-3 py-0.5 font-mono text-sm font-extrabold text-[#38BDF8]">
+          5.0s
+        </span>
+        <div data-el="d2-title" class="font-display text-3xl sm:text-5xl font-extrabold text-[#F3F4F6]">
+          {t.cpsReady}
+        </div>
+        <div data-el="d2-clicks" class="font-mono text-xl font-extrabold text-[#00E5A0]">0 CLICKS</div>
+      </button>
+
+      <!-- STAGE 3: 15s COLOR SPRINT -->
+      <div data-pane="stage3" class="hidden w-full flex flex-col items-center gap-2.5">
+        <div class="flex w-full max-w-[290px] items-center justify-between font-mono text-xs">
+          <span class="text-[#94A3B8]">{t.colPrompt}</span>
+          <span data-el="d3-timer" class="rounded bg-[#FACC15]/15 px-2 py-0.5 font-extrabold text-[#FACC15]">15s</span>
+        </div>
+        <div data-el="d3-grid" class="grid w-full max-w-[260px] aspect-square gap-1.5"></div>
+      </div>
+
+      <!-- FINAL SUMMARY CARD -->
+      <div data-pane="summary" class="hidden w-full max-w-md flex flex-col items-center gap-3">
+        <div class="flex items-center gap-2">
+          <span data-el="sum-seed" class="font-mono text-xs font-bold text-[#94A3B8]"></span>
+          <span
+            data-el="sum-rank"
+            class="rounded-full border border-[#FACC15]/50 bg-[#FACC15]/15 px-3 py-0.5 font-mono text-xs font-extrabold text-[#FACC15]"
+          ></span>
+        </div>
+
+        <div data-el="sum-better" class="font-display text-xl sm:text-2xl font-extrabold text-[#00E5A0]"></div>
+
+        <pre
+          data-el="sum-emoji"
+          class="w-full rounded-xl border border-[#1F2937] bg-[#131A26] p-3 text-left font-mono text-xs sm:text-sm leading-relaxed text-[#F3F4F6] whitespace-pre-wrap"
+        ></pre>
+
+        <div class="grid w-full grid-cols-1 sm:grid-cols-3 gap-2">
+          <button
+            type="button"
+            name="copy_daily_emoji_scorecard"
+            data-el="btn-copy-emoji"
+            class="cursor-pointer rounded-xl bg-[#00E5A0] px-3.5 py-2.5 text-xs sm:text-sm font-extrabold text-[#0B0F17] transition hover:brightness-110"
+          >
+            {t.copyCard}
+          </button>
+          <button
+            type="button"
+            name="challenge_friend_daily"
+            data-el="btn-challenge"
+            class="cursor-pointer rounded-xl border border-[#38BDF8]/50 bg-[#38BDF8]/15 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#38BDF8] transition hover:bg-[#38BDF8]/25"
+          >
+            {t.challengeFriend || '⚔ Challenge a Friend'}
+          </button>
+          <a
+            data-el="btn-share-x"
+            href="https://twitter.com/intent/tweet"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center rounded-xl border border-[#1F2937] bg-[#131A26] px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#F3F4F6] transition hover:border-[#38BDF8]"
+          >
+            {t.shareX}
+          </a>
+        </div>
+
+        <div class="flex w-full flex-wrap items-center gap-2">
+          <button
+            type="button"
+            name="replay_daily_gauntlet"
+            data-el="btn-replay"
+            class="cursor-pointer rounded-xl border border-[#1F2937] bg-[#131A26] px-3 py-2 text-xs font-semibold text-[#F3F4F6] hover:border-[#94A3B8]"
+          >
+            ↻ {t.replay}
+          </button>
+          <button
+            type="button"
+            name="export_skill_passport"
+            data-el="btn-passport"
+            class="flex-1 cursor-pointer rounded-xl border border-[#00E5A0]/50 bg-[#00E5A0]/15 px-3 py-2 text-xs font-extrabold text-[#00E5A0] hover:bg-[#00E5A0]/25"
+          >
+            {t.exportPassport}
+          </button>
+        </div>
+
+        <div data-el="toast" class="hidden font-mono text-xs text-[#00E5A0]"></div>
+      </div>
+    </div>
+
+    <!-- Live UTC Countdown Footer -->
+    <div class="mt-2.5 flex items-center justify-between rounded-lg border border-[#1F2937] bg-[#0B0F17] px-3 py-2 font-mono text-xs">
+      <span class="text-[#94A3B8]">{t.nextIn}</span>
+      <span data-el="utc-countdown" class="font-extrabold text-[#38BDF8]">00:00:00 UTC</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rg-daily-shell {
+    font-family: 'Manrope', var(--mf-font-sans, -apple-system, BlinkMacSystemFont, sans-serif);
+  }
+  .rg-daily-shell .font-display {
+    font-family: 'Syne', var(--mf-font-display, sans-serif);
+  }
+  .rg-daily-shell .font-mono {
+    font-family: 'Fira Code', var(--mf-font-mono, ui-monospace, monospace);
+  }
+  .rg-daily-rx {
+    touch-action: manipulation;
+  }
+  .rg-daily-rx[data-rx-state='idle'] {
+    background: radial-gradient(circle at 50% 50%, rgba(0, 229, 160, 0.14), #0B0F17 72%);
+  }
+  .rg-daily-rx[data-rx-state='waiting'] {
+    background: linear-gradient(160deg, #FF3B5C 0%, #D91E43 100%);
+  }
+  .rg-daily-rx[data-rx-state='ready'] {
+    background: linear-gradient(160deg, #00E5A0 0%, #00C288 100%);
+    color: #0B0F17;
+  }
+  .rg-daily-rx[data-rx-state='early'] {
+    background: linear-gradient(160deg, #F59E0B 0%, #D97706 100%);
+  }
+</style>
+
+<script>
+  import {
+    evalColorVision,
+    evalCps,
+    evalReactionTime,
+    rankFromPercentile,
+    savePassportMetric,
+  } from '../lib/benchmark-math';
+
+  function mulberry32(seed: number) {
+    let a = seed >>> 0;
+    return () => {
+      a |= 0;
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function getDailyNumber(): number {
+    const epoch = Date.UTC(2026, 0, 1);
+    const now = Date.now();
+    return Math.max(1, Math.floor((now - epoch) / 86400000) + 1);
+  }
+
+  function formatUtcCountdown(): string {
+    const now = new Date();
+    const nextUtc = Date.UTC(
+      now.getUTCFullYear(),
+      now.getUTCMonth(),
+      now.getUTCDate() + 1,
+      0,
+      0,
+      0
+    );
+    const diff = Math.max(0, Math.floor((nextUtc - now.getTime()) / 1000));
+    const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+    const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+    const s = String(diff % 60).padStart(2, '0');
+    return `${h}:${m}:${s} UTC`;
+  }
+
+  const STREAK_STORAGE_KEY = 'rg_daily_streak_v1';
+
+  interface StreakData {
+    lastDay: number;
+    count: number;
+  }
+
+  function readStreak(todayNum: number): number {
+    try {
+      const raw = window.localStorage.getItem(STREAK_STORAGE_KEY);
+      if (!raw) return 0;
+      const parsed = JSON.parse(raw) as Partial<StreakData>;
+      if (typeof parsed.lastDay !== 'number' || typeof parsed.count !== 'number') return 0;
+      if (parsed.lastDay === todayNum || parsed.lastDay === todayNum - 1) {
+        return Math.max(0, Math.floor(parsed.count));
+      }
+      return 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  function recordDailyStreak(todayNum: number): number {
+    try {
+      const raw = window.localStorage.getItem(STREAK_STORAGE_KEY);
+      let nextCount = 1;
+      if (raw) {
+        const parsed = JSON.parse(raw) as Partial<StreakData>;
+        if (typeof parsed.lastDay === 'number' && typeof parsed.count === 'number') {
+          if (parsed.lastDay === todayNum) {
+            nextCount = Math.max(1, Math.floor(parsed.count));
+          } else if (parsed.lastDay === todayNum - 1) {
+            nextCount = Math.max(1, Math.floor(parsed.count)) + 1;
+          }
+        }
+      }
+      window.localStorage.setItem(STREAK_STORAGE_KEY, JSON.stringify({ lastDay: todayNum, count: nextCount }));
+      return nextCount;
+    } catch {
+      return 1;
+    }
+  }
+
+  function emitTrack(event: string, payload: Record<string, unknown>) {
+    (window as unknown as { mfTrack?: (e: string, p?: Record<string, unknown>) => void }).mfTrack?.(event, payload);
+  }
+
+  function initDailyGauntlet() {
+    document.querySelectorAll<HTMLElement>('.rg-daily-shell').forEach((root) => {
+      if (root.dataset.initialized === '1') return;
+      root.dataset.initialized = '1';
+
+      const lang = root.dataset.lang || 'en';
+      const prefix = lang && lang !== 'en' ? `/${lang}` : '';
+      const t: Record<string, string> = JSON.parse(root.dataset.t || '{}');
+      const dayNum = getDailyNumber();
+
+      const seedPill = root.querySelector<HTMLElement>('[data-el="seed-pill"]');
+      const streakPill = root.querySelector<HTMLElement>('[data-el="streak-pill"]');
+      const duelBanner = root.querySelector<HTMLElement>('[data-el="duel-banner"]');
+      const duelText = root.querySelector<HTMLElement>('[data-el="duel-text"]');
+      const duelVerdict = root.querySelector<HTMLElement>('[data-el="duel-verdict"]');
+      const countdownEl = root.querySelector<HTMLElement>('[data-el="utc-countdown"]');
+      const panes = {
+        intro: root.querySelector<HTMLElement>('[data-pane="intro"]'),
+        stage1: root.querySelector<HTMLButtonElement>('[data-pane="stage1"]'),
+        stage2: root.querySelector<HTMLButtonElement>('[data-pane="stage2"]'),
+        stage3: root.querySelector<HTMLElement>('[data-pane="stage3"]'),
+        summary: root.querySelector<HTMLElement>('[data-pane="summary"]'),
+      };
+
+      const btnStart = root.querySelector<HTMLButtonElement>('[data-el="btn-start"]');
+      const d1Counter = root.querySelector<HTMLElement>('[data-el="d1-counter"]');
+      const d1Title = root.querySelector<HTMLElement>('[data-el="d1-title"]');
+      const d1Sub = root.querySelector<HTMLElement>('[data-el="d1-sub"]');
+      const d2Timer = root.querySelector<HTMLElement>('[data-el="d2-timer"]');
+      const d2Title = root.querySelector<HTMLElement>('[data-el="d2-title"]');
+      const d2Clicks = root.querySelector<HTMLElement>('[data-el="d2-clicks"]');
+      const d3Timer = root.querySelector<HTMLElement>('[data-el="d3-timer"]');
+      const d3Grid = root.querySelector<HTMLElement>('[data-el="d3-grid"]');
+      const sumSeed = root.querySelector<HTMLElement>('[data-el="sum-seed"]');
+      const sumRank = root.querySelector<HTMLElement>('[data-el="sum-rank"]');
+      const sumBetter = root.querySelector<HTMLElement>('[data-el="sum-better"]');
+      const sumEmoji = root.querySelector<HTMLElement>('[data-el="sum-emoji"]');
+      const btnCopyEmoji = root.querySelector<HTMLButtonElement>('[data-el="btn-copy-emoji"]');
+      const btnChallenge = root.querySelector<HTMLButtonElement>('[data-el="btn-challenge"]');
+      const btnShareX = root.querySelector<HTMLAnchorElement>('[data-el="btn-share-x"]');
+      const btnReplay = root.querySelector<HTMLButtonElement>('[data-el="btn-replay"]');
+      const btnPassport = root.querySelector<HTMLButtonElement>('[data-el="btn-passport"]');
+      const toast = root.querySelector<HTMLElement>('[data-el="toast"]');
+
+      function renderStreakBadge(count: number) {
+        if (!streakPill) return;
+        const l = root.dataset.lang || 'en';
+        if (l === 'zh') streakPill.textContent = `🔥 连胜 ${count} 天`;
+        else if (l === 'ja') streakPill.textContent = `🔥 連続 ${count} 日`;
+        else if (l === 'ko') streakPill.textContent = `🔥 연속 ${count}일`;
+        else if (l === 'es') streakPill.textContent = `🔥 Racha: ${count} d`;
+        else if (l === 'pt') streakPill.textContent = `🔥 Sequência: ${count} d`;
+        else if (l === 'de') streakPill.textContent = `🔥 Serie: ${count} T`;
+        else if (l === 'fr') streakPill.textContent = `🔥 Série : ${count} j`;
+        else streakPill.textContent = `🔥 Streak: ${count} ${count === 1 ? 'day' : 'days'}`;
+      }
+
+      let currentStreak = readStreak(dayNum);
+      renderStreakBadge(currentStreak);
+
+      // Parse ?challenge=daily:<day>:<score>
+      let duel: { day: number; score: number } | null = null;
+      try {
+        const raw = new URLSearchParams(window.location.search).get('challenge');
+        if (raw) {
+          const parts = raw.split(':');
+          let parsedDay = dayNum;
+          let parsedScore = NaN;
+          if (parts[0] === 'daily' && parts.length >= 3) {
+            parsedDay = Math.max(1, Math.round(Number(parts[1]) || dayNum));
+            parsedScore = Math.round(Number(parts[2]));
+          } else if (parts[0] === 'daily' && parts.length === 2) {
+            parsedScore = Math.round(Number(parts[1]));
+          }
+          if (Number.isFinite(parsedScore) && parsedScore >= 1 && parsedScore <= 99) {
+            duel = { day: parsedDay, score: parsedScore };
+            const targetRank = rankFromPercentile(duel.score);
+            if (duelBanner && duelText) {
+              duelText.textContent = `Seed #${duel.day} — Friend scored ${duel.score}/100 (Rank ${targetRank}). Beat their composite score!`;
+              duelBanner.classList.remove('hidden');
+            }
+          }
+        }
+      } catch {
+        // ignore invalid query
+      }
+
+      if (seedPill) seedPill.textContent = `ReflexGauge #${dayNum}`;
+      const updateClock = () => {
+        if (countdownEl) countdownEl.textContent = formatUtcCountdown();
+      };
+      updateClock();
+      window.setInterval(updateClock, 1000);
+
+      let rng = mulberry32(dayNum * 7919);
+      let rxResults: number[] = [];
+      let rxState: 'idle' | 'waiting' | 'ready' | 'early' = 'idle';
+      let rxTimer: number | null = null;
+      let rxReadyAt = 0;
+
+      let cpsRunning = false;
+      let cpsClicks = 0;
+      let cpsStart = 0;
+      let cpsRaf: number | null = null;
+      let finalCps = 0;
+
+      let colLevel = 0;
+      let colSecs = 15;
+      let colTimer: number | null = null;
+
+      let scorecardText = '';
+      let lastCompositeScore = 50;
+
+      function showPane(name: keyof typeof panes) {
+        (Object.keys(panes) as (keyof typeof panes)[]).forEach((k) => {
+          panes[k]?.classList.toggle('hidden', k !== name);
+        });
+      }
+
+      function setStep(num: 1 | 2 | 3, value: string, active = false) {
+        const box = root.querySelector<HTMLElement>(`[data-step="${num}"]`);
+        const val = root.querySelector<HTMLElement>(`[data-step-val="${num}"]`);
+        if (val) {
+          val.textContent = value;
+          val.className =
+            value === '—'
+              ? 'font-mono text-xs sm:text-sm font-bold text-[#475569]'
+              : 'font-mono text-xs sm:text-sm font-bold text-[#00E5A0]';
+        }
+        if (box) {
+          box.className = active
+            ? 'rounded-lg border border-[#00E5A0] bg-[#00E5A0]/10 px-2 py-2 text-center'
+            : 'rounded-lg border border-[#1F2937] bg-[#0B0F17] px-2 py-2 text-center';
+        }
+      }
+
+      // --- STAGE 1: REACTION ---
+      function startStage1() {
+        rng = mulberry32(dayNum * 7919);
+        rxResults = [];
+        rxState = 'idle';
+        setStep(1, '0/3', true);
+        setStep(2, '—', false);
+        setStep(3, '—', false);
+        showPane('stage1');
+        if (panes.stage1) panes.stage1.dataset.rxState = 'idle';
+        if (d1Counter) d1Counter.textContent = 'TRIAL 1 / 3';
+        if (d1Title) d1Title.textContent = t.rxTap;
+        if (d1Sub) d1Sub.textContent = '';
+      }
+
+      function launchRxWait() {
+        if (rxTimer !== null) window.clearTimeout(rxTimer);
+        rxState = 'waiting';
+        if (panes.stage1) panes.stage1.dataset.rxState = 'waiting';
+        if (d1Title) {
+          d1Title.textContent = t.rxWait;
+          d1Title.className = 'font-display text-3xl sm:text-5xl font-extrabold text-white';
+        }
+        if (d1Sub) d1Sub.textContent = '';
+        const delay = 1300 + Math.floor(rng() * 2300);
+        rxTimer = window.setTimeout(() => {
+          rxState = 'ready';
+          rxReadyAt = performance.now();
+          if (panes.stage1) panes.stage1.dataset.rxState = 'ready';
+          if (d1Title) {
+            d1Title.textContent = t.rxGo;
+            d1Title.className = 'font-display text-4xl sm:text-6xl font-extrabold text-[#0B0F17]';
+          }
+        }, delay);
+      }
+
+      panes.stage1?.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        if (rxState === 'idle' || rxState === 'early') {
+          launchRxWait();
+          return;
+        }
+        if (rxState === 'waiting') {
+          if (rxTimer !== null) window.clearTimeout(rxTimer);
+          rxState = 'early';
+          if (panes.stage1) panes.stage1.dataset.rxState = 'early';
+          if (d1Title) {
+            d1Title.textContent = t.rxEarly;
+            d1Title.className = 'font-display text-2xl sm:text-4xl font-extrabold text-[#0B0F17]';
+          }
+          return;
+        }
+        if (rxState === 'ready') {
+          const ms = Math.max(90, Math.round(performance.now() - rxReadyAt));
+          rxResults.push(ms);
+          if (rxResults.length < 3) {
+            rxState = 'idle';
+            if (panes.stage1) panes.stage1.dataset.rxState = 'idle';
+            if (d1Counter) d1Counter.textContent = `TRIAL ${rxResults.length + 1} / 3`;
+            if (d1Title) {
+              d1Title.textContent = `${ms} ms`;
+              d1Title.className = 'font-mono text-5xl font-extrabold text-[#00E5A0]';
+            }
+            if (d1Sub) d1Sub.textContent = t.rxTap;
+            setStep(1, `${rxResults.length}/3`, true);
+          } else {
+            const avgMs = Math.round(rxResults.reduce((a, b) => a + b, 0) / 3);
+            setStep(1, `${avgMs}ms`, false);
+            savePassportMetric('reactionMs', avgMs, true);
+            startStage2();
+          }
+        }
+      });
+
+      // --- STAGE 2: 5s CPS ---
+      function startStage2() {
+        cpsRunning = false;
+        cpsClicks = 0;
+        setStep(2, '5.0s', true);
+        showPane('stage2');
+        if (d2Timer) d2Timer.textContent = '5.0s';
+        if (d2Title) d2Title.textContent = t.cpsReady;
+        if (d2Clicks) d2Clicks.textContent = '0 CLICKS';
+      }
+
+      panes.stage2?.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        if (!cpsRunning) {
+          cpsRunning = true;
+          cpsClicks = 1;
+          cpsStart = performance.now();
+          if (d2Title) d2Title.textContent = t.cpsGo;
+          if (d2Clicks) d2Clicks.textContent = '1 CLICKS';
+          const tick = () => {
+            const elapsed = (performance.now() - cpsStart) / 1000;
+            const rem = Math.max(0, 5 - elapsed);
+            if (d2Timer) d2Timer.textContent = `${rem.toFixed(1)}s`;
+            if (rem <= 0) {
+              cpsRunning = false;
+              finalCps = Number((cpsClicks / 5).toFixed(1));
+              setStep(2, `${finalCps} CPS`, false);
+              savePassportMetric('cps', finalCps, false);
+              startStage3();
+              return;
+            }
+            cpsRaf = requestAnimationFrame(tick);
+          };
+          cpsRaf = requestAnimationFrame(tick);
+        } else {
+          cpsClicks += 1;
+          if (d2Clicks) d2Clicks.textContent = `${cpsClicks} CLICKS`;
+        }
+      });
+
+      // --- STAGE 3: 15s COLOR SPRINT ---
+      function renderDailyColor() {
+        if (!d3Grid) return;
+        const size = Math.min(7, 2 + Math.floor(colLevel / 2));
+        const total = size * size;
+        const oddIdx = Math.floor(rng() * total);
+        const hue = Math.floor(rng() * 360);
+        const sat = 60 + Math.floor(rng() * 20);
+        const baseL = 42 + Math.floor(rng() * 14);
+        const delta = Math.max(2.6, 15 * Math.pow(0.88, colLevel));
+        const oddL = baseL + (rng() > 0.5 ? delta : -delta);
+
+        d3Grid.style.gridTemplateColumns = `repeat(${size}, minmax(0, 1fr))`;
+        d3Grid.innerHTML = '';
+        for (let i = 0; i < total; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.name = `daily_color_${i}`;
+          btn.className = 'w-full h-full rounded-md cursor-pointer active:scale-95 transition-transform';
+          btn.style.backgroundColor = `hsl(${hue}, ${sat}%, ${i === oddIdx ? oddL : baseL}%)`;
+          btn.addEventListener('pointerdown', (ev) => {
+            ev.preventDefault();
+            if (i === oddIdx) {
+              colLevel += 1;
+              setStep(3, `Lv.${colLevel}`, true);
+              renderDailyColor();
+            } else {
+              btn.style.outline = '2px solid #FF3B5C';
+            }
+          });
+          d3Grid.appendChild(btn);
+        }
+      }
+
+      function startStage3() {
+        colLevel = 0;
+        colSecs = 15;
+        setStep(3, 'Lv.0', true);
+        showPane('stage3');
+        if (d3Timer) d3Timer.textContent = '15s';
+        renderDailyColor();
+        if (colTimer !== null) window.clearInterval(colTimer);
+        colTimer = window.setInterval(() => {
+          colSecs -= 1;
+          if (d3Timer) d3Timer.textContent = `${Math.max(0, colSecs)}s`;
+          if (colSecs <= 0) {
+            if (colTimer !== null) {
+              window.clearInterval(colTimer);
+              colTimer = null;
+            }
+            setStep(3, `Lv.${colLevel}`, false);
+            if (colLevel > 0) savePassportMetric('colorLevel', colLevel, false);
+            showSummary();
+          }
+        }, 1000);
+      }
+
+      // --- FINAL SUMMARY ---
+      function showSummary() {
+        const avgRx = Math.round(rxResults.reduce((a, b) => a + b, 0) / Math.max(1, rxResults.length));
+        const r1 = evalReactionTime(avgRx);
+        const r2 = evalCps(finalCps);
+        const r3 = evalColorVision(colLevel);
+        const compositePct = Math.max(1, Math.min(99, Math.round((r1.percentile + r2.percentile + r3.percentile) / 3)));
+        const rank = rankFromPercentile(compositePct);
+        lastCompositeScore = compositePct;
+
+        currentStreak = recordDailyStreak(dayNum);
+        renderStreakBadge(currentStreak);
+
+        if (duel && duelVerdict) {
+          const diff = compositePct - duel.score;
+          duelVerdict.classList.remove('hidden');
+          if (diff > 0) {
+            duelVerdict.textContent = `YOU WIN (+${diff} pts)`;
+            duelVerdict.className =
+              'rounded-md bg-[#00E5A0]/20 border border-[#00E5A0]/50 px-2.5 py-0.5 font-mono text-xs font-bold text-[#00E5A0]';
+          } else if (diff < 0) {
+            duelVerdict.textContent = `THEY WIN (${diff} pts)`;
+            duelVerdict.className =
+              'rounded-md bg-[#FF3B5C]/20 border border-[#FF3B5C]/50 px-2.5 py-0.5 font-mono text-xs font-bold text-[#FF3B5C]';
+          } else {
+            duelVerdict.textContent = 'TIE (0 pts)';
+            duelVerdict.className =
+              'rounded-md bg-[#FACC15]/20 border border-[#FACC15]/50 px-2.5 py-0.5 font-mono text-xs font-bold text-[#FACC15]';
+          }
+        }
+
+        const duelUrl = `https://reflexgauge.com${prefix}/daily/?challenge=daily:${dayNum}:${compositePct}`;
+        scorecardText =
+          `⚡ ReflexGauge #${dayNum} · Rank ${rank} (${compositePct}/100) · 🔥 Streak: ${currentStreak}d\n` +
+          `🟢 ${avgRx}ms | 🖱 ${finalCps} CPS | 👁 Lv.${colLevel}\n` +
+          `⚔ Beat my run: ${duelUrl}`;
+
+        if (sumSeed) sumSeed.textContent = `ReflexGauge #${dayNum} · 🔥 ${currentStreak}d`;
+        if (sumRank) sumRank.textContent = `RANK ${rank}`;
+        if (sumBetter) {
+          sumBetter.textContent = (t.betterThan || 'Better than ~{pct}% of today’s players').replace(
+            '{pct}',
+            String(compositePct)
+          );
+        }
+        if (sumEmoji) sumEmoji.textContent = scorecardText;
+        if (btnShareX) {
+          btnShareX.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(scorecardText)}`;
+        }
+
+        showPane('summary');
+        emitTrack('daily_complete', { day: dayNum, score: compositePct, streak: currentStreak });
+        (window as unknown as { posthog?: { capture: (e: string, p: Record<string, unknown>) => void } }).posthog?.capture(
+          'tool_complete',
+          { tool: 'daily_gauntlet', day: dayNum, rx_ms: avgRx, cps: finalCps, color_lvl: colLevel, rank, streak: currentStreak }
+        );
+      }
+
+      btnStart?.addEventListener('click', startStage1);
+      btnReplay?.addEventListener('click', () => {
+        if (rxTimer !== null) window.clearTimeout(rxTimer);
+        if (cpsRaf !== null) cancelAnimationFrame(cpsRaf);
+        if (colTimer !== null) window.clearInterval(colTimer);
+        startStage1();
+      });
+
+      async function safeCopyText(text: string): Promise<boolean> {
+        const value = String(text ?? '');
+        if (!value) return false;
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            await navigator.clipboard.writeText(value);
+            return true;
+          }
+        } catch {}
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = value;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          ta.style.pointerEvents = 'none';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, value.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return Boolean(ok);
+        } catch {
+          return false;
+        }
+      }
+
+      btnCopyEmoji?.addEventListener('click', async () => {
+        emitTrack('challenge_copy', { test: 'daily' });
+        const orig = btnCopyEmoji.textContent || t.copyCard;
+        if (await safeCopyText(scorecardText)) {
+          btnCopyEmoji.textContent = t.copiedShort || '✓ Copied!';
+          if (toast) {
+            toast.textContent = t.copied;
+            toast.classList.remove('hidden');
+            window.setTimeout(() => toast.classList.add('hidden'), 2400);
+          }
+          window.setTimeout(() => {
+            btnCopyEmoji.textContent = orig;
+          }, 2000);
+        }
+      });
+
+      btnChallenge?.addEventListener('click', async () => {
+        const duelUrl = `https://reflexgauge.com${prefix}/daily/?challenge=daily:${dayNum}:${lastCompositeScore}`;
+        emitTrack('challenge_copy', { test: 'daily' });
+        const orig = btnChallenge.textContent || t.challengeFriend || '⚔ Challenge a Friend';
+        if (await safeCopyText(duelUrl)) {
+          btnChallenge.textContent = t.copiedShort || '✓ Copied!';
+          if (toast) {
+            toast.textContent = t.copiedChallenge || 'Daily Duel link copied!';
+            toast.classList.remove('hidden');
+            window.setTimeout(() => toast.classList.add('hidden'), 2400);
+          }
+          window.setTimeout(() => {
+            btnChallenge.textContent = orig;
+          }, 2000);
+        } else {
+          if (toast) {
+            toast.textContent = duelUrl;
+            toast.classList.remove('hidden');
+          }
+        }
+      });
+
+      btnPassport?.addEventListener('click', () => {
+        window.dispatchEvent(new CustomEvent('rg:open-passport', { detail: { source: 'daily' } }));
+      });
+    });
+  }
+
+  initDailyGauntlet();
+  document.addEventListener('astro:page-load', initDailyGauntlet);
+</script>

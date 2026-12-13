@@ -1,0 +1,836 @@
+---
+interface Props {
+  lang?: string;
+  ui?: Record<string, string>;
+  defaultDuration?: number;
+}
+
+const { lang = 'en', ui = {}, defaultDuration = 5 } = Astro.props;
+const validDuration = [1, 5, 10, 30, 60].includes(defaultDuration) ? defaultDuration : 5;
+
+const I18N: Record<string, Record<string, string>> = {
+  en: {
+    eyebrow: 'CLICK SPEED TELEMETRY · JITTER / BUTTERFLY READY',
+    padIdle: 'CLICK HERE TO START',
+    padSub: 'Timer starts on your very first tap. Tap as fast as you can!',
+    padLive: 'KEEP CLICKING!',
+    padDone: 'TIME UP — TEST COMPLETE',
+    clicksLabel: 'Clicks',
+    timeLabel: 'Time Left',
+    cpsLabel: 'Live CPS',
+    sparkTitle: 'CLICKS PER SECOND BURST GRAPH',
+    retry: 'Retry',
+    exportPassport: '⬇ Export Skill Passport PNG',
+    challengeFriend: '⚔ Challenge a Friend',
+    copiedChallenge: 'CPS Duel link copied! Send it to a friend.',
+    topPrefix: 'Top',
+    duelBeat: 'hit {cps} CPS — Can you out-click them?',
+    duelWin: 'YOU WIN (+{diff} CPS)',
+    duelLose: 'THEY WIN ({diff} CPS)',
+    copyScorecard: '📋 Copy Scorecard',
+    copiedShort: '✓ Copied!',
+    previewPassport: 'Preview Passport',
+    radarNext: 'Radar {cal}/6 calibrated — Run Hearing Age Test next →',
+  },
+  es: {
+    eyebrow: 'TELEMETRÍA DE CLICS · MODO JITTER / BUTTERFLY',
+    padIdle: 'HAZ CLIC AQUÍ PARA EMPEZAR',
+    padSub: 'El reloj arranca con tu primer toque. ¡Pulsa lo más rápido posible!',
+    padLive: '¡SIGUE PULSANDO!',
+    padDone: 'TIEMPO AGOTADO — RESULTADO FINAL',
+    clicksLabel: 'Clics',
+    timeLabel: 'Tiempo',
+    cpsLabel: 'CPS actual',
+    sparkTitle: 'GRÁFICO DE CLICS POR SEGUNDO',
+    retry: 'Reintentar',
+    exportPassport: '⬇ Exportar Pasaporte PNG',
+    challengeFriend: '⚔ Retar a un amigo',
+    copiedChallenge: '¡Enlace de duelo CPS copiado!',
+    topPrefix: 'Top',
+    duelBeat: 'logró {cps} CPS — ¿Puedes superarlo?',
+    duelWin: '¡GANASTE (+{diff} CPS)!',
+    duelLose: 'GANÓ RIVAL ({diff} CPS)',
+    copyScorecard: '📋 Copiar tarjeta',
+    copiedShort: '✓ ¡Copiado!',
+    previewPassport: 'Ver pasaporte',
+    radarNext: 'Radar {cal}/6 calibrado — Prueba tu Edad Auditiva →',
+  },
+  pt: {
+    eyebrow: 'TELEMETRIA DE CLIQUES · JITTER / BUTTERFLY',
+    padIdle: 'CLIQUE AQUI PARA COMEÇAR',
+    padSub: 'O cronômetro inicia no primeiro clique. Acelere!',
+    padLive: 'CONTINUE CLICANDO!',
+    padDone: 'TEMPO ESGOTADO — CONCLUÍDO',
+    clicksLabel: 'Cliques',
+    timeLabel: 'Tempo',
+    cpsLabel: 'CPS Atual',
+    sparkTitle: 'GRÁFICO DE CLIQUES POR SEGUNDO',
+    retry: 'Repetir',
+    exportPassport: '⬇ Exportar Passaporte PNG',
+    challengeFriend: '⚔ Desafiar amigo',
+    copiedChallenge: 'Link de duelo CPS copiado!',
+    topPrefix: 'Top',
+    duelBeat: 'atingiu {cps} CPS — Consegue bater?',
+    duelWin: 'VOCÊ VENCEU (+{diff} CPS)',
+    duelLose: 'RIVAL VENCEU ({diff} CPS)',
+    copyScorecard: '📋 Copiar placar',
+    copiedShort: '✓ Copiado!',
+    previewPassport: 'Ver passaporte',
+    radarNext: 'Radar {cal}/6 calibrado — Teste sua Idade Auditiva →',
+  },
+  ja: {
+    eyebrow: 'クリック速度テレメトリ · ジッター/バタフライ対応',
+    padIdle: 'ここをクリックしてスタート',
+    padSub: '最初のクリックと同時に計測開始。全力で連打してください！',
+    padLive: '連打し続けて！',
+    padDone: '計測終了！',
+    clicksLabel: 'クリック数',
+    timeLabel: '残り時間',
+    cpsLabel: '現在 CPS',
+    sparkTitle: '秒間クリック推移グラフ',
+    retry: 'もう一度',
+    exportPassport: '⬇ スキルパスポートPNG出力',
+    challengeFriend: '⚔ 友達に挑戦状',
+    copiedChallenge: 'CPS対戦リンクをコピーしました！',
+    topPrefix: '上位',
+    duelBeat: 'の記録 {cps} CPS — 連打で勝てるか？',
+    duelWin: 'あなたの勝利 (+{diff} CPS)',
+    duelLose: '相手の勝利 ({diff} CPS)',
+    copyScorecard: '📋 スコアをコピー',
+    copiedShort: '✓ コピー済',
+    previewPassport: 'パスポートを見る',
+    radarNext: 'レーダー {cal}/6 完了 — 次は耳年齢テストへ →',
+  },
+  de: {
+    eyebrow: 'KLICK-TELEMETRIE · JITTER / BUTTERFLY BEREIT',
+    padIdle: 'HIER KLICKEN ZUM STARTEN',
+    padSub: 'Der Timer startet beim ersten Klick. Gib Vollgas!',
+    padLive: 'WEITER KLICKEN!',
+    padDone: 'ZEIT ABGELAUFEN — ERGEBNIS',
+    clicksLabel: 'Klicks',
+    timeLabel: 'Restzeit',
+    cpsLabel: 'Live CPS',
+    sparkTitle: 'KLICKS PRO SEKUNDE VERLAUF',
+    retry: 'Nochmal',
+    exportPassport: '⬇ Skill-Pass als PNG',
+    challengeFriend: '⚔ Freund herausfordern',
+    copiedChallenge: 'CPS-Duell-Link kopiert!',
+    topPrefix: 'Top',
+    duelBeat: 'schaffte {cps} CPS — Bist du schneller?',
+    duelWin: 'DU GEWINNST (+{diff} CPS)',
+    duelLose: 'GEGNER GEWINNT ({diff} CPS)',
+    copyScorecard: '📋 Score kopieren',
+    copiedShort: '✓ Kopiert!',
+    previewPassport: 'Pass ansehen',
+    radarNext: 'Radar {cal}/6 kalibriert — Weiter zum Hörtest →',
+  },
+  fr: {
+    eyebrow: 'TÉLÉMÉTRIE DE CLICS · JITTER / BUTTERFLY',
+    padIdle: 'CLIQUEZ ICI POUR DÉMARRER',
+    padSub: 'Le chrono part dès votre premier clic. Cliquez vite !',
+    padLive: 'CONTINUEZ À CLIQUER !',
+    padDone: 'TEMPS ÉCOULÉ — RÉSULTAT',
+    clicksLabel: 'Clics',
+    timeLabel: 'Temps',
+    cpsLabel: 'CPS Direct',
+    sparkTitle: 'CLICS PAR SECONDE (COURBE)',
+    retry: 'Recommencer',
+    exportPassport: '⬇ Exporter Passeport PNG',
+    challengeFriend: '⚔ Défier un ami',
+    copiedChallenge: 'Lien de duel CPS copié !',
+    topPrefix: 'Top',
+    duelBeat: 'a atteint {cps} CPS — Pouvez-vous le battre ?',
+    duelWin: 'VICTOIRE (+{diff} CPS)',
+    duelLose: 'DÉFAITE ({diff} CPS)',
+    copyScorecard: '📋 Copier le score',
+    copiedShort: '✓ Copié !',
+    previewPassport: 'Aperçu passeport',
+    radarNext: 'Radar {cal}/6 calibré — Testez votre âge auditif →',
+  },
+  ko: {
+    eyebrow: '클릭 속도 텔레메트리 · 지터/버터플라이 지원',
+    padIdle: '여기를 클릭해서 시작',
+    padSub: '첫 클릭과 동시에 타이머가 시작됩니다. 최대한 빠르게 연타하세요!',
+    padLive: '계속 클릭하세요!',
+    padDone: '시간 종료 — 측정 완료',
+    clicksLabel: '클릭 수',
+    timeLabel: '남은 시간',
+    cpsLabel: '실시간 CPS',
+    sparkTitle: '초당 클릭 수 그래프',
+    retry: '다시 하기',
+    exportPassport: '⬇ 스킬 패스포트 PNG 저장',
+    challengeFriend: '⚔ 친구에게 도전',
+    copiedChallenge: 'CPS 대결 링크가 복사되었습니다!',
+    topPrefix: '상위',
+    duelBeat: '님의 기록 {cps} CPS — 이길 수 있나요?',
+    duelWin: '승리! (+{diff} CPS)',
+    duelLose: '패배 ({diff} CPS)',
+    copyScorecard: '📋 기록 복사',
+    copiedShort: '✓ 복사됨!',
+    previewPassport: '패스포트 미리보기',
+    radarNext: '레이더 {cal}/6 완료 — 다음은 청력 나이 테스트 →',
+  },
+  zh: {
+    eyebrow: '手速 CPS 遥测台 · 支持抖动/蝴蝶连点',
+    padIdle: '点击此处立即开始',
+    padSub: '首次点击自动启动计时器，全力连点冲刺！',
+    padLive: '全速连点！',
+    padDone: '计时结束 — 测试完成',
+    clicksLabel: '总点击数',
+    timeLabel: '剩余时间',
+    cpsLabel: '实时 CPS',
+    sparkTitle: '每秒点击爆发柱状图',
+    retry: '重新测试',
+    exportPassport: '⬇ 导出技能护照 PNG',
+    challengeFriend: '⚔ 挑战好友',
+    copiedChallenge: 'CPS 对战链接已复制！',
+    topPrefix: '前',
+    duelBeat: '打出了 {cps} CPS — 敢来比手速吗？',
+    duelWin: '你赢了 (+{diff} CPS)',
+    duelLose: '对手胜出 ({diff} CPS)',
+    copyScorecard: '📋 复制战绩卡',
+    copiedShort: '✓ 已复制',
+    previewPassport: '预览技能护照',
+    radarNext: '雷达已校准 {cal}/6 — 下一关：听力年龄扫频测试 →',
+  },
+};
+
+const t = { ...(I18N[lang] || I18N.en), ...ui };
+const uid = `rg-cps-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<section
+  id={uid}
+  class="rg-cps-shell w-full max-w-full overflow-x-clip"
+  data-mf-track="tool-workbench"
+  data-lang={lang}
+  data-default-duration={validDuration}
+  data-t={JSON.stringify(t)}
+>
+  <!-- Optional CPS Friend Duel Banner -->
+  <div
+    data-el="duel-banner"
+    class="hidden mb-3 rounded-xl border border-[#38BDF8]/40 bg-[#131A26] px-3.5 py-2.5 text-xs sm:text-sm text-[#F3F4F6]"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="rounded-md bg-[#38BDF8]/15 px-2 py-0.5 font-mono text-xs font-bold text-[#38BDF8]">⚔ CPS DUEL</span>
+        <span data-el="duel-text" class="truncate font-medium"></span>
+      </div>
+      <span data-el="duel-verdict" class="hidden rounded-md px-2.5 py-0.5 font-mono text-xs font-bold"></span>
+    </div>
+  </div>
+
+  <div class="rounded-2xl border border-[#1F2937] bg-[#131A26] p-3 sm:p-4 shadow-[0_18px_50px_rgba(0,0,0,0.45)]">
+    <!-- Top Header + Duration Pills -->
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block h-2 w-2 rounded-full bg-[#38BDF8] shadow-[0_0_10px_#38BDF8]"></span>
+        <span class="font-mono text-[11px] uppercase tracking-widest text-[#94A3B8]">{t.eyebrow}</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Duration">
+        {[1, 5, 10, 30, 60].map((sec) => (
+          <button
+            type="button"
+            name={`cps_duration_${sec}s`}
+            data-duration={sec}
+            class:list={[
+              'rg-dur-pill cursor-pointer rounded-lg border px-2.5 py-1 font-mono text-xs font-bold transition',
+              sec === validDuration
+                ? 'border-[#00E5A0] bg-[#00E5A0]/15 text-[#00E5A0]'
+                : 'border-[#1F2937] bg-[#0B0F17] text-[#94A3B8] hover:border-[#38BDF8]/50 hover:text-[#F3F4F6]',
+            ]}
+          >
+            {sec}s
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Live Metrics Bar -->
+    <div class="mb-2.5 grid grid-cols-3 gap-2 rounded-xl border border-[#1F2937] bg-[#0B0F17] p-2.5 text-center">
+      <div>
+        <div class="font-mono text-[10px] uppercase tracking-wider text-[#94A3B8]">{t.clicksLabel}</div>
+        <div data-el="hud-clicks" class="font-mono text-xl sm:text-2xl font-extrabold text-[#F3F4F6]">0</div>
+      </div>
+      <div class="border-x border-[#1F2937]">
+        <div class="font-mono text-[10px] uppercase tracking-wider text-[#94A3B8]">{t.timeLabel}</div>
+        <div data-el="hud-time" class="font-mono text-xl sm:text-2xl font-extrabold text-[#38BDF8]">{validDuration.toFixed(1)}s</div>
+      </div>
+      <div>
+        <div class="font-mono text-[10px] uppercase tracking-wider text-[#94A3B8]">{t.cpsLabel}</div>
+        <div data-el="hud-cps" class="font-mono text-xl sm:text-2xl font-extrabold text-[#00E5A0]">0.00</div>
+      </div>
+    </div>
+
+    <!-- Timer Progress Bar -->
+    <div class="mb-3 h-2 w-full overflow-hidden rounded-full bg-[#0B0F17] border border-[#1F2937]">
+      <div
+        data-el="time-bar"
+        class="h-full w-full origin-left bg-gradient-to-r from-[#00E5A0] via-[#38BDF8] to-[#FACC15] transition-none"
+        style="transform: scaleX(1);"
+      ></div>
+    </div>
+
+    <!-- Massive Tactile Click Pad -->
+    <button
+      type="button"
+      name="cps_click_pad"
+      data-el="click-pad"
+      data-state="idle"
+      class="rg-cps-pad relative flex min-h-[220px] sm:min-h-[260px] w-full flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-[#00E5A0]/45 bg-[#0B0F17] px-4 py-6 text-center select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5A0]"
+    >
+      <div data-el="ripple-layer" class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true"></div>
+
+      <div class="relative z-10 flex flex-col items-center gap-2">
+        <div
+          data-el="pad-badge"
+          class="hidden rounded-full border border-[#FACC15]/40 bg-[#FACC15]/15 px-3 py-0.5 font-mono text-xs font-extrabold text-[#FACC15]"
+        ></div>
+        <div
+          data-el="pad-big"
+          class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-[#F3F4F6]"
+        >
+          {t.padIdle}
+        </div>
+        <p data-el="pad-sub" class="max-w-md text-xs sm:text-sm text-[#94A3B8]">
+          {t.padSub}
+        </p>
+      </div>
+    </button>
+
+    <!-- Sparkline Bar Chart of Clicks per Second -->
+    <div class="mt-3 rounded-xl border border-[#1F2937] bg-[#0B0F17] p-3">
+      <div class="mb-1.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#94A3B8]">
+        <span>{t.sparkTitle}</span>
+        <span data-el="spark-peak" class="text-[#38BDF8]">PEAK: 0 CPS</span>
+      </div>
+      <div data-el="spark-bars" class="flex h-14 items-end gap-1 w-full">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+
+    <!-- Post-Result Hardware Diagnosis + Next-Test Radar Strip -->
+    <div data-el="cps-post-panel" class="hidden mt-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#38BDF8]/30 bg-[#0B0F17] px-3 py-2.5">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#38BDF8]">
+            <span>SWITCH & SURFACE DIAGNOSIS</span>
+            <span class="rounded border border-[#1F2937] bg-[#131A26] px-1.5 py-0.5 text-[9px] text-[#94A3B8]">Sponsored · FTC</span>
+          </div>
+          <p data-el="cps-diag-copy" class="mt-0.5 text-xs text-[#F3F4F6] leading-snug"></p>
+        </div>
+        <a
+          data-el="cps-diag-link"
+          href="/api/go?p=logitech-gpro-superlight&from=cps:post_diag"
+          target="_blank"
+          rel="sponsored nofollow noopener"
+          class="shrink-0 rounded-lg border border-[#00E5A0]/45 bg-[#00E5A0]/15 px-3 py-1.5 font-mono text-xs font-bold text-[#00E5A0] transition hover:bg-[#00E5A0]/25"
+        >
+          View Pick →
+        </a>
+      </div>
+
+      <a
+        data-el="cps-next-radar"
+        href="/hearing-age/"
+        class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#1F2937] bg-[#0B0F17] px-3 py-2 text-xs transition hover:border-[#00E5A0]/50"
+      >
+        <div class="flex items-center gap-2 min-w-0">
+          <span data-el="cps-radar-pill" class="shrink-0 rounded-md bg-[#00E5A0]/15 px-2 py-0.5 font-mono text-[11px] font-bold text-[#00E5A0]">1/6</span>
+          <span data-el="cps-radar-prompt" class="text-[#F3F4F6] font-medium">Run Hearing Age Test next to fill your Skill Passport →</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Action Strip -->
+    <div class="mt-3 flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        name="retry_cps_test"
+        data-el="btn-retry"
+        class="cursor-pointer rounded-xl border border-[#1F2937] bg-[#0B0F17] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#F3F4F6] transition hover:border-[#94A3B8]"
+      >
+        ↻ {t.retry}
+      </button>
+      <button
+        type="button"
+        name="export_skill_passport"
+        data-el="btn-passport"
+        class="flex-1 min-w-[155px] cursor-pointer rounded-xl border border-[#1F2937] bg-[#0B0F17] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#94A3B8] transition hover:border-[#38BDF8]/50 hover:text-[#F3F4F6]"
+      >
+        {t.previewPassport || 'Preview Passport'} (0/6)
+      </button>
+      <button
+        type="button"
+        name="copy_cps_scorecard"
+        data-el="btn-copy-scorecard"
+        class="cursor-pointer rounded-xl border border-[#00E5A0]/40 bg-[#00E5A0]/10 px-3 py-2.5 text-xs sm:text-sm font-semibold text-[#00E5A0] transition hover:bg-[#00E5A0]/20"
+      >
+        {t.copyScorecard || '📋 Copy Scorecard'}
+      </button>
+      <button
+        type="button"
+        name="challenge_friend_cps"
+        data-el="btn-challenge"
+        class="cursor-pointer rounded-xl border border-[#38BDF8]/40 bg-[#38BDF8]/10 px-3 py-2.5 text-xs sm:text-sm font-semibold text-[#38BDF8] transition hover:bg-[#38BDF8]/20"
+      >
+        {t.challengeFriend}
+      </button>
+    </div>
+
+    <div
+      data-el="toast"
+      role="status"
+      aria-live="polite"
+      class="hidden mt-2 rounded-lg border border-[#00E5A0]/30 bg-[#00E5A0]/10 px-3 py-1.5 text-center font-mono text-xs text-[#00E5A0]"
+    ></div>
+  </div>
+</section>
+
+<style>
+  .rg-cps-shell {
+    font-family: 'Manrope', var(--mf-font-sans, -apple-system, BlinkMacSystemFont, sans-serif);
+  }
+  .rg-cps-shell .font-display {
+    font-family: 'Syne', var(--mf-font-display, sans-serif);
+  }
+  .rg-cps-shell .font-mono {
+    font-family: 'Fira Code', var(--mf-font-mono, ui-monospace, monospace);
+  }
+  .rg-cps-pad {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    background-image: radial-gradient(circle at 50% 50%, rgba(0, 229, 160, 0.1), #0B0F17 72%);
+  }
+  .rg-cps-pad[data-state='running'] {
+    border-color: #00E5A0;
+    box-shadow: inset 0 0 40px rgba(0, 229, 160, 0.12);
+  }
+  .rg-cps-pad[data-state='done'] {
+    border-color: #FACC15;
+    background-image: radial-gradient(circle at 50% 30%, rgba(250, 204, 21, 0.12), #0B0F17 75%);
+  }
+  :global(.rg-cps-ripple) {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    border: 2px solid rgba(0, 229, 160, 0.8);
+    transform: translate(-50%, -50%) scale(0.4);
+    animation: rgRippleOut 380ms ease-out forwards;
+    pointer-events: none;
+  }
+  @keyframes rgRippleOut {
+    to {
+      transform: translate(-50%, -50%) scale(4.5);
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  import {
+    computeOverallPassportRank,
+    evalCps,
+    readPassport,
+    savePassportMetric,
+  } from '../lib/benchmark-math';
+
+  function countCalibratedAxes(): number {
+    const r = computeOverallPassportRank(readPassport()).radarScores;
+    return [r.reaction, r.cps, r.aim, r.color, r.hearing, r.cognition].filter((v) => v > 0).length;
+  }
+
+  function emitTrack(event: string, payload: Record<string, unknown>) {
+    (window as unknown as { mfTrack?: (e: string, p?: Record<string, unknown>) => void }).mfTrack?.(event, payload);
+  }
+
+  function initCpsArenas() {
+    document.querySelectorAll<HTMLElement>('.rg-cps-shell').forEach((root) => {
+      if (root.dataset.initialized === '1') return;
+      root.dataset.initialized = '1';
+
+      const lang = root.dataset.lang || 'en';
+      const prefix = lang && lang !== 'en' ? `/${lang}` : '';
+      const t: Record<string, string> = JSON.parse(root.dataset.t || '{}');
+      let duration = Number(root.dataset.defaultDuration || 5);
+
+      const pad = root.querySelector<HTMLButtonElement>('[data-el="click-pad"]');
+      const rippleLayer = root.querySelector<HTMLElement>('[data-el="ripple-layer"]');
+      const padBadge = root.querySelector<HTMLElement>('[data-el="pad-badge"]');
+      const padBig = root.querySelector<HTMLElement>('[data-el="pad-big"]');
+      const padSub = root.querySelector<HTMLElement>('[data-el="pad-sub"]');
+      const hudClicks = root.querySelector<HTMLElement>('[data-el="hud-clicks"]');
+      const hudTime = root.querySelector<HTMLElement>('[data-el="hud-time"]');
+      const hudCps = root.querySelector<HTMLElement>('[data-el="hud-cps"]');
+      const timeBar = root.querySelector<HTMLElement>('[data-el="time-bar"]');
+      const sparkBars = root.querySelector<HTMLElement>('[data-el="spark-bars"]');
+      const sparkPeak = root.querySelector<HTMLElement>('[data-el="spark-peak"]');
+      const btnRetry = root.querySelector<HTMLButtonElement>('[data-el="btn-retry"]');
+      const btnPassport = root.querySelector<HTMLButtonElement>('[data-el="btn-passport"]');
+      const btnCopyScorecard = root.querySelector<HTMLButtonElement>('[data-el="btn-copy-scorecard"]');
+      const btnChallenge = root.querySelector<HTMLButtonElement>('[data-el="btn-challenge"]');
+      const toast = root.querySelector<HTMLElement>('[data-el="toast"]');
+      const durPills = root.querySelectorAll<HTMLButtonElement>('.rg-dur-pill');
+
+      const postPanel = root.querySelector<HTMLElement>('[data-el="cps-post-panel"]');
+      const diagCopy = root.querySelector<HTMLElement>('[data-el="cps-diag-copy"]');
+      const diagLink = root.querySelector<HTMLAnchorElement>('[data-el="cps-diag-link"]');
+      const nextRadar = root.querySelector<HTMLAnchorElement>('[data-el="cps-next-radar"]');
+      const radarPill = root.querySelector<HTMLElement>('[data-el="cps-radar-pill"]');
+      const radarPrompt = root.querySelector<HTMLElement>('[data-el="cps-radar-prompt"]');
+
+      const duelBanner = root.querySelector<HTMLElement>('[data-el="duel-banner"]');
+      const duelText = root.querySelector<HTMLElement>('[data-el="duel-text"]');
+      const duelVerdict = root.querySelector<HTMLElement>('[data-el="duel-verdict"]');
+
+      if (!pad || !padBig || !padSub || !sparkBars) return;
+
+      let state: 'idle' | 'running' | 'done' = 'idle';
+      let clicks = 0;
+      let startedAt = 0;
+      let cooldownUntil = 0;
+      let rafId: number | null = null;
+      let buckets: number[] = [];
+      let lastFinalCps = 0;
+      let lastClicks = 0;
+      let lastPeak = 0;
+      let sessionCompleted = false;
+
+      function syncPassportCta() {
+        if (!btnPassport) return;
+        const cal = countCalibratedAxes();
+        const promoted = sessionCompleted || cal >= 1;
+        if (promoted) {
+          btnPassport.textContent = `${t.exportPassport} (${cal}/6)`;
+          btnPassport.className =
+            'flex-1 min-w-[155px] cursor-pointer rounded-xl bg-[#00E5A0] px-4 py-2.5 text-xs sm:text-sm font-extrabold text-[#0B0F17] shadow-[0_0_24px_rgba(0,229,160,0.2)] transition hover:brightness-110';
+        } else {
+          btnPassport.textContent = `${t.previewPassport || 'Preview Passport'} (0/6)`;
+          btnPassport.className =
+            'flex-1 min-w-[155px] cursor-pointer rounded-xl border border-[#1F2937] bg-[#0B0F17] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#94A3B8] transition hover:border-[#38BDF8]/50 hover:text-[#F3F4F6]';
+        }
+      }
+      syncPassportCta();
+      window.addEventListener('rg:passport-updated', syncPassportCta);
+
+      // Check ?challenge=cps:9.8 OR ?challenge=Name:9.8:cps
+      let duel: { name: string; cps: number } | null = null;
+      try {
+        const raw = new URLSearchParams(window.location.search).get('challenge');
+        if (raw) {
+          const parts = raw.split(':');
+          let rawName = 'Friend';
+          let parsed = NaN;
+          let validMode = false;
+          if (parts[0] === 'cps' && parts.length >= 2) {
+            parsed = Number(parts[1]);
+            validMode = true;
+          } else {
+            rawName = parts[0] || 'Friend';
+            parsed = Number(parts[1]);
+            validMode = !parts[2] || parts[2] === 'cps';
+          }
+          if (validMode && Number.isFinite(parsed) && parsed > 0 && parsed <= 40) {
+            duel = {
+              name: rawName.replace(/[^a-zA-Z0-9 _-]/g, '').slice(0, 18) || 'Friend',
+              cps: Number(parsed.toFixed(1)),
+            };
+            if (duelBanner && duelText) {
+              duelText.textContent = `${duel.name} ${(t.duelBeat || '').replace('{cps}', String(duel.cps))}`;
+              duelBanner.classList.remove('hidden');
+            }
+          }
+        }
+      } catch {
+        // ignore
+      }
+
+      function showToast(msg: string) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        window.setTimeout(() => toast.classList.add('hidden'), 2600);
+      }
+
+      function renderSparkline() {
+        const displayBuckets =
+          buckets.length <= 20
+            ? buckets
+            : Array.from({ length: 20 }, (_, i) => {
+                const chunk = Math.ceil(buckets.length / 20);
+                const slice = buckets.slice(i * chunk, (i + 1) * chunk);
+                return slice.length ? slice.reduce((a, b) => a + b, 0) / slice.length : 0;
+              });
+
+        const peak = Math.max(1, ...displayBuckets);
+        if (sparkPeak) {
+          const rawPeak = Math.max(0, ...buckets);
+          sparkPeak.textContent = `PEAK: ${rawPeak} CPS`;
+        }
+        sparkBars!.innerHTML = displayBuckets
+          .map((val, idx) => {
+            const pct = val === 0 ? 6 : Math.max(12, Math.round((val / peak) * 100));
+            const color = val >= 10 ? 'var(--mf-accent)' : val >= 6 ? 'var(--mf-cyan)' : 'var(--mf-muted)';
+            return `<div class="flex-1 flex flex-col items-center justify-end h-full gap-0.5" title="Sec ${idx + 1}: ${val.toFixed(0)}">
+              <div style="height:${pct}%;background:${color};" class="w-full rounded-t-sm transition-all duration-75"></div>
+            </div>`;
+          })
+          .join('');
+      }
+
+      function resetTest(nextDur?: number) {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        if (typeof nextDur === 'number') {
+          duration = nextDur;
+          durPills.forEach((btn) => {
+            const active = Number(btn.dataset.duration) === duration;
+            btn.className = active
+              ? 'rg-dur-pill cursor-pointer rounded-lg border px-2.5 py-1 font-mono text-xs font-bold transition border-[#00E5A0] bg-[#00E5A0]/15 text-[#00E5A0]'
+              : 'rg-dur-pill cursor-pointer rounded-lg border px-2.5 py-1 font-mono text-xs font-bold transition border-[#1F2937] bg-[#0B0F17] text-[#94A3B8] hover:border-[#38BDF8]/50 hover:text-[#F3F4F6]';
+          });
+        }
+        state = 'idle';
+        clicks = 0;
+        buckets = new Array(Math.max(1, duration)).fill(0);
+        pad!.dataset.state = 'idle';
+        padBadge?.classList.add('hidden');
+        padBig!.textContent = t.padIdle;
+        padBig!.className = 'font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-[#F3F4F6]';
+        padSub!.textContent = t.padSub;
+        if (hudClicks) hudClicks.textContent = '0';
+        if (hudTime) hudTime.textContent = `${duration.toFixed(1)}s`;
+        if (hudCps) hudCps.textContent = '0.00';
+        if (timeBar) timeBar.style.transform = 'scaleX(1)';
+        postPanel?.classList.add('hidden');
+        renderSparkline();
+      }
+
+      function renderPostPanel(finalCps: number) {
+        if (diagCopy && diagLink) {
+          if (finalCps < 9) {
+            diagCopy.textContent =
+              'Mechanical switch debounce caps burst cadence — 8kHz LIGHTFORCE optical switches cut click lag.';
+            diagLink.href = '/api/go?p=logitech-gpro-superlight&from=cps:post_diag';
+            diagLink.textContent = 'Logitech G Pro X Superlight 2 →';
+          } else {
+            diagCopy.textContent =
+              '9+ CPS jitter/butterfly speed! Lock micro-stability during rapid taps with a zero-slip Poron base.';
+            diagLink.href = '/api/go?p=artisan-mousepad&from=cps:post_diag';
+            diagLink.textContent = 'Artisan Zero Mousepad →';
+          }
+        }
+        const cal = countCalibratedAxes();
+        if (radarPill) radarPill.textContent = `${cal}/6 calibrated`;
+        if (radarPrompt) {
+          radarPrompt.textContent = (t.radarNext || 'Radar {cal}/6 calibrated — Run Hearing Age Test next →').replace('{cal}', String(cal));
+        }
+        if (nextRadar) {
+          nextRadar.href = `${prefix}/hearing-age/`;
+        }
+        postPanel?.classList.remove('hidden');
+      }
+
+      function finishTest() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        state = 'done';
+        sessionCompleted = true;
+        cooldownUntil = performance.now() + 550; // prevent accidental instant restart from rapid spam
+        pad!.dataset.state = 'done';
+        const finalCps = Number((clicks / duration).toFixed(2));
+        lastFinalCps = finalCps;
+        lastClicks = clicks;
+        lastPeak = Math.max(0, ...buckets);
+        const ev = evalCps(finalCps);
+        const topPct = Math.max(1, 100 - ev.percentile);
+
+        if (hudTime) hudTime.textContent = '0.0s';
+        if (hudCps) hudCps.textContent = finalCps.toFixed(2);
+        if (timeBar) timeBar.style.transform = 'scaleX(0)';
+        renderSparkline();
+
+        if (padBadge) {
+          padBadge.textContent = `RANK ${ev.rank} · ${ev.label.toUpperCase()} · ${t.topPrefix} ${topPct}%`;
+          padBadge.classList.remove('hidden');
+        }
+        padBig!.textContent = `${finalCps.toFixed(2)} CPS`;
+        padBig!.className = 'font-mono text-4xl sm:text-6xl font-extrabold tracking-tight text-[#00E5A0]';
+        padSub!.textContent = ev.cohortCompare;
+
+        if (duel && duelVerdict) {
+          const diff = Number((finalCps - duel.cps).toFixed(1));
+          duelVerdict.classList.remove('hidden');
+          if (diff >= 0) {
+            duelVerdict.textContent = (t.duelWin || 'YOU WIN (+{diff} CPS)').replace('{diff}', String(diff));
+            duelVerdict.className = 'rounded-md bg-[#00E5A0]/20 px-2.5 py-0.5 font-mono text-xs font-bold text-[#00E5A0]';
+          } else {
+            duelVerdict.textContent = (t.duelLose || 'THEY WIN ({diff} CPS)').replace('{diff}', String(diff));
+            duelVerdict.className = 'rounded-md bg-[#FF3B5C]/20 px-2.5 py-0.5 font-mono text-xs font-bold text-[#FF3B5C]';
+          }
+        }
+
+        savePassportMetric('cps', finalCps, false);
+        syncPassportCta();
+        renderPostPanel(finalCps);
+        emitTrack('test_complete', { test: 'cps', score: finalCps, duration });
+        (window as unknown as { posthog?: { capture: (e: string, p: Record<string, unknown>) => void } }).posthog?.capture(
+          'tool_complete',
+          { tool: 'cps', cps: finalCps, clicks, duration, rank: ev.rank }
+        );
+      }
+
+      function tick() {
+        if (state !== 'running') return;
+        const elapsed = (performance.now() - startedAt) / 1000;
+        const remain = Math.max(0, duration - elapsed);
+        if (hudTime) hudTime.textContent = `${remain.toFixed(1)}s`;
+        if (timeBar) timeBar.style.transform = `scaleX(${Math.max(0, remain / duration)})`;
+        if (hudCps && elapsed > 0.05) {
+          hudCps.textContent = (clicks / Math.min(elapsed, duration)).toFixed(2);
+        }
+        if (remain <= 0) {
+          finishTest();
+          return;
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function spawnRipple(e: PointerEvent) {
+        if (!rippleLayer) return;
+        const rect = pad!.getBoundingClientRect();
+        const x = e.clientX ? e.clientX - rect.left : rect.width / 2;
+        const y = e.clientY ? e.clientY - rect.top : rect.height / 2;
+        const dot = document.createElement('span');
+        dot.className = 'rg-cps-ripple';
+        dot.style.left = `${x}px`;
+        dot.style.top = `${y}px`;
+        rippleLayer.appendChild(dot);
+        window.setTimeout(() => dot.remove(), 400);
+      }
+
+      pad.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        e.preventDefault();
+
+        if (state === 'done') {
+          if (performance.now() < cooldownUntil) return;
+          resetTest();
+        }
+
+        if (state === 'idle') {
+          state = 'running';
+          startedAt = performance.now();
+          pad.dataset.state = 'running';
+          padBig.textContent = t.padLive;
+          padBig.className = 'font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#00E5A0]';
+          padSub.textContent = `${duration}s BURST`;
+          rafId = requestAnimationFrame(tick);
+        }
+
+        if (state === 'running') {
+          clicks += 1;
+          const secIdx = Math.min(duration - 1, Math.floor((performance.now() - startedAt) / 1000));
+          buckets[secIdx] = (buckets[secIdx] || 0) + 1;
+          if (hudClicks) hudClicks.textContent = String(clicks);
+          spawnRipple(e);
+          renderSparkline();
+        }
+      });
+
+      durPills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sec = Number(btn.dataset.duration || 5);
+          resetTest(sec);
+        });
+      });
+
+      btnRetry?.addEventListener('click', () => resetTest());
+
+      btnPassport?.addEventListener('click', () => {
+        window.dispatchEvent(new CustomEvent('rg:open-passport', { detail: { source: 'cps' } }));
+      });
+
+      btnCopyScorecard?.addEventListener('click', async () => {
+        const passport = readPassport();
+        const score = lastFinalCps || passport.cps || 7.4;
+        const ev = evalCps(score);
+        const topPct = Math.max(1, 100 - ev.percentile);
+        const totalClicks = lastClicks || Math.round(score * duration);
+        const peakBurst = lastPeak || Math.ceil(score);
+        const duelUrl = `https://reflexgauge.com${prefix}/cps-test/?challenge=cps:${score.toFixed(1)}`;
+        const text =
+          `⚡ ReflexGauge CPS Test (${duration}s): ${score.toFixed(2)} CPS (Rank ${ev.rank} · Top ${topPct}%)\n` +
+          `🖱️ Total Clicks: ${totalClicks} · Peak Burst: ${peakBurst} CPS\n` +
+          `🏆 ${ev.label}\n` +
+          `⚔ Beat my speed: ${duelUrl}`;
+
+        emitTrack('challenge_copy', { test: 'cps' });
+        const origLabel = btnCopyScorecard.textContent || t.copyScorecard || '📋 Copy Scorecard';
+        const copied = await safeCopyText(text);
+        if (copied) {
+          btnCopyScorecard.textContent = t.copiedShort || '✓ Copied!';
+          showToast('CPS scorecard copied! Paste on Discord or Reddit.');
+          window.setTimeout(() => {
+            btnCopyScorecard.textContent = origLabel;
+          }, 2000);
+        } else {
+          showToast(duelUrl);
+        }
+      });
+
+      btnChallenge?.addEventListener('click', async () => {
+        const passport = readPassport();
+        const score = lastFinalCps || passport.cps || 7.4;
+        const url = new URL(`https://reflexgauge.com${prefix}/cps-test/`);
+        url.searchParams.set('challenge', `cps:${score.toFixed(1)}`);
+        emitTrack('challenge_copy', { test: 'cps' });
+        const copied = await safeCopyText(url.toString());
+        if (copied) {
+          showToast(t.copiedChallenge);
+        } else {
+          showToast(url.toString());
+        }
+      });
+
+      resetTest(duration);
+    });
+  }
+
+  async function safeCopyText(text: string): Promise<boolean> {
+    const value = String(text ?? '');
+    if (!value) return false;
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(value);
+        return true;
+      }
+    } catch {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = value;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      ta.style.pointerEvents = 'none';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, value.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return Boolean(ok);
+    } catch {
+      return false;
+    }
+  }
+
+  initCpsArenas();
+  document.addEventListener('astro:page-load', initCpsArenas);
+</script>

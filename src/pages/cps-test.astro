@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CpsArena from '../components/CpsArena.astro';
+import AdSlot from '../components/AdSlot.astro';
+import ContextualGearStrip from '../components/ContextualGearStrip.astro';
+import { SITE } from '../config/site';
+
+const faqs = [
+  {
+    q: 'What is a good CPS (Clicks Per Second) score?',
+    a: 'Most desktop users average 5.5 to 7.0 CPS using standard single-finger clicking. Hitting 8–9 CPS puts you comfortably above average, 10–14 CPS is typical for trained jitter clickers, and 15–22+ CPS is reached via butterfly or drag clicking on low-debounce gaming mice.',
+  },
+  {
+    q: 'Which CPS timer mode is the standard benchmark?',
+    a: 'The 5-second CPS test is the worldwide community standard because it balances raw burst speed against forearm stamina. Use the 1-second test for absolute peak burst velocity, and 10s, 30s, or 60s tests to measure PvP endurance without cramping.',
+  },
+  {
+    q: 'Why does my mouse cap out around 10–12 CPS when butterfly clicking?',
+    a: 'Many office mice and optical gaming switches enforce firmware debounce timers (4–12 ms) that intentionally filter rapid micro-bounces to stop accidental double clicks. Competitive Minecraft PvP players often use mice with configurable debounce delay or mechanical micro-switches.',
+  },
+  {
+    q: 'Is jitter clicking safe for your wrist and forearm?',
+    a: 'Jitter clicking relies on rapid isometric tension in your forearm flexors. Limit intense jitter bursts to short 5–10 second sets, keep your wrist neutral rather than bent upward, and stop immediately if you feel tendon tightness or fatigue.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'ReflexGauge CPS Test (Clicks Per Second)',
+    url: `${SITE.url}/cps-test/`,
+    image: `${SITE.url}/og/og-cps.png`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (Browser-Based)',
+    description:
+      'Measure clicks per second across 1s, 5s, 10s, 30s, and 60s intervals with real-time cadence graph, rank tiers, and Skill Passport integration.',
+    offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'CPS Test', item: `${SITE.url}/cps-test/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const nextSteps = [
+  { href: '/reaction-time/', label: 'Visual Reflex', title: 'Reaction Time Test', desc: 'Pair high CPS with sub-200 ms visual reaction latency.' },
+  { href: '/aim-trainer/', label: 'Mouse Control', title: '30-Target Aim Trainer', desc: 'Test clicking precision while snapping rapidly between targets.' },
+  { href: '/daily/', label: 'Daily Seed', title: 'Daily Reflex Gauntlet', desc: 'Compete in today’s 3-stage Reaction + CPS + Aim gauntlet.' },
+];
+---
+
+<BaseLayout
+  title="CPS Test: Clicks Per Second Benchmark (1s-60s) | ReflexGauge"
+  description="Measure your clicks per second (CPS) across 1s, 5s, 10s, 30s, and 60s modes. Live cadence graph, regular vs. jitter vs. butterfly tiers, and instant Rank S+–C scoring."
+  ogImage={`${SITE.url}/og/og-cps.png`}
+  lang="en"
+  multilingualPath="/cps-test/"
+  jsonLd={jsonLd}
+  nextSteps={nextSteps}
+>
+  <section data-mf-track="hero" class="mx-auto max-w-5xl px-4 pt-4 pb-2 sm:px-6">
+    <div class="mf-embed-hide flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="rg-badge hidden sm:inline-flex">02 · CLICK CADENCE</span>
+        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight" style="color:var(--mf-ink)">
+          Clicks Per Second (CPS) Test
+        </h1>
+      </div>
+      <span class="font-mono text-[11px] hidden sm:inline" style="color:var(--mf-muted)">
+        1s · 5s · 10s · 30s · 60s · Live Cadence Telemetry
+      </span>
+    </div>
+
+    <div data-mf-track="tool-workbench">
+      <CpsArena lang="en" defaultDuration={5} />
+    </div>
+  </section>
+
+  <AdSlot slot="below-tool" />
+
+  <div class="mx-auto max-w-5xl px-4 py-6 sm:px-6 space-y-8 mf-embed-hide">
+    <section data-mf-track="benchmarks" class="mf-card p-6 space-y-4">
+      <div class="space-y-1">
+        <span class="font-mono text-[11px] font-bold uppercase tracking-widest" style="color:var(--mf-cyan)">
+          CLICKING TECHNIQUE TIERS
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold" style="color:var(--mf-ink)">
+          CPS Benchmarks: Regular vs. Jitter vs. Butterfly vs. Drag Clicking
+        </h2>
+        <p class="text-sm leading-relaxed" style="color:var(--mf-muted)">
+          Clicks Per Second (CPS) quantifies how many distinct button actuations you register divided by elapsed seconds. While normal productivity barely crosses 2–3 CPS, competitive PvP games (such as Minecraft BedWars, RTS micro-management, and rhythm clickers) reward crisp burst cadence and stable click rhythm without sacrificing crosshair aim.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-lg border" style="border-color:var(--mf-border)">
+        <table class="rg-table">
+          <thead>
+            <tr>
+              <th>Clicking Technique</th>
+              <th>Typical 5s Pace</th>
+              <th>ms / Click Interval</th>
+              <th>Percentile (2026)</th>
+              <th>Aim Stability &amp; Mechanics</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">Regular Single-Finger</td>
+              <td class="font-mono">6.5 CPS</td>
+              <td class="font-mono">154 ms/click</td>
+              <td class="font-mono">50% Median</td>
+              <td style="color:var(--mf-muted)">Highest aim accuracy; minimal wrist tension for long sessions</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Fast Single-Finger</td>
+              <td class="font-mono">8.5 CPS</td>
+              <td class="font-mono">118 ms/click</td>
+              <td class="font-mono">Top 25% (A)</td>
+              <td style="color:var(--mf-muted)">Crisp fingertip tap at front paddle edge without forearm tremor</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Jitter Clicking</td>
+              <td class="font-mono font-bold" style="color:var(--mf-cyan)">12.0 CPS</td>
+              <td class="font-mono">83 ms/click</td>
+              <td class="font-mono">Top 8% (S)</td>
+              <td style="color:var(--mf-muted)">Controlled forearm micro-vibration; needs practice to hold aim</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Butterfly Clicking</td>
+              <td class="font-mono font-bold" style="color:var(--mf-accent)">16.0 CPS</td>
+              <td class="font-mono">62 ms/click</td>
+              <td class="font-mono">Top 2% (S+)</td>
+              <td style="color:var(--mf-muted)">Alternating index &amp; middle finger on 18 mm+ wide mouse button</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Drag Clicking</td>
+              <td class="font-mono font-bold" style="color:var(--mf-amber)">20.0+ CPS</td>
+              <td class="font-mono">&le; 50 ms/click</td>
+              <td class="font-mono">Top 0.5%</td>
+              <td style="color:var(--mf-muted)">Friction stick-slip across matte grip tape; primarily for bridging</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 text-xs leading-relaxed" style="color:var(--mf-muted)">
+        <div class="p-4 rounded-xl border space-y-1.5" style="background:var(--mf-bg);border-color:var(--mf-border)">
+          <h3 class="text-sm font-bold" style="color:var(--mf-ink)">Why Mouse Switch Debounce Matters</h3>
+          <p>
+            Every mechanical micro-switch physically bounces for a few milliseconds after contact. Gaming mice run a firmware debounce filter to suppress unintended double clicks. A 10 ms debounce ceiling mathematically caps single-switch registrations, whereas ultra-crisp optical switches or tunable 4 ms debounce software let high-speed alternating clicks register cleanly without missed presses.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl border space-y-1.5" style="background:var(--mf-bg);border-color:var(--mf-border)">
+          <h3 class="text-sm font-bold" style="color:var(--mf-ink)">Endurance Drop-Off (5s vs. 60s)</h3>
+          <p>
+            Watch your live CPS telemetry curve during 10-second and 60-second runs. Most players spike during the first 1.8 seconds and then decay by 20% to 30% as fast-twitch finger muscles accumulate fatigue. Anchoring the heel of your palm lightly on the mousepad and relaxing your shoulder lets you sustain a higher average rate across longer intervals.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4-Point Click Hardware & Polling Checklist -->
+      <div class="rounded-xl border p-4 space-y-2" style="background:var(--mf-bg);border-color:var(--mf-border)">
+        <h3 class="text-sm font-bold" style="color:var(--mf-ink)">
+          4-Point Click Hardware &amp; Polling Checklist
+        </h3>
+        <ul class="space-y-1.5 text-xs sm:text-sm list-disc pl-5" style="color:var(--mf-muted)">
+          <li><strong style="color:var(--mf-ink)">Set 1000 Hz+ USB Polling:</strong> Office mice at 125 Hz poll every 8 ms and bunch rapid bursts; lock 1000 Hz (1 ms intervals) for clean cadence graphs.</li>
+          <li><strong style="color:var(--mf-ink)">Check Button Geometry:</strong> Click near the front 10 mm edge of the left trigger paddle to reduce mechanical actuation force by roughly 15%.</li>
+          <li><strong style="color:var(--mf-ink)">Match Debounce to Style:</strong> Use crisp optical switches for reliable 0-double-click esports integrity, or tunable 4 ms debounce for high-burst Minecraft PvP.</li>
+          <li><strong style="color:var(--mf-ink)">Respect Tendon Recovery:</strong> Limit maximal jitter or butterfly bursts to 10 minutes per day with 60-second forearm rests to prevent extensor fatigue.</li>
+        </ul>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono">
+        <a href="/score/10-cps/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">10 CPS Breakdown →</a>
+        <a href="/score/12-cps/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-ink)">12 CPS Breakdown →</a>
+        <a href="/compare/jitter-click-vs-butterfly-click/" class="px-3 py-1.5 rounded-lg border hover:border-[#38BDF8]" style="border-color:var(--mf-border-bright);color:var(--mf-cyan)">Jitter vs Butterfly →</a>
+        <a href="/benchmarks/cps-clicking-techniques-jitter-butterfly-drag/" class="px-3 py-1.5 rounded-lg border hover:border-[#00E5A0]" style="border-color:var(--mf-border-bright);color:var(--mf-accent)">CPS Techniques Guide →</a>
+      </div>
+    </section>
+
+    <ContextualGearStrip context="cps" lang="en" sourcePage="cps" />
+
+    <section data-mf-track="faq" class="mf-card p-6 space-y-4">
+      <h2 class="text-xl font-bold" style="color:var(--mf-ink)">CPS Test Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        {faqs.map((item) => (
+          <details class="rounded-xl border p-4" style="background:var(--mf-bg);border-color:var(--mf-border)">
+            <summary class="cursor-pointer font-semibold text-sm flex items-center justify-between gap-3" style="color:var(--mf-ink)">
+              <span>{item.q}</span>
+              <span class="font-mono text-xs" style="color:var(--mf-accent)">+</span>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm leading-relaxed" style="color:var(--mf-muted)">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

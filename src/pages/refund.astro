@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+const effectiveDate = 'December 1, 2026';
+const isPaidSite = SITE.monetization === 'paid' || SITE.monetization === 'hybrid';
+---
+<BaseLayout
+  title={isPaidSite ? `Refund & Cancellation Policy | ${SITE.name}` : `Affiliate Disclosure & Refund Policy | ${SITE.name}`}
+  description={
+    isPaidSite
+      ? `Clear 14-day refund and cancellation policy for one-time ${SITE.priceDisplay} purchases on ${SITE.name}.`
+      : `Editorial disclosure and third-party refund information for free tools and comparisons on ${SITE.name}.`
+  }
+>
+  <article class="mx-auto max-w-3xl px-4 py-14 sm:px-6 space-y-6 text-sm leading-relaxed text-slate-300">
+    <header class="border-b border-white/10 pb-6 space-y-2">
+      <p class="text-xs font-semibold uppercase tracking-wider text-[#00E5A0]">Customer Protection</p>
+      <h1 class="text-3xl font-bold text-white">
+        {isPaidSite ? '14-Day Refund & Cancellation Policy' : 'Editorial Disclosure & Refund Policy'}
+      </h1>
+      <p class="text-xs text-slate-400">Effective Date: {effectiveDate} · Applies to {SITE.name} ({SITE.domain})</p>
+    </header>
+
+    {isPaidSite ? (
+      <>
+        <section class="space-y-2.5">
+          <h2 class="text-lg font-bold text-white">1. 14-Day Satisfaction Guarantee</h2>
+          <p>
+            If a one-time {SITE.priceDisplay} purchase or export on {SITE.name} does not meet your expectations, you may request a full refund within <strong>14 calendar days</strong> of your purchase date.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="text-lg font-bold text-white">2. How to Request a Refund</h2>
+          <ol class="list-decimal pl-5 space-y-1.5">
+            <li>Email <a href={`mailto:${SITE.email}`} class="font-semibold text-[#00E5A0] underline hover:text-[#38F9B8]">{SITE.email}</a> with the subject line <em>"Refund Request"</em>.</li>
+            <li>Include your <strong>Order ID</strong> or the <strong>email address</strong> used at checkout.</li>
+            <li>Approved refunds are issued back to your original payment method within <strong>3–5 business days</strong>.</li>
+          </ol>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="text-lg font-bold text-white">3. Cancellation &amp; No Recurring Billing</h2>
+          <p>
+            Purchases on {SITE.name} are one-time payments with no recurring subscriptions or automatic renewals. Upon refund completion, the associated unlock code is deactivated; see our{' '}
+            <a href="/terms/" class="font-semibold text-[#00E5A0] underline hover:text-[#38F9B8]">Terms of Service</a> for full terms.
+          </p>
+        </section>
+      </>
+    ) : (
+      <>
+        <section class="space-y-2.5">
+          <h2 class="text-lg font-bold text-white">1. Free-to-Use Service (No Direct Billing)</h2>
+          <p>
+            {SITE.name} provides free browser tools, lookup tables, and comparison guides without charging users directly. Because there are no direct paid subscriptions or checkout charges on {SITE.domain}, no cancellation is required.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="text-lg font-bold text-white">2. Reader-Supported Affiliate &amp; Advertising Disclosure</h2>
+          <p>
+            To keep {SITE.name} free, pages may include display advertisements or affiliate partner links routed through <code>/api/go</code>. If you sign up or purchase from a third-party provider after clicking a partner link, we may receive a referral commission at zero additional cost to you.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="text-lg font-bold text-white">3. Third-Party Purchases &amp; Support</h2>
+          <p>
+            Refunds, cancellations, and billing inquiries for any third-party product or service linked from {SITE.name} are handled directly by that vendor under their published refund terms. For questions about our comparisons or corrections, email{' '}
+            <a href={`mailto:${SITE.email}`} class="font-semibold text-[#00E5A0] underline hover:text-[#38F9B8]">{SITE.email}</a> or review our{' '}
+            <a href="/terms/" class="font-semibold text-[#00E5A0] underline hover:text-[#38F9B8]">Terms of Service</a>.
+          </p>
+        </section>
+      </>
+    )}
+  </article>
+</BaseLayout>

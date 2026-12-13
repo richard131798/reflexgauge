@@ -1,0 +1,332 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReactionArena from '../../components/ReactionArena.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import ContextualGearStrip from '../../components/ContextualGearStrip.astro';
+import { SITE } from '../../config/site';
+import { LOCALES, NON_DEFAULT_LOCALES, type LocaleCode } from '../../data/locales';
+import { SCORE_PAGES, COMPARE_PAGES } from '../../data/scores';
+
+export function getStaticPaths() {
+  return NON_DEFAULT_LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as LocaleCode;
+const loc = LOCALES[lang] || LOCALES.en;
+const prefix = loc.prefix;
+
+const featuredScores = SCORE_PAGES.filter(
+  (s) => s.kind === 'reaction' && [160, 180, 200, 220, 250, 300].includes(s.value)
+);
+const featuredCompares = COMPARE_PAGES.slice(0, 4);
+
+const quickSuite = [
+  { href: `${prefix}/`, code: '01', title: loc.ui.reactionCardTitle, desc: loc.ui.reactionCardDesc, metric: '255 ms', accent: 'var(--mf-accent)' },
+  { href: `${prefix}/cps-test/`, code: '02', title: loc.ui.cpsCardTitle, desc: loc.ui.cpsCardDesc, metric: '1s–60s CPS', accent: 'var(--mf-cyan)' },
+  { href: `${prefix}/hearing-age/`, code: '03', title: loc.ui.hearingCardTitle, desc: loc.ui.hearingCardDesc, metric: '8–20 kHz', accent: 'var(--mf-violet)' },
+  { href: '/aim-trainer/', code: '04', title: loc.ui.aimCardTitle, desc: loc.ui.aimCardDesc, metric: '30 TARGETS', accent: 'var(--mf-rose)' },
+  { href: '/color-vision/', code: '05', title: loc.ui.colorCardTitle, desc: loc.ui.colorCardDesc, metric: 'HUE DELTA', accent: 'var(--mf-amber)' },
+  { href: '/number-memory/', code: '06', title: loc.ui.memoryCardTitle, desc: loc.ui.memoryCardDesc, metric: '7±2 SPAN', accent: 'var(--mf-teal)' },
+  { href: '/typing-speed/', code: '07', title: loc.ui.typingCardTitle, desc: loc.ui.typingCardDesc, metric: '30s WPM', accent: 'var(--mf-blue)' },
+  { href: `${prefix}/daily/`, code: 'DAILY', title: loc.ui.dailyCardTitle, desc: loc.ui.dailyCardDesc, metric: '3-STAGE', accent: 'var(--mf-amber)' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: loc.homeTitle,
+    inLanguage: loc.hreflang,
+    url: `${SITE.url}${prefix}/`,
+    image: `${SITE.url}/og-cover.png`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (Browser-Based)',
+    description: loc.homeDescription,
+    offers: { '@type': 'Offer', price: '0.00', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE.name, item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: loc.nativeName, item: `${SITE.url}${prefix}/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: loc.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={loc.homeTitle}
+  description={loc.homeDescription}
+  ogImage={`${SITE.url}/og-cover.png`}
+  lang={lang}
+  multilingualPath="/"
+  jsonLd={jsonLd}
+  hideNextSteps={true}
+>
+  <section data-mf-track="hero" class="mx-auto max-w-5xl px-4 pt-3.5 pb-2 sm:px-6">
+    <div class="mf-embed-hide flex flex-wrap items-center justify-between gap-2 mb-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="rg-badge hidden sm:inline-flex">{loc.ui.liveTestBadge}</span>
+        <h1 class="text-base sm:text-xl font-extrabold tracking-tight" style="color:var(--mf-ink)">
+          {loc.homeH1}
+        </h1>
+      </div>
+      <div class="hidden sm:flex items-center gap-3 text-[11px] font-mono" style="color:var(--mf-muted)">
+        <span>{loc.ui.privacyBadge}</span>
+        <a href={`${prefix}/daily/`} class="font-bold hover:underline" style="color:var(--mf-amber)">
+          ⚡ {loc.nav.daily} →
+        </a>
+      </div>
+    </div>
+
+    <div data-mf-track="tool-workbench">
+      <ReactionArena lang={lang} ui={loc.ui} />
+    </div>
+
+    <div
+      class="mf-embed-hide mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-lg border px-3 py-1.5 font-mono text-[11px]"
+      style="background:var(--mf-surface);border-color:var(--mf-border);color:var(--mf-muted)"
+    >
+      {lang === 'zh' ? (
+        <>
+          <span>计时精度：<code class="text-[#00E5A0]">performance.now()</code> (0.1 ms)</span>
+          <span aria-hidden="true">·</span>
+          <span>零服务器延迟</span>
+          <span aria-hidden="true">·</span>
+          <span>实时屏幕刷新率感知</span>
+        </>
+      ) : lang === 'ja' ? (
+        <>
+          <span>計測精度：<code class="text-[#00E5A0]">performance.now()</code> (0.1 ms)</span>
+          <span aria-hidden="true">·</span>
+          <span>サーバー通信ゼロ</span>
+          <span aria-hidden="true">·</span>
+          <span>画面リフレッシュレート自動検知</span>
+        </>
+      ) : lang === 'ko' ? (
+        <>
+          <span>타이머 정밀도: <code class="text-[#00E5A0]">performance.now()</code> (0.1 ms)</span>
+          <span aria-hidden="true">·</span>
+          <span>서버 지연 없음</span>
+          <span aria-hidden="true">·</span>
+          <span>주사율(Hz) 자동 감지</span>
+        </>
+      ) : lang === 'es' ? (
+        <>
+          <span>Precisión: <code class="text-[#00E5A0]">performance.now()</code> (0.1 ms)</span>
+          <span aria-hidden="true">·</span>
+          <span>Sin latencia de servidor</span>
+          <span aria-hidden="true">·</span>
+          <span>Detección de Hz en vivo</span>
+        </>
+      ) : lang === 'pt' ? (
+        <>
+          <span>Precisão: <code class="text-[#00E5A0]">performance.now()</code> (0.1 ms)</span>
+          <span aria-hidden="true">·</span>
+          <span>Zero latência de servidor</span>
+          <span aria-hidden="true">·</span>
+          <span>Detecção de Hz ao vivo</span>
+        </>
+      ) : lang === 'de' ? (
+        <>
+          <span>Präzision: <code class="text-[#00E5A0]">performance.now()</code> (0.1 ms)</span>
+          <span aria-hidden="true">·</span>
+          <span>Kein Server-Roundtrip</span>
+          <span aria-hidden="true">·</span>
+          <span>Live-Hz-Erkennung</span>
+        </>
+      ) : (
+        <>
+          <span>Précision : <code class="text-[#00E5A0]">performance.now()</code> (0.1 ms)</span>
+          <span aria-hidden="true">·</span>
+          <span>Zéro latence serveur</span>
+          <span aria-hidden="true">·</span>
+          <span>Détection Hz en direct</span>
+        </>
+      )}
+    </div>
+  </section>
+
+  <section data-mf-track="test-suite" class="mf-embed-hide mx-auto max-w-6xl px-4 pt-8 pb-4 sm:px-6 space-y-4">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <div class="font-mono text-[11px] font-bold uppercase tracking-widest" style="color:var(--mf-accent)">
+          REFLEXGAUGE · {loc.nativeName}
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5" style="color:var(--mf-ink)">
+          {loc.ui.allTestsHeading}
+        </h2>
+      </div>
+      <a href="/arena/" class="mf-btn-secondary px-3.5 py-2 text-xs font-mono">
+        {loc.ui.passportBtn} →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      {quickSuite.map((item) => (
+        <a href={item.href} class="mf-card mf-card-interactive p-4 flex flex-col justify-between gap-3 group">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-widest" style={`color:${item.accent}`}>
+                {item.code}
+              </span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded border" style="border-color:var(--mf-border-bright);color:var(--mf-muted);background:var(--mf-bg)">
+                {item.metric}
+              </span>
+            </div>
+            <h3 class="text-sm font-bold group-hover:text-[#00E5A0] transition-colors" style="color:var(--mf-ink)">
+              {item.title}
+            </h3>
+            <p class="text-xs leading-relaxed" style="color:var(--mf-muted)">
+              {item.desc}
+            </p>
+          </div>
+          <div class="font-mono text-[11px] font-bold flex items-center justify-between pt-2 border-t" style="border-color:var(--mf-border);color:var(--mf-accent)">
+            <span>{loc.ui.startBtn}</span>
+            <span aria-hidden="true">→</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <AdSlot slot="below-tool" />
+
+  <section data-mf-track="benchmarks" class="mf-embed-hide mx-auto max-w-6xl px-4 py-6 sm:px-6 space-y-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-5 mf-card p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-bold" style="color:var(--mf-ink)">{loc.ui.benchmarksHeading}</h2>
+          <a href="/benchmarks/" class="font-mono text-[11px] hover:underline" style="color:var(--mf-cyan)">All →</a>
+        </div>
+        <p class="text-xs leading-relaxed" style="color:var(--mf-muted)">{loc.homeLead}</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          {featuredScores.map((s) => (
+            <a href={`/score/${s.slug}/`} class="mf-card mf-card-interactive px-3 py-2 flex items-center justify-between" style="background:var(--mf-bg)">
+              <span class="font-mono text-sm font-bold" style="color:var(--mf-ink)">{s.value} ms</span>
+              <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded" style="background:var(--mf-accent-soft);color:var(--mf-accent)">{s.rank}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 mf-card p-5 space-y-3">
+        <h2 class="text-base font-bold" style="color:var(--mf-ink)">{loc.ui.compareHeading}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {featuredCompares.map((c) => (
+            <a href={`/compare/${c.slug}/`} class="mf-card mf-card-interactive p-3.5 flex flex-col justify-between gap-2" style="background:var(--mf-bg)">
+              <div class="font-mono text-[10px] uppercase" style="color:var(--mf-cyan)">{c.colA} vs {c.colB}</div>
+              <div class="text-xs sm:text-sm font-bold" style="color:var(--mf-ink)">{c.h1}</div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-mf-track="latency-reference" class="mf-embed-hide mx-auto max-w-6xl px-4 pb-2 sm:px-6">
+    <div class="mf-card p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="font-mono text-[10px] font-bold uppercase tracking-widest" style="color:var(--mf-accent)">
+            2026 TELEMETRY REFERENCE · {loc.nativeName}
+          </div>
+          <h2 class="text-lg sm:text-xl font-bold mt-0.5" style="color:var(--mf-ink)">
+            Global Human &amp; Hardware Latency Reference
+          </h2>
+        </div>
+        <a href="/compare/60hz-vs-144hz-vs-240hz-reaction-time/" class="font-mono text-xs font-semibold hover:underline" style="color:var(--mf-cyan)">
+          60 Hz vs 240 Hz Study →
+        </a>
+      </div>
+
+      <div class="overflow-x-auto rounded-lg border" style="border-color:var(--mf-border)">
+        <table class="rg-table">
+          <thead>
+            <tr>
+              <th>Cohort / Hardware Stack</th>
+              <th>Median Score</th>
+              <th>Scanout / Stack Delta</th>
+              <th>Population Context (2026)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">Esports Pro (LAN)</td>
+              <td class="font-mono font-bold" style="color:var(--mf-accent)">165 ms</td>
+              <td class="font-mono">4.17 ms (240 Hz)</td>
+              <td style="color:var(--mf-muted)">Top 1% competitive FPS players on 1000 Hz+ optical mice</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">F1 Lights Out</td>
+              <td class="font-mono font-bold" style="color:var(--mf-cyan)">180 ms</td>
+              <td class="font-mono">Dedicated LED + clutch</td>
+              <td style="color:var(--mf-muted)">Top 4% race-start visual launch benchmark (ages 20–35 years)</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Desktop Human Median</td>
+              <td class="font-mono">255 ms</td>
+              <td class="font-mono">16.67 ms (60 Hz)</td>
+              <td style="color:var(--mf-muted)">50% adult baseline across 60 Hz panels &amp; office mice</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">60 Hz vs 240 Hz Scanout Delta</td>
+              <td class="font-mono font-bold" style="color:var(--mf-amber)">-12.5 ms scanout</td>
+              <td class="font-mono">16.67 ms vs 4.17 ms</td>
+              <td style="color:var(--mf-muted)">High-refresh display + 0.1 mm switch trims 20–35 ms total lag</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Smartphone Touch Median</td>
+              <td class="font-mono">305 ms</td>
+              <td class="font-mono">+55 to +80 ms touch</td>
+              <td style="color:var(--mf-muted)">Touch digitizer scan + gesture buffer slows mobile scores by 20%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rounded-xl border p-4 space-y-2" style="background:var(--mf-bg);border-color:var(--mf-border)">
+        <h3 class="text-sm font-bold" style="color:var(--mf-ink)">
+          4-Point Browser Timing Calibration Checklist
+        </h3>
+        <ul class="space-y-1.5 text-xs sm:text-sm list-disc pl-5" style="color:var(--mf-muted)">
+          <li><strong style="color:var(--mf-ink)">Verify OS Refresh Rate:</strong> Confirm 144 Hz or 240 Hz is active in OS Display Settings instead of 60 Hz (16.67 ms per frame).</li>
+          <li><strong style="color:var(--mf-ink)">Use Wired or 2.4 GHz Input:</strong> Test on a 1000 Hz USB mouse (400–1600 dpi) or Spacebar; Bluetooth adds 12–24 ms packet jitter.</li>
+          <li><strong style="color:var(--mf-ink)">Eliminate Finger Hover Gap:</strong> Rest your index fingertip at 0 mm pre-travel on the button instead of dropping from 6 mm in mid-air.</li>
+          <li><strong style="color:var(--mf-ink)">Standardize 5-Minute Sessions:</strong> Measure after 7–8 hours of sleep and 500 ml hydration across 3 short runs for a clean baseline.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <ContextualGearStrip context="reaction" lang={lang} sourcePage={`lang_${lang}_home`} />
+  </div>
+
+  <section data-mf-track="faq" class="mf-embed-hide mx-auto max-w-6xl px-4 pt-2 pb-12 sm:px-6">
+    <div class="mf-card p-6 space-y-4">
+      <h2 class="text-xl font-bold" style="color:var(--mf-ink)">{loc.ui.faqHeading}</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        {loc.faqs.map((item) => (
+          <details class="rounded-xl border p-4" style="background:var(--mf-bg);border-color:var(--mf-border)" open>
+            <summary class="cursor-pointer font-semibold text-sm flex items-center justify-between gap-3" style="color:var(--mf-ink)">
+              <span>{item.q}</span>
+              <span class="font-mono text-xs" style="color:var(--mf-accent)">+</span>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm leading-relaxed" style="color:var(--mf-muted)">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

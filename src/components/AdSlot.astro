@@ -1,0 +1,34 @@
+---
+export interface Props {
+  slot?: 'below-tool' | 'in-feed' | 'post-result';
+  className?: string;
+}
+
+const { slot = 'below-tool', className = '' } = Astro.props;
+const minHeightPx = slot === 'post-result' ? '100px' : '90px';
+---
+
+<div
+  data-mf-ad-slot={slot}
+  data-rg-ad-height={minHeightPx}
+  aria-label="Advertisement"
+  class={`mf-ad-slot-shell mf-embed-hide no-print print:hidden mx-auto w-full max-w-4xl ${className}`}
+></div>
+
+<style>
+  .mf-ad-slot-shell:empty {
+    display: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mf-ad-slot-shell[data-mf-ad-slot='post-result']:not(:empty) {
+    min-height: 100px;
+  }
+
+  .mf-ad-slot-shell[data-mf-ad-slot='below-tool']:not(:empty),
+  .mf-ad-slot-shell[data-mf-ad-slot='in-feed']:not(:empty) {
+    min-height: 90px;
+  }
+</style>

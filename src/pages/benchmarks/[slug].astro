@@ -1,0 +1,302 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import ContextualGearStrip from '../../components/ContextualGearStrip.astro';
+import { SITE } from '../../config/site';
+import { PILLAR_GUIDES, type PillarGuide } from '../../data/guides';
+import { COMPARE_PAGES } from '../../data/scores';
+
+export function getStaticPaths() {
+  return PILLAR_GUIDES.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: PillarGuide;
+}
+
+const { guide } = Astro.props;
+const otherGuides = PILLAR_GUIDES.filter((g) => g.slug !== guide.slug);
+const relatedCompares = COMPARE_PAGES.filter((c) => guide.relatedCompareSlugs.includes(c.slug));
+const canonicalUrl = `${SITE.url}/benchmarks/${guide.slug}/`;
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ReflexGauge', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Benchmarks & Research', item: `${SITE.url}/benchmarks/` },
+    { '@type': 'ListItem', position: 3, name: guide.title, item: canonicalUrl },
+  ],
+};
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guide.title,
+  description: guide.metaDesc,
+  url: canonicalUrl,
+  datePublished: guide.updatedDate,
+  dateModified: guide.updatedDate,
+  author: { '@type': 'Organization', name: 'ReflexGauge Telemetry Lab', url: SITE.url },
+  publisher: {
+    '@type': 'Organization',
+    name: 'ReflexGauge',
+    url: SITE.url,
+    logo: { '@type': 'ImageObject', url: `${SITE.url}/brand-icon-512.png` },
+  },
+  image: `${SITE.url}/og-cover.png`,
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: guide.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title={guide.title}
+  description={guide.metaDesc}
+  jsonLd={[breadcrumbLd, articleLd, faqLd]}
+  hideNextSteps={true}
+>
+  <article class="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:py-10 text-[#F3F4F6]">
+    <!-- Breadcrumbs -->
+    <nav aria-label="Breadcrumb" class="mb-5 flex flex-wrap items-center gap-2 text-xs text-[#94A3B8]">
+      <a href="/" class="hover:text-[#00E5A0] transition-colors">Home</a>
+      <span>/</span>
+      <a href="/benchmarks/" class="hover:text-[#00E5A0] transition-colors">Benchmarks</a>
+      <span>/</span>
+      <span class="text-[#F3F4F6]">{guide.category}</span>
+    </nav>
+
+    <!-- Editorial Header -->
+    <header class="mf-card mb-8 p-6 sm:p-8 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4 text-xs font-mono">
+        <span class="rounded-lg border border-[#00E5A0]/40 bg-[#00E5A0]/10 px-2.5 py-1 text-[#00E5A0]">
+          {guide.category}
+        </span>
+        <span class="rounded-lg border border-[#1F2937] bg-[#0B0F17] px-2.5 py-1 text-[#38BDF8]">
+          {guide.readTime}
+        </span>
+        <span class="rounded-lg border border-[#1F2937] bg-[#0B0F17] px-2.5 py-1 text-[#94A3B8]">
+          Updated {guide.updatedDate}
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#F3F4F6] mb-4 leading-tight">
+        {guide.title.replace(/\s*\|\s*ReflexGauge$/i, '').trim()}
+      </h1>
+
+      <p class="text-base sm:text-lg leading-relaxed text-[#CBD5E1] mb-6">
+        {guide.lead}
+      </p>
+
+      <!-- Key Metrics Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+        {guide.keyMetrics.map((m) => (
+          <div class="rounded-xl bg-[#0B0F17] border border-[#1F2937] p-3.5">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-[#94A3B8] mb-1">
+              {m.label}
+            </div>
+            <div class="font-mono text-lg font-bold text-[#00E5A0]">
+              {m.value}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Source & Quick Action Row -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#1F2937]">
+        <div class="text-xs font-mono text-[#94A3B8]">
+          Source: <span class="text-[#F3F4F6]">{guide.source}</span>
+        </div>
+        <a
+          href={guide.ctaHref}
+          class="inline-flex items-center gap-2 rounded-xl bg-[#00E5A0] px-4 py-2 text-xs font-bold text-[#0B0F17] hover:brightness-110 transition"
+        >
+          <span>{guide.ctaLabel}</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Table of Contents -->
+    <nav aria-label="Guide sections" class="mb-8 rounded-2xl bg-[#131A26] border border-[#1F2937] p-5">
+      <div class="font-mono text-xs uppercase tracking-wider text-[#38BDF8] mb-3">
+        In This Research Guide
+      </div>
+      <ol class="grid sm:grid-cols-2 gap-2 text-sm text-[#CBD5E1]">
+        {guide.sections.map((sec) => (
+          <li>
+            <a href={`#${sec.id}`} class="hover:text-[#00E5A0] transition-colors">
+              {sec.heading}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <!-- Guide Body Sections -->
+    <div class="space-y-8">
+      {guide.sections.map((sec, idx) => (
+        <>
+          <section id={sec.id} class="mf-card p-6 sm:p-8 bg-[#131A26] border border-[#1F2937] rounded-2xl scroll-mt-20">
+            <h2 class="text-2xl font-bold text-[#F3F4F6] mb-4">
+              {sec.heading}
+            </h2>
+
+            <div class="space-y-4 text-sm sm:text-base leading-relaxed text-[#CBD5E1]">
+              {sec.paragraphs.map((p) => (
+                <p>{p}</p>
+              ))}
+            </div>
+
+            {sec.table && (
+              <div class="mt-6 overflow-x-auto rounded-xl border border-[#1F2937]">
+                <table class="w-full text-left text-sm border-collapse">
+                  <thead class="bg-[#0B0F17] text-xs uppercase tracking-wider font-mono text-[#94A3B8]">
+                    <tr>
+                      {sec.table.headers.map((h) => (
+                        <th class="px-4 py-3 border-b border-[#1F2937]">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#1F2937]">
+                    {sec.table.rows.map((row) => (
+                      <tr class="hover:bg-[#0B0F17]/60 text-[#CBD5E1]">
+                        {row.map((cell, ci) => (
+                          <td class={`px-4 py-3 ${ci === 0 ? 'font-medium text-[#F3F4F6]' : ci === 1 ? 'font-mono text-[#00E5A0]' : ''}`}>
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {sec.bullets && sec.bullets.length > 0 && (
+              <ul class="mt-5 space-y-2.5 text-sm sm:text-base text-[#CBD5E1] list-disc pl-5">
+                {sec.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            )}
+
+            {sec.callout && (
+              <div class="mt-6 rounded-xl border border-[#38BDF8]/40 bg-[#38BDF8]/10 p-4 text-sm text-[#F3F4F6] leading-relaxed">
+                <strong class="font-mono text-xs uppercase tracking-wider text-[#38BDF8] block mb-1">
+                  Lab Note
+                </strong>
+                {sec.callout}
+              </div>
+            )}
+          </section>
+
+          {idx === 1 && <AdSlot slot="in-feed" label="Sponsor" />}
+        </>
+      ))}
+    </div>
+
+    <!-- Interactive Test CTA Banner -->
+    <section class="my-8 rounded-2xl border border-[#00E5A0]/40 bg-gradient-to-r from-[#131A26] to-[#0B0F17] p-6 sm:p-7 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <div class="font-mono text-xs uppercase tracking-wider text-[#00E5A0] mb-1">
+          Verify Your Own Baseline
+        </div>
+        <h2 class="text-xl font-bold text-[#F3F4F6]">
+          Put This Telemetry Into Practice Live
+        </h2>
+        <p class="text-sm text-[#94A3B8] mt-1">
+          Zero login, local high-resolution browser timers, and instant percentile lookup.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href={guide.ctaHref}
+          class="inline-flex items-center gap-2 rounded-xl bg-[#00E5A0] px-5 py-2.5 text-sm font-bold text-[#0B0F17] hover:brightness-110 transition"
+        >
+          {guide.ctaLabel} &rarr;
+        </a>
+        <a
+          href="/embed/"
+          class="inline-flex items-center gap-2 rounded-xl border border-[#1F2937] bg-[#131A26] px-4 py-2.5 text-sm font-medium text-[#F3F4F6] hover:border-[#38BDF8] transition"
+        >
+          Embed Free Widget
+        </a>
+      </div>
+    </section>
+
+    <ContextualGearStrip context={guide.gearContext} lang="en" sourcePage={`guide_${guide.slug}`} />
+
+    <!-- Related Comparisons & Other Guides -->
+    <section class="my-8 grid gap-6 md:grid-cols-2">
+      <div class="mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+        <h2 class="text-lg font-bold text-[#F3F4F6] mb-3">
+          Related Cohort Comparisons
+        </h2>
+        <ul class="space-y-2.5">
+          {relatedCompares.map((c) => (
+            <li>
+              <a
+                href={`/compare/${c.slug}/`}
+                class="flex items-center justify-between gap-2 rounded-lg bg-[#0B0F17] border border-[#1F2937] px-3.5 py-2.5 text-sm text-[#CBD5E1] hover:border-[#00E5A0]/50 hover:text-[#00E5A0] transition"
+              >
+                <span>{c.h1}</span>
+                <span class="font-mono text-xs">&rarr;</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl">
+        <h2 class="text-lg font-bold text-[#F3F4F6] mb-3">
+          More ReflexGauge Research Guides
+        </h2>
+        <ul class="space-y-2.5">
+          {otherGuides.map((g) => (
+            <li>
+              <a
+                href={`/benchmarks/${g.slug}/`}
+                class="flex items-center justify-between gap-2 rounded-lg bg-[#0B0F17] border border-[#1F2937] px-3.5 py-2.5 text-sm text-[#CBD5E1] hover:border-[#38BDF8]/50 hover:text-[#38BDF8] transition"
+              >
+                <span>{g.title}</span>
+                <span class="font-mono text-xs shrink-0">{g.readTime}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="my-8 mf-card p-6 bg-[#131A26] border border-[#1F2937] rounded-2xl" data-mf-track="faq">
+      <h2 class="text-2xl font-bold text-[#F3F4F6] mb-4">
+        Frequently Asked Questions
+      </h2>
+      <div class="divide-y divide-[#1F2937]">
+        {guide.faqs.map((faq) => (
+          <details class="py-4" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between text-base font-semibold text-[#F3F4F6]">
+              <span>{faq.q}</span>
+              <span class="ml-3 font-mono text-[#00E5A0] text-sm">+</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#CBD5E1]">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>

@@ -1,0 +1,1231 @@
+---
+interface Props {
+  mode: 'aim' | 'color' | 'memory' | 'typing';
+  lang?: string;
+  ui?: Record<string, string>;
+}
+
+const { mode, lang = 'en', ui = {} } = Astro.props;
+
+const I18N: Record<string, Record<string, string>> = {
+  en: {
+    aimTitle: '30-TARGET AIM TRAINER',
+    aimStart: 'Click the Neon Target to Start',
+    aimRemaining: 'Remaining',
+    aimAvg: 'Avg ms / Target',
+    aimAcc: 'Accuracy',
+    colorTitle: 'COLOR VISION ODD-TILE TEST',
+    colorStart: 'Tap Start · Find the Odd Hue Tile',
+    colorLevel: 'Level',
+    colorTime: 'Time',
+    colorLives: 'Lives',
+    memTitle: 'NUMBER MEMORY FLASH',
+    memStart: 'Start 4-Digit Sequence',
+    memDigits: 'Digits',
+    memBest: 'Best Span',
+    memPrompt: 'Enter the exact number you saw:',
+    memSubmit: 'Submit',
+    memNext: 'Next Level →',
+    typeTitle: 'TYPING SPEED TELEMETRY',
+    typeWpm: 'Live WPM',
+    typeAcc: 'Accuracy',
+    typeTime: 'Time Left',
+    typePlaceholder: 'Click here and start typing to launch timer...',
+    retry: 'Retry',
+    exportPassport: '⬇ Export Skill Passport PNG',
+  },
+  es: {
+    aimTitle: 'ENTRENADOR DE PUNTERÍA · 30 OBJETIVOS',
+    aimStart: 'Haz clic en el objetivo neón para empezar',
+    aimRemaining: 'Restantes',
+    aimAvg: 'Promedio ms',
+    aimAcc: 'Precisión',
+    colorTitle: 'TEST DE VISIÓN DE COLOR',
+    colorStart: 'Pulsa Iniciar · Encuentra el tono distinto',
+    colorLevel: 'Nivel',
+    colorTime: 'Tiempo',
+    colorLives: 'Vidas',
+    memTitle: 'MEMORIA NUMÉRICA RÁPIDA',
+    memStart: 'Iniciar secuencia de 4 dígitos',
+    memDigits: 'Dígitos',
+    memBest: 'Mejor marca',
+    memPrompt: 'Escribe el número exacto que viste:',
+    memSubmit: 'Comprobar',
+    memNext: 'Siguiente nivel →',
+    typeTitle: 'TEST DE VELOCIDAD DE ESCRITURA',
+    typeWpm: 'PPM',
+    typeAcc: 'Precisión',
+    typeTime: 'Tiempo',
+    typePlaceholder: 'Empieza a escribir aquí para iniciar...',
+    retry: 'Reintentar',
+    exportPassport: '⬇ Exportar Pasaporte PNG',
+  },
+  pt: {
+    aimTitle: 'TREINO DE MIRA · 30 ALVOS',
+    aimStart: 'Clique no alvo neon para começar',
+    aimRemaining: 'Restantes',
+    aimAvg: 'Média ms',
+    aimAcc: 'Precisão',
+    colorTitle: 'TESTE DE VISÃO DE CORES',
+    colorStart: 'Iniciar · Encontre o bloco diferente',
+    colorLevel: 'Nível',
+    colorTime: 'Tempo',
+    colorLives: 'Vidas',
+    memTitle: 'MEMÓRIA NUMÉRICA',
+    memStart: 'Iniciar sequência de 4 dígitos',
+    memDigits: 'Dígitos',
+    memBest: 'Melhor',
+    memPrompt: 'Digite o número exato exibido:',
+    memSubmit: 'Enviar',
+    memNext: 'Próximo nível →',
+    typeTitle: 'TESTE DE DIGITAÇÃO',
+    typeWpm: 'PPM',
+    typeAcc: 'Precisão',
+    typeTime: 'Tempo',
+    typePlaceholder: 'Comece a digitar aqui para iniciar...',
+    retry: 'Repetir',
+    exportPassport: '⬇ Exportar Passaporte PNG',
+  },
+  ja: {
+    aimTitle: '30ターゲット エイムトレーナー',
+    aimStart: 'ネオンターゲットをクリックして開始',
+    aimRemaining: '残り',
+    aimAvg: '平均 ms',
+    aimAcc: '命中率',
+    colorTitle: '色彩感覚テスト · 異なる色を探せ',
+    colorStart: 'スタート · 微妙に違う色を選択',
+    colorLevel: 'レベル',
+    colorTime: '残り時間',
+    colorLives: 'ライフ',
+    memTitle: '数字フラッシュ記憶テスト',
+    memStart: '4桁からスタート',
+    memDigits: '桁数',
+    memBest: '最高記録',
+    memPrompt: '表示された数字を入力してください：',
+    memSubmit: '回答する',
+    memNext: '次のレベルへ →',
+    typeTitle: 'タイピング速度テスト',
+    typeWpm: 'WPM',
+    typeAcc: '正確率',
+    typeTime: '残り時間',
+    typePlaceholder: 'ここに入力すると計測が始まります...',
+    retry: 'もう一度',
+    exportPassport: '⬇ スキルパスポートPNG出力',
+  },
+  de: {
+    aimTitle: '30-ZIELE AIM-TRAINER',
+    aimStart: 'Klicke das Neon-Ziel zum Starten',
+    aimRemaining: 'Übrig',
+    aimAvg: 'Ø ms / Ziel',
+    aimAcc: 'Genauigkeit',
+    colorTitle: 'FARBSEHTEST · FALSCHE KACHEL',
+    colorStart: 'Starten · Finde den abweichenden Farbton',
+    colorLevel: 'Level',
+    colorTime: 'Zeit',
+    colorLives: 'Leben',
+    memTitle: 'ZAHLENGEDÄCHTNIS-TEST',
+    memStart: '4-stellige Sequenz starten',
+    memDigits: 'Stellen',
+    memBest: 'Bestwert',
+    memPrompt: 'Gib die angezeigte Zahl ein:',
+    memSubmit: 'Prüfen',
+    memNext: 'Nächstes Level →',
+    typeTitle: 'TIPPGESCHWINDIGKEIT-TEST',
+    typeWpm: 'WPM',
+    typeAcc: 'Genauigkeit',
+    typeTime: 'Restzeit',
+    typePlaceholder: 'Hier tippen, um den Timer zu starten...',
+    retry: 'Nochmal',
+    exportPassport: '⬇ Skill-Pass als PNG',
+  },
+  fr: {
+    aimTitle: 'ENTRAÎNEUR DE VISÉE · 30 CIBLES',
+    aimStart: 'Cliquez sur la cible néon pour démarrer',
+    aimRemaining: 'Restantes',
+    aimAvg: 'Moy. ms',
+    aimAcc: 'Précision',
+    colorTitle: 'TEST DE VISION DES COULEURS',
+    colorStart: 'Démarrer · Trouvez la nuance différente',
+    colorLevel: 'Niveau',
+    colorTime: 'Temps',
+    colorLives: 'Vies',
+    memTitle: 'MÉMOIRE DES CHIFFRES',
+    memStart: 'Démarrer (4 chiffres)',
+    memDigits: 'Chiffres',
+    memBest: 'Record',
+    memPrompt: 'Saisissez le nombre exact vu à l’écran :',
+    memSubmit: 'Valider',
+    memNext: 'Niveau suivant →',
+    typeTitle: 'TEST DE VITESSE DE FRAPPE',
+    typeWpm: 'MPM',
+    typeAcc: 'Précision',
+    typeTime: 'Temps',
+    typePlaceholder: 'Tapez ici pour lancer le chrono...',
+    retry: 'Recommencer',
+    exportPassport: '⬇ Exporter Passeport PNG',
+  },
+  ko: {
+    aimTitle: '30 타겟 에임 트레이너',
+    aimStart: '네온 타겟을 클릭해 시작하세요',
+    aimRemaining: '남은 타겟',
+    aimAvg: '평균 ms',
+    aimAcc: '명중률',
+    colorTitle: '절대 색감 테스트',
+    colorStart: '시작 · 다른 색 타일을 찾으세요',
+    colorLevel: '레벨',
+    colorTime: '남은 시간',
+    colorLives: '기회',
+    memTitle: '숫자 순간 기억력 테스트',
+    memStart: '4자리부터 시작',
+    memDigits: '자릿수',
+    memBest: '최고 기록',
+    memPrompt: '방금 본 숫자를 정확히 입력하세요:',
+    memSubmit: '제출',
+    memNext: '다음 단계 →',
+    typeTitle: '타이핑 속도 테스트',
+    typeWpm: 'WPM',
+    typeAcc: '정확도',
+    typeTime: '남은 시간',
+    typePlaceholder: '여기에 입력하면 즉시 시작됩니다...',
+    retry: '다시 하기',
+    exportPassport: '⬇ 스킬 패스포트 PNG 저장',
+  },
+  zh: {
+    aimTitle: '30目标 精准瞄准训练',
+    aimStart: '点击霓虹靶心开始计时',
+    aimRemaining: '剩余靶数',
+    aimAvg: '单靶均值 ms',
+    aimAcc: '命中率',
+    colorTitle: '色感找不同挑战',
+    colorStart: '开始挑战 · 找出色差方块',
+    colorLevel: '关卡',
+    colorTime: '剩余时间',
+    colorLives: '生命值',
+    memTitle: '瞬间数字记忆测试',
+    memStart: '从 4 位数字开始',
+    memDigits: '当前位数',
+    memBest: '最高纪录',
+    memPrompt: '请输入刚才闪现的完整数字：',
+    memSubmit: '提交验证',
+    memNext: '下一关 →',
+    typeTitle: '英文打字速度测试',
+    typeWpm: '实时 WPM',
+    typeAcc: '准确率',
+    typeTime: '剩余时间',
+    typePlaceholder: '点击此处并输入第一个字母自动开始计时...',
+    retry: '重新测试',
+    exportPassport: '⬇ 导出技能护照 PNG',
+  },
+};
+
+const t = { ...(I18N[lang] || I18N.en), ...ui };
+const uid = `rg-sec-${mode}-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<section
+  id={uid}
+  class="rg-sec-shell w-full max-w-full overflow-x-clip"
+  data-mf-track="tool-workbench"
+  data-lang={lang}
+  data-mode={mode}
+  data-t={JSON.stringify(t)}
+>
+  <div class="rounded-2xl border border-[#1F2937] bg-[#131A26] p-3 sm:p-4 shadow-[0_18px_50px_rgba(0,0,0,0.45)]">
+    {mode === 'aim' && (
+      <div data-arena="aim">
+        <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-[#94A3B8]">
+            ● {t.aimTitle}
+          </span>
+          <div class="flex items-center gap-3 font-mono text-xs">
+            <span class="text-[#94A3B8]">{t.aimRemaining}: <strong data-el="aim-rem" class="text-[#38BDF8]">30</strong></span>
+            <span class="text-[#94A3B8]">{t.aimAvg}: <strong data-el="aim-avg" class="text-[#00E5A0]">—</strong></span>
+            <span class="text-[#94A3B8]">{t.aimAcc}: <strong data-el="aim-acc" class="text-[#FACC15]">100%</strong></span>
+          </div>
+        </div>
+
+        <div
+          data-el="aim-board"
+          class="relative h-[300px] sm:h-[360px] w-full overflow-hidden rounded-xl border-2 border-[#1F2937] bg-[#0B0F17] select-none cursor-crosshair"
+          style="touch-action: manipulation;"
+        >
+          <div
+            data-el="aim-banner"
+            class="pointer-events-none absolute inset-x-4 top-4 text-center font-mono text-xs text-[#94A3B8]"
+          >
+            {t.aimStart}
+          </div>
+
+          <button
+            type="button"
+            name="aim_target_bull"
+            data-el="aim-target"
+            aria-label="Aim target"
+            class="absolute flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#00E5A0] bg-[#00E5A0]/20 shadow-[0_0_24px_rgba(0,229,160,0.45)] transition-transform active:scale-90 cursor-crosshair"
+            style="left: 50%; top: 50%;"
+          >
+            <span class="h-6 w-6 rounded-full border-2 border-[#00E5A0] bg-[#00E5A0]/60"></span>
+          </button>
+
+          <div
+            data-el="aim-result"
+            class="hidden absolute inset-0 flex flex-col items-center justify-center bg-[#0B0F17]/95 p-4 text-center"
+          >
+            <span data-el="aim-rank" class="mb-2 rounded-full border border-[#FACC15]/50 bg-[#FACC15]/15 px-3 py-0.5 font-mono text-xs font-extrabold text-[#FACC15]"></span>
+            <div data-el="aim-final-ms" class="font-mono text-5xl font-extrabold text-[#00E5A0]"></div>
+            <p data-el="aim-final-note" class="mt-1.5 max-w-md text-xs sm:text-sm text-[#94A3B8]"></p>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {mode === 'color' && (
+      <div data-arena="color">
+        <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-[#94A3B8]">
+            ● {t.colorTitle}
+          </span>
+          <div class="flex items-center gap-3 font-mono text-xs">
+            <span class="text-[#94A3B8]">{t.colorLevel}: <strong data-el="col-lvl" class="text-[#00E5A0]">0</strong></span>
+            <span class="text-[#94A3B8]">{t.colorTime}: <strong data-el="col-time" class="text-[#38BDF8]">60s</strong></span>
+            <span class="text-[#94A3B8]">{t.colorLives}: <strong data-el="col-lives" class="text-[#FF3B5C]">♥♥♥</strong></span>
+          </div>
+        </div>
+
+        <div class="relative flex min-h-[300px] sm:min-h-[340px] w-full flex-col items-center justify-center rounded-xl border-2 border-[#1F2937] bg-[#0B0F17] p-3">
+          <div data-el="col-start-wrap" class="flex flex-col items-center gap-3 text-center">
+            <p class="text-sm text-[#94A3B8]">{t.colorStart}</p>
+            <button
+              type="button"
+              name="start_color_vision_test"
+              data-el="btn-col-start"
+              class="cursor-pointer rounded-xl bg-[#00E5A0] px-6 py-3 text-sm font-extrabold text-[#0B0F17] shadow-[0_0_24px_rgba(0,229,160,0.25)] transition hover:brightness-110"
+            >
+              ▶ START
+            </button>
+          </div>
+
+          <div
+            data-el="col-grid"
+            class="hidden grid w-full max-w-[320px] aspect-square gap-1.5"
+          ></div>
+
+          <div data-el="col-result" class="hidden flex flex-col items-center gap-2 text-center">
+            <span data-el="col-rank" class="rounded-full border border-[#FACC15]/50 bg-[#FACC15]/15 px-3 py-0.5 font-mono text-xs font-extrabold text-[#FACC15]"></span>
+            <div data-el="col-final-lvl" class="font-mono text-5xl font-extrabold text-[#00E5A0]"></div>
+            <p data-el="col-final-note" class="max-w-md text-xs sm:text-sm text-[#94A3B8]"></p>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {mode === 'memory' && (
+      <div data-arena="memory">
+        <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-[#94A3B8]">
+            ● {t.memTitle}
+          </span>
+          <div class="flex items-center gap-3 font-mono text-xs">
+            <span class="text-[#94A3B8]">{t.memDigits}: <strong data-el="mem-digits" class="text-[#38BDF8]">4</strong></span>
+            <span class="text-[#94A3B8]">{t.memBest}: <strong data-el="mem-best" class="text-[#00E5A0]">—</strong></span>
+          </div>
+        </div>
+
+        <div class="flex min-h-[260px] sm:min-h-[300px] w-full flex-col items-center justify-center rounded-xl border-2 border-[#1F2937] bg-[#0B0F17] p-4 text-center">
+          <!-- Idle -->
+          <div data-el="mem-idle" class="flex flex-col items-center gap-3">
+            <div class="font-mono text-3xl sm:text-4xl font-extrabold tracking-[0.25em] text-[#38BDF8]">7 4 9 2</div>
+            <button
+              type="button"
+              name="start_number_memory"
+              data-el="btn-mem-start"
+              class="cursor-pointer rounded-xl bg-[#00E5A0] px-6 py-3 text-sm font-extrabold text-[#0B0F17] transition hover:brightness-110"
+            >
+              ▶ {t.memStart}
+            </button>
+          </div>
+
+          <!-- Flash -->
+          <div data-el="mem-flash" class="hidden w-full max-w-md flex flex-col items-center gap-4">
+            <div
+              data-el="mem-number"
+              class="font-mono text-3xl sm:text-5xl font-extrabold tracking-[0.18em] text-[#F3F4F6] break-all select-none"
+            ></div>
+            <div class="h-2 w-full overflow-hidden rounded-full bg-[#131A26] border border-[#1F2937]">
+              <div data-el="mem-bar" class="h-full bg-[#00E5A0] transition-none" style="width:100%;"></div>
+            </div>
+          </div>
+
+          <!-- Recall Form -->
+          <form data-el="mem-form" class="hidden w-full max-w-sm flex flex-col items-center gap-3">
+            <label for={`${uid}-mem-input`} class="text-xs sm:text-sm text-[#94A3B8]">{t.memPrompt}</label>
+            <input
+              id={`${uid}-mem-input`}
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              name="number_memory_answer"
+              data-el="mem-input"
+              class="w-full rounded-xl border border-[#38BDF8]/50 bg-[#131A26] px-4 py-3 text-center font-mono text-2xl font-bold tracking-[0.16em] text-[#F3F4F6] focus:border-[#00E5A0] focus:outline-none"
+            />
+            <button
+              type="submit"
+              name="submit_number_memory"
+              class="w-full cursor-pointer rounded-xl bg-[#38BDF8] px-5 py-2.5 text-sm font-extrabold text-[#0B0F17] transition hover:brightness-110"
+            >
+              {t.memSubmit}
+            </button>
+          </form>
+
+          <!-- Round Pass / Fail -->
+          <div data-el="mem-feedback" class="hidden flex flex-col items-center gap-2.5">
+            <span data-el="mem-fb-badge" class="rounded-full px-3 py-0.5 font-mono text-xs font-extrabold"></span>
+            <div data-el="mem-fb-title" class="font-mono text-2xl sm:text-3xl font-extrabold text-[#F3F4F6]"></div>
+            <p data-el="mem-fb-sub" class="text-xs sm:text-sm text-[#94A3B8] max-w-md"></p>
+            <button
+              type="button"
+              name="next_memory_level"
+              data-el="btn-mem-next"
+              class="hidden mt-1 cursor-pointer rounded-xl bg-[#00E5A0] px-6 py-2.5 text-sm font-extrabold text-[#0B0F17]"
+            >
+              {t.memNext}
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {mode === 'typing' && (
+      <div data-arena="typing">
+        <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-[#94A3B8]">
+            ● {t.typeTitle}
+          </span>
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              name="typing_dur_30s"
+              data-tdur="30"
+              class="rg-tdur-btn cursor-pointer rounded-md border border-[#00E5A0] bg-[#00E5A0]/15 px-2.5 py-0.5 font-mono text-xs font-bold text-[#00E5A0]"
+            >
+              30s
+            </button>
+            <button
+              type="button"
+              name="typing_dur_60s"
+              data-tdur="60"
+              class="rg-tdur-btn cursor-pointer rounded-md border border-[#1F2937] bg-[#0B0F17] px-2.5 py-0.5 font-mono text-xs font-bold text-[#94A3B8]"
+            >
+              60s
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-2.5 grid grid-cols-3 gap-2 rounded-xl border border-[#1F2937] bg-[#0B0F17] p-2.5 text-center">
+          <div>
+            <div class="font-mono text-[10px] uppercase text-[#94A3B8]">{t.typeWpm}</div>
+            <div data-el="type-wpm" class="font-mono text-xl sm:text-2xl font-extrabold text-[#00E5A0]">0</div>
+          </div>
+          <div class="border-x border-[#1F2937]">
+            <div class="font-mono text-[10px] uppercase text-[#94A3B8]">{t.typeAcc}</div>
+            <div data-el="type-acc" class="font-mono text-xl sm:text-2xl font-extrabold text-[#38BDF8]">100%</div>
+          </div>
+          <div>
+            <div class="font-mono text-[10px] uppercase text-[#94A3B8]">{t.typeTime}</div>
+            <div data-el="type-time" class="font-mono text-xl sm:text-2xl font-extrabold text-[#FACC15]">30s</div>
+          </div>
+        </div>
+
+        <div
+          data-el="type-stream"
+          class="mb-2.5 min-h-[120px] rounded-xl border border-[#1F2937] bg-[#0B0F17] p-3.5 font-mono text-base sm:text-lg leading-relaxed tracking-wide select-none break-words"
+        ></div>
+
+        <input
+          type="text"
+          name="typing_speed_input"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          data-el="type-input"
+          placeholder={t.typePlaceholder}
+          class="w-full rounded-xl border-2 border-[#38BDF8]/40 bg-[#0B0F17] px-3.5 py-3 font-mono text-sm sm:text-base text-[#F3F4F6] placeholder-[#64748B] focus:border-[#00E5A0] focus:outline-none"
+        />
+
+        <div
+          data-el="type-summary"
+          class="hidden mt-2.5 rounded-xl border border-[#00E5A0]/40 bg-[#00E5A0]/10 p-3 text-center"
+        >
+          <div data-el="type-rank" class="font-mono text-xs font-extrabold text-[#FACC15]"></div>
+          <div data-el="type-final" class="font-mono text-3xl font-extrabold text-[#00E5A0]"></div>
+          <p data-el="type-note" class="text-xs text-[#F3F4F6] mt-0.5"></p>
+        </div>
+      </div>
+    )}
+
+    <!-- Post-Completion Next-Test Radar Progress Bar -->
+    <div
+      data-el="sec-next-wrap"
+      class="hidden mt-3 rounded-xl border border-[#1F2937] bg-[#0B0F17] p-2.5 space-y-2"
+    >
+      <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+        <span class="text-[#94A3B8]">SKILL PASSPORT RADAR</span>
+        <span data-el="sec-radar-count" class="font-bold text-[#00E5A0]">1/6 calibrated</span>
+      </div>
+      <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#131A26] border border-[#1F2937]">
+        <div
+          data-el="sec-radar-bar"
+          class="h-full bg-gradient-to-r from-[#00E5A0] to-[#38BDF8] transition-all duration-300"
+          style="width: 17%;"
+        ></div>
+      </div>
+      <!-- Post-Result Hardware Diagnosis Bar (Aim & Typing precision buyers) -->
+      <div
+        data-el="sec-diag-wrap"
+        class="hidden rounded-xl border border-[#38BDF8]/30 bg-[#0B0F17] px-3 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2"
+      >
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="rounded bg-[#38BDF8]/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#38BDF8] shrink-0">GEAR TIP</span>
+          <span data-el="sec-diag-copy" class="text-[#CBD5E1]"></span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            data-el="sec-diag-link"
+            href="/api/go?p=logitech-gpro-superlight&from=aim:post_diag"
+            target="_blank"
+            rel="sponsored nofollow noopener"
+            class="font-mono text-xs font-bold text-[#00E5A0] hover:underline"
+          >
+            Check Gear →
+          </a>
+          <span class="font-mono text-[9px] text-[#64748B]">Sponsored · FTC</span>
+        </div>
+      </div>
+      <a
+        data-el="sec-next-link"
+        href="/daily/"
+        class="flex items-center justify-between gap-2 rounded-lg border border-[#00E5A0]/35 bg-[#131A26] px-3 py-2 text-xs font-semibold text-[#F3F4F6] transition hover:border-[#00E5A0]"
+      >
+        <span data-el="sec-next-label">Play Today’s Daily Reflex Gauntlet →</span>
+        <span class="font-mono text-[11px] font-bold text-[#00E5A0] shrink-0">NEXT →</span>
+      </a>
+    </div>
+
+    <!-- Universal Bottom Action Strip -->
+    <div class="mt-3 flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        name={`retry_${mode}_test`}
+        data-el="btn-retry"
+        class="cursor-pointer rounded-xl border border-[#1F2937] bg-[#0B0F17] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#F3F4F6] transition hover:border-[#94A3B8]"
+      >
+        ↻ {t.retry}
+      </button>
+      <button
+        type="button"
+        name="export_skill_passport"
+        data-el="btn-passport"
+        class="flex-1 min-w-[165px] cursor-pointer rounded-xl border border-[#1F2937] bg-[#0B0F17] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#94A3B8] transition hover:border-[#00E5A0]/60 hover:text-[#F3F4F6]"
+      >
+        Preview Passport (0/6)
+      </button>
+      <button
+        type="button"
+        name={`copy_${mode}_scorecard`}
+        data-el="btn-copy-score"
+        class="cursor-pointer rounded-xl border border-[#00E5A0]/35 bg-[#00E5A0]/10 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#00E5A0] transition hover:bg-[#00E5A0]/20"
+      >
+        📋 Copy Scorecard
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rg-sec-shell {
+    font-family: 'Manrope', var(--mf-font-sans, -apple-system, BlinkMacSystemFont, sans-serif);
+  }
+  .rg-sec-shell .font-mono {
+    font-family: 'Fira Code', var(--mf-font-mono, ui-monospace, monospace);
+  }
+</style>
+
+<script>
+  import {
+    computeOverallPassportRank,
+    evalAim,
+    evalColorVision,
+    evalMemory,
+    evalTyping,
+    readPassport,
+    savePassportMetric,
+  } from '../lib/benchmark-math';
+
+  const WORD_BANK = [
+    'reflex', 'signal', 'vector', 'pulse', 'speed', 'focus', 'target', 'track', 'frame', 'optic',
+    'sharp', 'rapid', 'click', 'spark', 'index', 'gauge', 'clock', 'delta', 'phase', 'shift',
+    'light', 'sound', 'brain', 'score', 'grade', 'level', 'prime', 'ultra', 'drift', 'turbo',
+    'cyber', 'flash', 'micro', 'sweep', 'input', 'delay', 'motor', 'nerve', 'sight', 'field',
+    'orbit', 'scale', 'ratio', 'curve', 'burst', 'limit', 'power', 'match', 'rival', 'daily',
+    'pilot', 'arena', 'cross', 'meter', 'trace', 'logic', 'skill', 'check', 'clear', 'solid',
+    'exact', 'quick', 'agile', 'alert', 'fluid', 'crisp', 'steady', 'sprint', 'streak', 'tempo',
+  ];
+
+  function captureTool(payload: Record<string, unknown>) {
+    (window as unknown as { posthog?: { capture: (e: string, p: Record<string, unknown>) => void } }).posthog?.capture(
+      'tool_complete',
+      payload
+    );
+  }
+
+  function emitTestComplete(mode: string, score: number) {
+    (window as unknown as { mfTrack?: (e: string, p?: Record<string, unknown>) => void }).mfTrack?.(
+      'test_complete',
+      { test: mode, score }
+    );
+  }
+
+  function initSecondaryArenas() {
+    document.querySelectorAll<HTMLElement>('.rg-sec-shell').forEach((root) => {
+      if (root.dataset.initialized === '1') return;
+      root.dataset.initialized = '1';
+
+      const lang = root.dataset.lang || 'en';
+      const prefix = lang && lang !== 'en' ? `/${lang}` : '';
+      const mode = root.dataset.mode || '';
+      const btnRetry = root.querySelector<HTMLButtonElement>('[data-el="btn-retry"]');
+      const btnPassport = root.querySelector<HTMLButtonElement>('[data-el="btn-passport"]');
+      const btnCopyScore = root.querySelector<HTMLButtonElement>('[data-el="btn-copy-score"]');
+      const nextWrap = root.querySelector<HTMLElement>('[data-el="sec-next-wrap"]');
+      const radarCountEl = root.querySelector<HTMLElement>('[data-el="sec-radar-count"]');
+      const radarBarEl = root.querySelector<HTMLElement>('[data-el="sec-radar-bar"]');
+      const nextLinkEl = root.querySelector<HTMLAnchorElement>('[data-el="sec-next-link"]');
+      const nextLabelEl = root.querySelector<HTMLElement>('[data-el="sec-next-label"]');
+      const diagWrap = root.querySelector<HTMLElement>('[data-el="sec-diag-wrap"]');
+      const diagCopy = root.querySelector<HTMLElement>('[data-el="sec-diag-copy"]');
+      const diagLink = root.querySelector<HTMLAnchorElement>('[data-el="sec-diag-link"]');
+      let lastScoreSummary = '';
+
+      function syncPassportBtn(completed = false) {
+        if (!btnPassport) return;
+        const p = readPassport();
+        const r = computeOverallPassportRank(p).radarScores;
+        const cal = [r.reaction, r.cps, r.aim, r.color, r.hearing, r.cognition].filter((v) => v > 0).length;
+        if (completed || cal > 0) {
+          btnPassport.className =
+            'flex-1 min-w-[165px] cursor-pointer rounded-xl bg-[#00E5A0] px-4 py-2.5 text-xs sm:text-sm font-extrabold text-[#0B0F17] shadow-[0_0_24px_rgba(0,229,160,0.2)] transition hover:brightness-110';
+          btnPassport.textContent = `⬇ Export Skill Passport PNG (${cal}/6)`;
+        } else {
+          btnPassport.className =
+            'flex-1 min-w-[165px] cursor-pointer rounded-xl border border-[#1F2937] bg-[#0B0F17] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#94A3B8] transition hover:border-[#00E5A0]/60 hover:text-[#F3F4F6]';
+          btnPassport.textContent = 'Preview Passport (0/6)';
+        }
+      }
+      syncPassportBtn(false);
+
+      function hideNextRadar() {
+        nextWrap?.classList.add('hidden');
+        diagWrap?.classList.add('hidden');
+      }
+
+      function showNextRadar(scoreVal?: number, extra?: number) {
+        syncPassportBtn(true);
+        const p = readPassport();
+        const r = computeOverallPassportRank(p).radarScores;
+        const cal = [r.reaction, r.cps, r.aim, r.color, r.hearing, r.cognition].filter((v) => v > 0).length;
+        const pct = Math.max(8, Math.round((cal / 6) * 100));
+
+        // Contextual hardware tip for high-intent Aim & Typing buyers
+        if (diagWrap && diagCopy && diagLink) {
+          if (mode === 'aim') {
+            if (typeof extra === 'number' && extra < 90) {
+              diagCopy.textContent = `Accuracy ${extra}% — a balanced Poron control pad stops micro-overshoot on fast flicks.`;
+              diagLink.href = '/api/go?p=artisan-mousepad&from=aim:post_diag';
+              diagLink.textContent = 'Artisan Zero Pad →';
+            } else {
+              diagCopy.textContent = 'Cut ~4–8ms click latency & 60g inertia on 30-target flicks with 8kHz optical wireless.';
+              diagLink.href = '/api/go?p=logitech-gpro-superlight&from=aim:post_diag';
+              diagLink.textContent = 'G Pro X Superlight 2 →';
+            }
+            diagWrap.classList.remove('hidden');
+          } else if (mode === 'typing') {
+            diagCopy.textContent = 'Magnetic Hall-Effect 0.1mm Rapid Trigger switches cut key-reset travel for cleaner 90+ WPM flow.';
+            diagLink.href = '/api/go?p=wooting-60he&from=typing:post_diag';
+            diagLink.textContent = 'Wooting 60HE+ →';
+            diagWrap.classList.remove('hidden');
+          } else {
+            diagWrap.classList.add('hidden');
+          }
+        }
+
+        if (mode === 'aim' && typeof scoreVal === 'number') {
+          lastScoreSummary = `🎯 ReflexGauge 30-Target Aim: ${scoreVal} ms/target${typeof extra === 'number' ? ` · ${extra}% Acc` : ''}\n⚡ Test yours: https://reflexgauge.com/aim-trainer/`;
+        } else if (mode === 'typing' && typeof scoreVal === 'number') {
+          lastScoreSummary = `⌨️ ReflexGauge Typing Speed: ${scoreVal} WPM${typeof extra === 'number' ? ` · ${extra}% Acc` : ''}\n⚡ Test yours: https://reflexgauge.com/typing-speed/`;
+        } else if (mode === 'color' && typeof scoreVal === 'number') {
+          lastScoreSummary = `🎨 ReflexGauge Color Vision: Level ${scoreVal}\n⚡ Test yours: https://reflexgauge.com/color-vision/`;
+        } else if (mode === 'memory' && typeof scoreVal === 'number') {
+          lastScoreSummary = `🧠 ReflexGauge Number Memory: ${scoreVal} Digits\n⚡ Test yours: https://reflexgauge.com/number-memory/`;
+        }
+
+        const candidates = [
+          { key: 'reaction', done: r.reaction > 0, href: `${prefix}/`, label: 'Calibrate Visual Reaction Time Test next' },
+          { key: 'cps', done: r.cps > 0, href: `${prefix}/cps-test/`, label: 'Calibrate 5s CPS Click Speed Test next' },
+          { key: 'hearing', done: r.hearing > 0, href: `${prefix}/hearing-age/`, label: 'Calibrate ISO 7029 Hearing Age Test next' },
+          { key: 'aim', done: r.aim > 0, href: '/aim-trainer/', label: 'Calibrate 30-Target Aim Trainer next' },
+          { key: 'color', done: r.color > 0, href: '/color-vision/', label: 'Calibrate Color Vision Odd-Tile Test next' },
+          { key: 'typing', done: r.cognition > 0, href: '/typing-speed/', label: 'Calibrate Typing Speed Telemetry next' },
+        ];
+
+        const nextTarget =
+          candidates.find((c) => !c.done && c.key !== mode) ||
+          { href: `${prefix}/daily/`, label: 'All set! Play Today’s 3-Stage Daily Reflex Gauntlet' };
+
+        if (radarCountEl) radarCountEl.textContent = `${cal}/6 calibrated`;
+        if (radarBarEl) radarBarEl.style.width = `${pct}%`;
+        if (nextLinkEl) nextLinkEl.href = nextTarget.href;
+        if (nextLabelEl) nextLabelEl.textContent = nextTarget.label;
+        nextWrap?.classList.remove('hidden');
+      }
+
+      btnPassport?.addEventListener('click', () => {
+        window.dispatchEvent(new CustomEvent('rg:open-passport', { detail: { source: mode } }));
+      });
+
+      async function safeCopyText(text: string): Promise<boolean> {
+        const value = String(text ?? '');
+        if (!value) return false;
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            await navigator.clipboard.writeText(value);
+            return true;
+          }
+        } catch {}
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = value;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          ta.style.pointerEvents = 'none';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, value.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return Boolean(ok);
+        } catch {
+          return false;
+        }
+      }
+
+      btnCopyScore?.addEventListener('click', async () => {
+        const text = lastScoreSummary || `⚡ ReflexGauge Telemetry Lab (${mode})\nTest your reflexes: https://reflexgauge.com/${mode === 'aim' ? 'aim-trainer' : mode === 'typing' ? 'typing-speed' : mode === 'color' ? 'color-vision' : 'number-memory'}/`;
+        await safeCopyText(text);
+        const orig = btnCopyScore.textContent || '📋 Copy Scorecard';
+        btnCopyScore.textContent = '✓ Copied!';
+        (window as unknown as { mfTrack?: (e: string, p?: Record<string, unknown>) => void }).mfTrack?.('challenge_copy', { test: mode });
+        window.setTimeout(() => { btnCopyScore.textContent = orig; }, 1600);
+      });
+
+      // ================= 1. AIM TRAINER =================
+      if (mode === 'aim') {
+        const board = root.querySelector<HTMLElement>('[data-el="aim-board"]');
+        const target = root.querySelector<HTMLButtonElement>('[data-el="aim-target"]');
+        const banner = root.querySelector<HTMLElement>('[data-el="aim-banner"]');
+        const remEl = root.querySelector<HTMLElement>('[data-el="aim-rem"]');
+        const avgEl = root.querySelector<HTMLElement>('[data-el="aim-avg"]');
+        const accEl = root.querySelector<HTMLElement>('[data-el="aim-acc"]');
+        const resultEl = root.querySelector<HTMLElement>('[data-el="aim-result"]');
+        const rankEl = root.querySelector<HTMLElement>('[data-el="aim-rank"]');
+        const finalMsEl = root.querySelector<HTMLElement>('[data-el="aim-final-ms"]');
+        const finalNoteEl = root.querySelector<HTMLElement>('[data-el="aim-final-note"]');
+        if (!board || !target) return;
+
+        const TOTAL = 30;
+        let remaining = TOTAL;
+        let started = false;
+        let lastHitAt = 0;
+        let hitTimes: number[] = [];
+        let misses = 0;
+
+        function moveTarget() {
+          const padPct = 13;
+          const x = padPct + Math.random() * (100 - padPct * 2);
+          const y = padPct + Math.random() * (100 - padPct * 2);
+          target!.style.left = `${x.toFixed(1)}%`;
+          target!.style.top = `${y.toFixed(1)}%`;
+        }
+
+        function resetAim() {
+          remaining = TOTAL;
+          started = false;
+          lastHitAt = 0;
+          hitTimes = [];
+          misses = 0;
+          if (remEl) remEl.textContent = String(TOTAL);
+          if (avgEl) avgEl.textContent = '—';
+          if (accEl) accEl.textContent = '100%';
+          banner?.classList.remove('hidden');
+          resultEl?.classList.add('hidden');
+          hideNextRadar();
+          target!.classList.remove('hidden');
+          target!.style.left = '50%';
+          target!.style.top = '50%';
+        }
+
+        board.addEventListener('pointerdown', (e) => {
+          if (!started || remaining <= 0) return;
+          if (e.target === board) {
+            misses += 1;
+            const totalShots = hitTimes.length + 1 + misses;
+            if (accEl) accEl.textContent = `${Math.round(((hitTimes.length + 1) / totalShots) * 100)}%`;
+          }
+        });
+
+        target.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          const now = performance.now();
+          if (!started) {
+            started = true;
+            lastHitAt = now;
+            banner?.classList.add('hidden');
+            remaining -= 1;
+            if (remEl) remEl.textContent = String(remaining);
+            moveTarget();
+            return;
+          }
+
+          const dt = Math.max(90, Math.round(now - lastHitAt));
+          hitTimes.push(dt);
+          lastHitAt = now;
+          remaining -= 1;
+
+          const avg = Math.round(hitTimes.reduce((a, b) => a + b, 0) / hitTimes.length);
+          const hits = TOTAL - remaining;
+          const acc = Math.round((hits / (hits + misses)) * 100);
+          if (remEl) remEl.textContent = String(remaining);
+          if (avgEl) avgEl.textContent = `${avg}ms`;
+          if (accEl) accEl.textContent = `${acc}%`;
+
+          if (remaining <= 0) {
+            target.classList.add('hidden');
+            const ev = evalAim(avg);
+            const topPct = Math.max(1, 100 - ev.percentile);
+            if (rankEl) rankEl.textContent = `RANK ${ev.rank} · ${ev.label.toUpperCase()} · TOP ${topPct}%`;
+            if (finalMsEl) finalMsEl.textContent = `${avg} ms`;
+            if (finalNoteEl) finalNoteEl.textContent = `${acc}% Accuracy · ${ev.cohortCompare}`;
+            resultEl?.classList.remove('hidden');
+            savePassportMetric('aimMs', avg, true);
+            showNextRadar(avg, acc);
+            emitTestComplete('aim', avg);
+            captureTool({ tool: 'aim_trainer', avg_ms: avg, accuracy: acc, rank: ev.rank });
+          } else {
+            moveTarget();
+          }
+        });
+
+        btnRetry?.addEventListener('click', resetAim);
+      }
+
+      // ================= 2. COLOR VISION ODD-TILE =================
+      if (mode === 'color') {
+        const startWrap = root.querySelector<HTMLElement>('[data-el="col-start-wrap"]');
+        const btnStart = root.querySelector<HTMLButtonElement>('[data-el="btn-col-start"]');
+        const grid = root.querySelector<HTMLElement>('[data-el="col-grid"]');
+        const resultEl = root.querySelector<HTMLElement>('[data-el="col-result"]');
+        const lvlEl = root.querySelector<HTMLElement>('[data-el="col-lvl"]');
+        const timeEl = root.querySelector<HTMLElement>('[data-el="col-time"]');
+        const livesEl = root.querySelector<HTMLElement>('[data-el="col-lives"]');
+        const rankEl = root.querySelector<HTMLElement>('[data-el="col-rank"]');
+        const finalLvlEl = root.querySelector<HTMLElement>('[data-el="col-final-lvl"]');
+        const finalNoteEl = root.querySelector<HTMLElement>('[data-el="col-final-note"]');
+        if (!grid) return;
+
+        let level = 0;
+        let lives = 3;
+        let secs = 60;
+        let timer: number | null = null;
+        let running = false;
+
+        function stopColor() {
+          running = false;
+          if (timer !== null) {
+            window.clearInterval(timer);
+            timer = null;
+          }
+        }
+
+        function finishColor() {
+          stopColor();
+          grid!.classList.add('hidden');
+          const ev = evalColorVision(level);
+          const topPct = Math.max(1, 100 - ev.percentile);
+          if (rankEl) rankEl.textContent = `RANK ${ev.rank} · ${ev.label.toUpperCase()} · TOP ${topPct}%`;
+          if (finalLvlEl) finalLvlEl.textContent = `Level ${level}`;
+          if (finalNoteEl) finalNoteEl.textContent = ev.cohortCompare;
+          resultEl?.classList.remove('hidden');
+          if (level > 0) {
+            savePassportMetric('colorLevel', level, false);
+            captureTool({ tool: 'color_vision', level, rank: ev.rank });
+          }
+          showNextRadar(level);
+          emitTestComplete('color', level);
+        }
+
+        function renderColorRound() {
+          const size = Math.min(8, Math.max(2, 2 + Math.floor(level / 3)));
+          const total = size * size;
+          const oddIndex = Math.floor(Math.random() * total);
+          const hue = Math.floor(Math.random() * 360);
+          const sat = 58 + Math.floor(Math.random() * 24);
+          const baseLight = 42 + Math.floor(Math.random() * 14);
+          const delta = Math.max(2.2, 16 * Math.pow(0.89, level));
+          const oddLight = baseLight + (Math.random() > 0.5 ? delta : -delta);
+
+          grid!.style.gridTemplateColumns = `repeat(${size}, minmax(0, 1fr))`;
+          grid!.innerHTML = '';
+
+          for (let i = 0; i < total; i++) {
+            const tile = document.createElement('button');
+            tile.type = 'button';
+            tile.name = `color_tile_${i}`;
+            tile.setAttribute('aria-label', `Color tile ${i + 1}`);
+            tile.className = 'w-full h-full rounded-md transition-transform active:scale-95 cursor-pointer';
+            tile.style.backgroundColor = `hsl(${hue}, ${sat}%, ${i === oddIndex ? oddLight : baseLight}%)`;
+            tile.addEventListener('pointerdown', (e) => {
+              e.preventDefault();
+              if (!running) return;
+              if (i === oddIndex) {
+                level += 1;
+                if (lvlEl) lvlEl.textContent = String(level);
+                renderColorRound();
+              } else {
+                lives -= 1;
+                if (livesEl) livesEl.textContent = '♥'.repeat(Math.max(0, lives)) || '0';
+                if (lives <= 0) {
+                  finishColor();
+                } else {
+                  tile.style.outline = '2px solid #FF3B5C';
+                }
+              }
+            });
+            grid!.appendChild(tile);
+          }
+        }
+
+        function startColor() {
+          stopColor();
+          level = 0;
+          lives = 3;
+          secs = 60;
+          running = true;
+          if (lvlEl) lvlEl.textContent = '0';
+          if (timeEl) timeEl.textContent = '60s';
+          if (livesEl) livesEl.textContent = '♥♥♥';
+          startWrap?.classList.add('hidden');
+          resultEl?.classList.add('hidden');
+          hideNextRadar();
+          grid!.classList.remove('hidden');
+          renderColorRound();
+          timer = window.setInterval(() => {
+            secs -= 1;
+            if (timeEl) timeEl.textContent = `${Math.max(0, secs)}s`;
+            if (secs <= 0) finishColor();
+          }, 1000);
+        }
+
+        btnStart?.addEventListener('click', startColor);
+        btnRetry?.addEventListener('click', startColor);
+      }
+
+      // ================= 3. NUMBER MEMORY FLASH =================
+      if (mode === 'memory') {
+        const idleEl = root.querySelector<HTMLElement>('[data-el="mem-idle"]');
+        const flashEl = root.querySelector<HTMLElement>('[data-el="mem-flash"]');
+        const formEl = root.querySelector<HTMLFormElement>('[data-el="mem-form"]');
+        const fbEl = root.querySelector<HTMLElement>('[data-el="mem-feedback"]');
+        const numEl = root.querySelector<HTMLElement>('[data-el="mem-number"]');
+        const barEl = root.querySelector<HTMLElement>('[data-el="mem-bar"]');
+        const inputEl = root.querySelector<HTMLInputElement>('[data-el="mem-input"]');
+        const digitsEl = root.querySelector<HTMLElement>('[data-el="mem-digits"]');
+        const bestEl = root.querySelector<HTMLElement>('[data-el="mem-best"]');
+        const fbBadge = root.querySelector<HTMLElement>('[data-el="mem-fb-badge"]');
+        const fbTitle = root.querySelector<HTMLElement>('[data-el="mem-fb-title"]');
+        const fbSub = root.querySelector<HTMLElement>('[data-el="mem-fb-sub"]');
+        const btnStart = root.querySelector<HTMLButtonElement>('[data-el="btn-mem-start"]');
+        const btnNext = root.querySelector<HTMLButtonElement>('[data-el="btn-mem-next"]');
+
+        let digitCount = 4;
+        let currentNumber = '';
+        let maxCleared = 0;
+        let raf: number | null = null;
+
+        const existing = readPassport();
+        if (typeof existing.memoryDigits === 'number' && bestEl) {
+          bestEl.textContent = `${existing.memoryDigits} digits`;
+        }
+
+        function generateDigits(len: number): string {
+          let s = String(1 + Math.floor(Math.random() * 9));
+          for (let i = 1; i < len; i++) s += String(Math.floor(Math.random() * 10));
+          return s;
+        }
+
+        function showSection(which: 'idle' | 'flash' | 'form' | 'fb') {
+          idleEl?.classList.toggle('hidden', which !== 'idle');
+          flashEl?.classList.toggle('hidden', which !== 'flash');
+          formEl?.classList.toggle('hidden', which !== 'form');
+          fbEl?.classList.toggle('hidden', which !== 'fb');
+        }
+
+        function runRound() {
+          if (raf !== null) cancelAnimationFrame(raf);
+          currentNumber = generateDigits(digitCount);
+          if (digitsEl) digitsEl.textContent = String(digitCount);
+          if (numEl) numEl.textContent = currentNumber;
+          showSection('flash');
+
+          const flashMs = 2500 + Math.max(0, digitCount - 4) * 260;
+          const start = performance.now();
+          const step = () => {
+            const elapsed = performance.now() - start;
+            const remain = Math.max(0, 1 - elapsed / flashMs);
+            if (barEl) barEl.style.width = `${(remain * 100).toFixed(1)}%`;
+            if (remain <= 0) {
+              showSection('form');
+              if (inputEl) {
+                inputEl.value = '';
+                inputEl.focus();
+              }
+              return;
+            }
+            raf = requestAnimationFrame(step);
+          };
+          raf = requestAnimationFrame(step);
+        }
+
+        function resetMemory() {
+          if (raf !== null) cancelAnimationFrame(raf);
+          digitCount = 4;
+          maxCleared = 0;
+          if (digitsEl) digitsEl.textContent = '4';
+          hideNextRadar();
+          showSection('idle');
+        }
+
+        formEl?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const guess = (inputEl?.value || '').replace(/\s+/g, '');
+          showSection('fb');
+          if (guess === currentNumber) {
+            maxCleared = digitCount;
+            if (bestEl) bestEl.textContent = `${maxCleared} digits`;
+            savePassportMetric('memoryDigits', maxCleared, false);
+            if (fbBadge) {
+              fbBadge.textContent = `✓ CLEARED ${digitCount} DIGITS`;
+              fbBadge.className =
+                'rounded-full border border-[#00E5A0]/50 bg-[#00E5A0]/15 px-3 py-0.5 font-mono text-xs font-extrabold text-[#00E5A0]';
+            }
+            if (fbTitle) fbTitle.textContent = currentNumber;
+            if (fbSub) fbSub.textContent = `Next round: ${digitCount + 1} digits`;
+            btnNext?.classList.remove('hidden');
+            btnNext?.focus();
+          } else {
+            const finalScore = maxCleared;
+            const ev = evalMemory(finalScore);
+            if (fbBadge) {
+              fbBadge.textContent = `GAME OVER · RANK ${ev.rank} · ${finalScore} DIGITS`;
+              fbBadge.className =
+                'rounded-full border border-[#FF3B5C]/50 bg-[#FF3B5C]/15 px-3 py-0.5 font-mono text-xs font-extrabold text-[#FF3B5C]';
+            }
+            if (fbTitle) fbTitle.textContent = `Expected: ${currentNumber}`;
+            if (fbSub) fbSub.textContent = `You entered: ${guess || '—'} · ${ev.cohortCompare}`;
+            btnNext?.classList.add('hidden');
+            if (finalScore > 0) {
+              savePassportMetric('memoryDigits', finalScore, false);
+              captureTool({ tool: 'number_memory', digits: finalScore, rank: ev.rank });
+            }
+            showNextRadar(finalScore);
+            emitTestComplete('memory', finalScore);
+          }
+        });
+
+        btnStart?.addEventListener('click', () => {
+          digitCount = 4;
+          maxCleared = 0;
+          runRound();
+        });
+
+        btnNext?.addEventListener('click', () => {
+          digitCount += 1;
+          runRound();
+        });
+
+        btnRetry?.addEventListener('click', resetMemory);
+      }
+
+      // ================= 4. TYPING SPEED TEST =================
+      if (mode === 'typing') {
+        const streamEl = root.querySelector<HTMLElement>('[data-el="type-stream"]');
+        const inputEl = root.querySelector<HTMLInputElement>('[data-el="type-input"]');
+        const wpmEl = root.querySelector<HTMLElement>('[data-el="type-wpm"]');
+        const accEl = root.querySelector<HTMLElement>('[data-el="type-acc"]');
+        const timeEl = root.querySelector<HTMLElement>('[data-el="type-time"]');
+        const sumEl = root.querySelector<HTMLElement>('[data-el="type-summary"]');
+        const rankEl = root.querySelector<HTMLElement>('[data-el="type-rank"]');
+        const finalEl = root.querySelector<HTMLElement>('[data-el="type-final"]');
+        const noteEl = root.querySelector<HTMLElement>('[data-el="type-note"]');
+        const durBtns = root.querySelectorAll<HTMLButtonElement>('.rg-tdur-btn');
+        if (!streamEl || !inputEl) return;
+
+        let duration = 30;
+        let remain = 30;
+        let started = false;
+        let finished = false;
+        let startedAt = 0;
+        let timer: number | null = null;
+        let targetText = '';
+
+        function buildText(): string {
+          const words: string[] = [];
+          for (let i = 0; i < 42; i++) {
+            const recent = words.slice(-12);
+            let pick = WORD_BANK[Math.floor(Math.random() * WORD_BANK.length)];
+            let guard = 0;
+            while (recent.includes(pick) && guard < 20) {
+              pick = WORD_BANK[Math.floor(Math.random() * WORD_BANK.length)];
+              guard += 1;
+            }
+            words.push(pick);
+          }
+          return words.join(' ');
+        }
+
+        function renderHighlight(typed: string) {
+          let html = '';
+          const sliceLen = Math.min(targetText.length, Math.max(150, typed.length + 60));
+          for (let i = 0; i < sliceLen; i++) {
+            const ch = targetText[i];
+            const safe = ch === ' ' ? ' ' : ch;
+            if (i < typed.length) {
+              if (typed[i] === ch) {
+                html += `<span class="text-[#00E5A0]">${safe}</span>`;
+              } else {
+                html += `<span class="bg-[#FF3B5C]/30 text-[#FF3B5C] rounded-xs">${safe}</span>`;
+              }
+            } else if (i === typed.length) {
+              html += `<span class="bg-[#38BDF8]/30 text-[#F3F4F6] underline decoration-[#38BDF8]">${safe}</span>`;
+            } else {
+              html += `<span class="text-[#64748B]">${safe}</span>`;
+            }
+          }
+          streamEl!.innerHTML = html;
+        }
+
+        function computeMetrics(typed: string, elapsedSec: number) {
+          let correct = 0;
+          for (let i = 0; i < typed.length && i < targetText.length; i++) {
+            if (typed[i] === targetText[i]) correct++;
+          }
+          const mins = Math.max(elapsedSec / 60, 1 / 60);
+          const wpm = Math.round(correct / 5 / mins);
+          const acc = typed.length > 0 ? Math.round((correct / typed.length) * 100) : 100;
+          return { wpm, acc };
+        }
+
+        function finishTyping() {
+          finished = true;
+          if (timer !== null) {
+            window.clearInterval(timer);
+            timer = null;
+          }
+          inputEl!.disabled = true;
+          const { wpm, acc } = computeMetrics(inputEl!.value, duration);
+          const ev = evalTyping(wpm);
+          const topPct = Math.max(1, 100 - ev.percentile);
+          if (wpmEl) wpmEl.textContent = String(wpm);
+          if (accEl) accEl.textContent = `${acc}%`;
+          if (timeEl) timeEl.textContent = '0s';
+          if (rankEl) rankEl.textContent = `RANK ${ev.rank} · ${ev.label.toUpperCase()} · TOP ${topPct}%`;
+          if (finalEl) finalEl.textContent = `${wpm} WPM · ${acc}% ACC`;
+          if (noteEl) noteEl.textContent = ev.cohortCompare;
+          sumEl?.classList.remove('hidden');
+          if (wpm > 0) {
+            savePassportMetric('typingWpm', wpm, false);
+            captureTool({ tool: 'typing_speed', wpm, accuracy: acc, duration, rank: ev.rank });
+          }
+          showNextRadar(wpm, acc);
+          emitTestComplete('typing', wpm);
+        }
+
+        function resetTyping(nextDur?: number) {
+          if (timer !== null) {
+            window.clearInterval(timer);
+            timer = null;
+          }
+          if (typeof nextDur === 'number') {
+            duration = nextDur;
+            durBtns.forEach((b) => {
+              const active = Number(b.dataset.tdur) === duration;
+              b.className = active
+                ? 'rg-tdur-btn cursor-pointer rounded-md border border-[#00E5A0] bg-[#00E5A0]/15 px-2.5 py-0.5 font-mono text-xs font-bold text-[#00E5A0]'
+                : 'rg-tdur-btn cursor-pointer rounded-md border border-[#1F2937] bg-[#0B0F17] px-2.5 py-0.5 font-mono text-xs font-bold text-[#94A3B8]';
+            });
+          }
+          remain = duration;
+          started = false;
+          finished = false;
+          targetText = buildText();
+          inputEl!.disabled = false;
+          inputEl!.value = '';
+          if (wpmEl) wpmEl.textContent = '0';
+          if (accEl) accEl.textContent = '100%';
+          if (timeEl) timeEl.textContent = `${duration}s`;
+          sumEl?.classList.add('hidden');
+          hideNextRadar();
+          renderHighlight('');
+        }
+
+        inputEl.addEventListener('input', () => {
+          if (finished) return;
+          const typed = inputEl.value;
+          if (!started && typed.length > 0) {
+            started = true;
+            startedAt = performance.now();
+            timer = window.setInterval(() => {
+              const elapsed = (performance.now() - startedAt) / 1000;
+              remain = Math.max(0, Math.ceil(duration - elapsed));
+              if (timeEl) timeEl.textContent = `${remain}s`;
+              const m = computeMetrics(inputEl.value, Math.min(duration, elapsed));
+              if (wpmEl) wpmEl.textContent = String(m.wpm);
+              if (accEl) accEl.textContent = `${m.acc}%`;
+              if (elapsed >= duration) finishTyping();
+            }, 250);
+          }
+          renderHighlight(typed);
+          if (typed.length >= targetText.length - 12) {
+            targetText += ' ' + buildText();
+          }
+          if (started) {
+            const elapsed = Math.max(0.5, (performance.now() - startedAt) / 1000);
+            const m = computeMetrics(typed, elapsed);
+            if (wpmEl) wpmEl.textContent = String(m.wpm);
+            if (accEl) accEl.textContent = `${m.acc}%`;
+          }
+        });
+
+        durBtns.forEach((b) => {
+          b.addEventListener('click', () => resetTyping(Number(b.dataset.tdur || 30)));
+        });
+        btnRetry?.addEventListener('click', () => resetTyping());
+        resetTyping(30);
+      }
+    });
+  }
+
+  initSecondaryArenas();
+  document.addEventListener('astro:page-load', initSecondaryArenas);
+</script>

@@ -1,0 +1,277 @@
+---
+export type GearContext = 'reaction' | 'cps' | 'hearing' | 'aim' | 'typing' | 'general';
+
+export interface Props {
+  context?: GearContext;
+  heading?: string;
+  compact?: boolean;
+  lang?: string;
+  sourcePage?: string;
+}
+
+interface GearItem {
+  slug: string;
+  name: string;
+  category: string;
+  metric: string;
+  why: string;
+  badge: string;
+}
+
+interface GearLocaleCopy {
+  kicker: string;
+  subNote: string;
+  cta: string;
+  disclosurePrefix: string;
+  disclosureSuffix: string;
+  titles: Record<GearContext, string>;
+}
+
+const CATALOG: Record<string, GearItem> = {
+  'logitech-gpro-superlight': {
+    slug: 'logitech-gpro-superlight',
+    name: 'Logitech G Pro X Superlight 2',
+    category: 'Esports Mouse',
+    metric: '60g · 8 kHz Wireless · Optical Switches',
+    why: 'Eliminates mechanical debounce lag and cuts click-actuation latency under 1 ms for reaction, aim, and CPS drills.',
+    badge: 'Pro Mouse',
+  },
+  'wooting-60he': {
+    slug: 'wooting-60he',
+    name: 'Wooting 60HE+ Rapid Trigger',
+    category: 'Hall-Effect Keyboard',
+    metric: '0.1 mm Actuation · Rapid Trigger',
+    why: 'Magnetic Hall-effect switches reset the instant your finger lifts, trimming 6–12 ms off keystroke and typing response.',
+    badge: 'Hall-Effect',
+  },
+  'benq-zowie-240hz': {
+    slug: 'benq-zowie-240hz',
+    name: 'BenQ ZOWIE 240Hz Esports Monitor',
+    category: 'High-Refresh Display',
+    metric: '240 Hz · 4.17 ms Frame Cycle · DyAc',
+    why: 'Cuts visual display scanout delay by ~12.5 ms compared to a standard 60 Hz laptop panel.',
+    badge: '240Hz Display',
+  },
+  'hyperx-cloud-alpha': {
+    slug: 'hyperx-cloud-alpha',
+    name: 'HyperX Cloud Alpha',
+    category: 'Closed-Back Headset',
+    metric: '13 Hz – 27 kHz Dual-Chamber Drivers',
+    why: 'Clean high-frequency linearity up to 20 kHz+ with passive earcup isolation for accurate hearing-age sweeps.',
+    badge: 'Audio Reference',
+  },
+  'artisan-mousepad': {
+    slug: 'artisan-mousepad',
+    name: 'Artisan Zero Mousepad',
+    category: 'Precision Control Surface',
+    metric: 'Zero-Slip Poron Base · Balanced Glide',
+    why: 'Predictable static friction stops micro-overshoot during fast 30-target aim grid flicks and jitter clicking.',
+    badge: 'Aim Surface',
+  },
+};
+
+const CONTEXT_MAP: Record<GearContext, [string, string, string]> = {
+  reaction: ['benq-zowie-240hz', 'logitech-gpro-superlight', 'wooting-60he'],
+  cps: ['logitech-gpro-superlight', 'artisan-mousepad', 'benq-zowie-240hz'],
+  hearing: ['hyperx-cloud-alpha', 'benq-zowie-240hz', 'wooting-60he'],
+  aim: ['logitech-gpro-superlight', 'artisan-mousepad', 'benq-zowie-240hz'],
+  typing: ['wooting-60he', 'benq-zowie-240hz', 'hyperx-cloud-alpha'],
+  general: ['benq-zowie-240hz', 'logitech-gpro-superlight', 'wooting-60he'],
+};
+
+const GEAR_I18N: Record<string, GearLocaleCopy> = {
+  en: {
+    kicker: 'HARDWARE TELEMETRY PICKS',
+    subNote: 'Latency-tested peripherals',
+    cta: 'Check Current Price',
+    disclosurePrefix: 'Disclosure: ReflexGauge is reader-supported. Outbound hardware links are affiliate links (',
+    disclosureSuffix: '); we may earn a small commission at zero extra cost to you. All benchmarks remain 100% free and independent.',
+    titles: {
+      reaction: 'Hardware That Lowers Input & Display Latency',
+      cps: 'Low-Debounce Gear Built for High CPS',
+      hearing: 'Headphones & Desk Gear for Clean Frequency Testing',
+      aim: 'Esports Peripherals for Faster Flicks & Tracking',
+      typing: 'Low-Latency Switches & Monitors for Speed Typing',
+      general: 'Tournament-Grade Hardware Benchmarked by Telemetry Labs',
+    },
+  },
+  es: {
+    kicker: 'SELECCIÓN DE HARDWARE DE TELEMETRÍA',
+    subNote: 'Periféricos probados en latencia',
+    cta: 'Ver precio actual',
+    disclosurePrefix: 'Aviso: ReflexGauge se financia con apoyo de lectores. Los enlaces salientes de hardware son enlaces de afiliados (',
+    disclosureSuffix: '); podemos recibir una pequeña comisión sin coste adicional para ti. Todas las pruebas siguen siendo 100% gratuitas e independientes.',
+    titles: {
+      reaction: 'Hardware que reduce la latencia de entrada y pantalla',
+      cps: 'Equipo de bajo debounce diseñado para alto CPS',
+      hearing: 'Auriculares y equipo para pruebas limpias de frecuencia',
+      aim: 'Periféricos esports para puntería y seguimiento rápido',
+      typing: 'Switches rápidos y monitores para escritura veloz',
+      general: 'Hardware de torneo medido por laboratorios de telemetría',
+    },
+  },
+  pt: {
+    kicker: 'SELEÇÃO DE HARDWARE DE TELEMETRIA',
+    subNote: 'Periféricos testados em latência',
+    cta: 'Ver preço atual',
+    disclosurePrefix: 'Transparência: O ReflexGauge é mantido por leitores. Links externos de hardware são links de afiliados (',
+    disclosureSuffix: '); podemos receber uma pequena comissão sem custo extra para você. Todos os testes continuam 100% gratuitos e independentes.',
+    titles: {
+      reaction: 'Hardware que reduz a latência de entrada e tela',
+      cps: 'Equipamento de baixo debounce feito para alto CPS',
+      hearing: 'Fones e periféricos para testes limpos de frequência',
+      aim: 'Periféricos esports para flicks e rastreamento rápidos',
+      typing: 'Switches de baixa latência e monitores para digitação rápida',
+      general: 'Hardware nível torneio avaliado em laboratório de telemetria',
+    },
+  },
+  ja: {
+    kicker: 'テレメトリ推奨ハードウェア',
+    subNote: '低遅延検証済みデバイス',
+    cta: '最新価格を見る',
+    disclosurePrefix: '開示事項: ReflexGaugeは読者の支援により運営されています。外部ハードウェアリンクにはアフィリエイト（',
+    disclosureSuffix: '）が含まれ、追加費用なしで運営収益となる場合があります。すべての計測ツールは100%無料・独立して提供されます。',
+    titles: {
+      reaction: '入力遅延と表示遅延を抑える検証済みハードウェア',
+      cps: '高CPS連打に適した低デバウンス・デバイス',
+      hearing: '高周波テストを正確に行うヘッドホンと周辺機器',
+      aim: '素早いフリックとトラッキング向けeスポーツ機器',
+      typing: '高速タイピングを支える低遅延スイッチとモニター',
+      general: 'テレメトリ基準で選定した競技向けハードウェア',
+    },
+  },
+  de: {
+    kicker: 'HARDWARE-TELEMETRIE-EMPFEHLUNGEN',
+    subNote: 'Latenzgeprüfte Peripherie',
+    cta: 'Aktuellen Preis prüfen',
+    disclosurePrefix: 'Hinweis: ReflexGauge wird durch Leser unterstützt. Externe Hardware-Links sind Affiliate-Links (',
+    disclosureSuffix: '); wir erhalten ggf. eine kleine Provision ohne Mehrkosten für dich. Alle Benchmarks bleiben 100% kostenlos und unabhängig.',
+    titles: {
+      reaction: 'Hardware mit minimaler Eingabe- und Display-Latenz',
+      cps: 'Low-Debounce-Equipment für hohe CPS-Raten',
+      hearing: 'Kopfhörer & Zubehör für saubere Frequenztests',
+      aim: 'Esports-Peripherie für präzisere Flicks & Tracking',
+      typing: 'Schnelle Switches & Monitore für hohes Tipp-Tempo',
+      general: 'Turnier-Hardware aus dem Latenz-Benchmark',
+    },
+  },
+  fr: {
+    kicker: 'SÉLECTION MATÉRIEL TÉLÉMÉTRIE',
+    subNote: 'Périphériques testés en latence',
+    cta: 'Voir le prix actuel',
+    disclosurePrefix: 'Transparence : ReflexGauge est soutenu par ses lecteurs. Les liens matériel sortants sont des liens affiliés (',
+    disclosureSuffix: ') ; une petite commission peut être perçue sans surcoût pour vous. Tous les tests restent 100% gratuits et indépendants.',
+    titles: {
+      reaction: 'Matériel réduisant la latence d’entrée et d’affichage',
+      cps: 'Équipement faible debounce conçu pour un CPS élevé',
+      hearing: 'Casques et équipement pour des tests de fréquence propres',
+      aim: 'Périphériques esports pour des flicks et un suivi plus rapides',
+      typing: 'Switchs rapides et écrans pour la vitesse de frappe',
+      general: 'Matériel de tournoi mesuré en laboratoire de télémétrie',
+    },
+  },
+  ko: {
+    kicker: '하드웨어 텔레메트리 추천 장비',
+    subNote: '지연 시간 검증 주변기기',
+    cta: '현재 가격 확인',
+    disclosurePrefix: '안내: ReflexGauge는 독자 후원으로 운영됩니다. 외부 하드웨어 링크는 제휴 링크(',
+    disclosureSuffix: ')이며 추가 비용 없이 소정의 수수료를 받을 수 있습니다. 모든 벤치마크는 100% 무료로 독립 운영됩니다.',
+    titles: {
+      reaction: '입력 및 화면 지연을 줄이는 검증된 하드웨어',
+      cps: '고속 CPS 측정에 최적화된 저디바운스 장비',
+      hearing: '정확한 고주파 청력 테스트용 헤드셋과 데스크 장비',
+      aim: '빠른 에임 플릭과 트래킹을 위한 이스포츠 주변기기',
+      typing: '고속 타이핑을 위한 저지연 스위치 및 모니터',
+      general: '텔레메트리 기준으로 검증한 토너먼트급 하드웨어',
+    },
+  },
+  zh: {
+    kicker: '硬件遥测推荐外设',
+    subNote: '低延迟实测外设',
+    cta: '查看当前价格',
+    disclosurePrefix: '披露声明：ReflexGauge 由读者支持运营。站外硬件链接为联盟推广链接（',
+    disclosureSuffix: '），在不增加您任何费用的前提下我们可能获得少量佣金。所有基准测试永久 100% 免费且独立。',
+    titles: {
+      reaction: '降低输入与显示延迟的实测硬件',
+      cps: '专为高 CPS 手速打造的低防抖外设',
+      hearing: '高频听力扫频推荐耳机与桌面设备',
+      aim: '提升拉枪速度与跟枪精度的电竞外设',
+      typing: '高速打字推荐低延迟轴体与高刷显示器',
+      general: '实验室遥测实测的赛事级硬件',
+    },
+  },
+};
+
+const { context = 'general', heading, compact = false, lang = 'en', sourcePage = '' } = Astro.props;
+const localeKey = lang && lang.toLowerCase() in GEAR_I18N ? lang.toLowerCase() : 'en';
+const copy = GEAR_I18N[localeKey] || GEAR_I18N.en;
+const keys = CONTEXT_MAP[context] || CONTEXT_MAP.general;
+const items = keys.map((k) => CATALOG[k]).filter(Boolean);
+const titleText = heading || copy.titles[context] || copy.titles.general;
+const fromParam = encodeURIComponent(`${sourcePage || context}:gear_strip`);
+---
+
+<section
+  data-mf-track="gear-strip"
+  aria-label={titleText}
+  class={`mf-embed-hide no-print print:hidden ${compact ? 'py-4' : 'py-8'}`}
+>
+  <div class="mf-card p-5 sm:p-6 space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b pb-3.5" style="border-color:var(--mf-border)">
+      <div>
+        <div class="font-mono text-[11px] font-semibold uppercase tracking-widest" style="color:var(--mf-cyan)">
+          {copy.kicker}
+        </div>
+        <h2 class="text-lg sm:text-xl font-bold mt-0.5" style="color:var(--mf-ink)">
+          {titleText}
+        </h2>
+      </div>
+      <span class="font-mono text-[11px]" style="color:var(--mf-muted)">
+        {copy.subNote}
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+      {items.map((item) => (
+        <a
+          href={`/api/go?p=${item.slug}&from=${fromParam}`}
+          target="_blank"
+          rel="sponsored nofollow noopener"
+          class="mf-card mf-card-interactive p-4 flex flex-col justify-between gap-3 group"
+          style="background:var(--mf-bg)"
+        >
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span
+                class="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full"
+                style="background:var(--mf-cyan-soft);color:var(--mf-cyan);border:1px solid var(--mf-cyan-border)"
+              >
+                {item.badge}
+              </span>
+              <span class="font-mono text-[10px]" style="color:var(--mf-muted)">
+                {item.category}
+              </span>
+            </div>
+            <h3 class="text-sm font-bold leading-snug group-hover:text-[#00E5A0] transition-colors" style="color:var(--mf-ink)">
+              {item.name}
+            </h3>
+            <div class="font-mono text-[11px] font-semibold" style="color:var(--mf-accent)">
+              {item.metric}
+            </div>
+            <p class="text-xs leading-relaxed" style="color:var(--mf-muted)">
+              {item.why}
+            </p>
+          </div>
+          <div class="pt-2 border-t flex items-center justify-between text-xs font-semibold" style="border-color:var(--mf-border);color:var(--mf-accent)">
+            <span>{copy.cta}</span>
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <p class="text-[11px] leading-relaxed" style="color:var(--mf-muted)">
+      {copy.disclosurePrefix}<code class="text-[10px]">rel="sponsored"</code>{copy.disclosureSuffix}
+    </p>
+  </div>
+</section>
